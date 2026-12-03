@@ -16,6 +16,9 @@ const ctx = await browser.newContext({
 });
 const page = await ctx.newPage();
 
+const isStatus = (s) => /^(更新至)?\s*\d+\s*集(完)?$/.test(s) || /^(即將上線|完)$/.test(s);
+const isProvider = (s) => /呈獻$/.test(s) || /^presented by/i.test(s);
+
 try {
   await page.goto(URL_TARGET, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('a[href*="/encore/"]', { timeout: 45000 });
@@ -40,7 +43,9 @@ try {
         .filter(Boolean);
       return {
         href: a.href,
-        title: (img && img.alt) || a.getAttribute('title') || lines[0] || '',
+        alt: img ? (img.alt || '').trim() : '',
+        aTitle: (a.getAttribute('title') || '').trim(),
+        lines,
         image: img ? img.currentSrc || img.src || img.dataset.src || '' : '',
       };
     })
@@ -51,11 +56,18 @@ try {
   for (const r of raw) {
     const u = new URL(r.href);
     const m = u.pathname.match(/^\/encore\/([^/]+)\/?$/);
-    if (!m || !r.title || seen.has(m[1])) continue;
+    if (!m || seen.has(m[1])) continue;
+
+    const status = r.lines.find(isStatus) || '';
+    const textLines = r.lines.filter((l) => !isStatus(l) && !isProvider(l));
+    const title = [r.alt, r.aTitle, textLines[0]].find((t) => t && !isStatus(t)) || '';
+    if (!title) continue;
+
     seen.add(m[1]);
     items.push({
       id: m[1],
-      title: r.title,
+      title,
+      status,
       url: `https://viu.tv/encore/${m[1]}`,
       image: r.image,
     });
@@ -72,7 +84,7 @@ try {
   const fresh = prev ? items.filter((i) => !prevIds.has(i.id)) : [];
   fs.writeFileSync(NEW_OUT, JSON.stringify(fresh));
 
-  const sig = (arr) => JSON.stringify(arr.map((i) => [i.id, i.title, i.image]));
+  const sig = (arr) => JSON.stringify(arr.map((i) => [i.id, i.title, i.status, i.image]));
   if (!prev || sig(prev.items) !== sig(items)) {
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(
