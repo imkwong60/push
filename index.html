@@ -45,13 +45,13 @@
 
 <dialog id="dlg">
   <h3 style="margin-top:0">推播訂閱已建立</h3>
-  <p style="font-size:13px;color:var(--mut)">複製下方 JSON,貼到 GitHub 專案 Settings → Secrets → <b>PUSH_SUBSCRIPTIONS</b>(多台裝置請包成陣列 <code>[ {...}, {...} ]</code>)。</p>
+  <p style="font-size:13px;color:var(--mut)">Subscription 已儲存到 Supabase <code>push_subscriptions</code> 表。</p>
   <textarea id="sub" readonly></textarea>
   <div class="row" style="margin-top:10px;justify-content:flex-end">
     <button id="copy" class="pri">複製</button>
     <button id="close">關閉</button>
   </div>
 </dialog>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
