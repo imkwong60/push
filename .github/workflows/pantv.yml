@@ -24,11 +24,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Scrape and notify
         run: node scraper/pantv.mjs
-        env:
-          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
-          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
-          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
-          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+env:
+    VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+    VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+    VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+    SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+    SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - name: Upload debug on failure
         if: failure()
         uses: actions/upload-artifact@v4
