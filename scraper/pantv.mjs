@@ -174,38 +174,28 @@ try {
   const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_SUBSCRIPTIONS } = process.env;
   if (fresh.length > MASS_NEW_LIMIT) {
     console.log(`一次新增 ${fresh.length} 帖,視為重建基準,不推播`);
-  } else if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTIONS) {
+  } else if (fresh.length && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTIONS) {
     webpush.setVapidDetails(VAPID_SUBJECT || 'mailto:you@example.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     const parsed = JSON.parse(PUSH_SUBSCRIPTIONS);
     const subs = Array.isArray(parsed) ? parsed : [parsed];
-    const payload = JSON.stringify(
-      fresh.length
-        ? {
-            title: `PanTV 新增 ${fresh.length} 帖`,
-            body:
-              fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
-              (fresh.length > 4 ? '\n…' : ''),
-            url: fresh[0].url,
-            icon: './icons/icon-192.png',
-          }
-        : {
-            title: 'PanTV 沒有新片',
-            body: '目前沒有新帖',
-            icon: './icons/icon-192.png',
-          }
-    );
+    const payload = JSON.stringify({
+      title: `PanTV 新增 ${fresh.length} 帖`,
+      body:
+        fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
+        (fresh.length > 4 ? '\n…' : ''),
+      url: fresh[0].url,
+      icon: './icons/icon-192.png',
+    });
     for (const sub of subs) {
       try {
         await webpush.sendNotification(sub, payload);
-        console.log(fresh.length ? '已推播' : '已推播（沒有新片）');
+        console.log('已推播');
       } catch (e) {
         console.error('推播失敗', e.statusCode, e.body || e.message);
       }
     }
   } else if (fresh.length) {
     console.log('有新帖,但未設定推播參數');
-  } else {
-    console.log('沒有新帖,且未設定推播參數');
   }
 } catch (e) {
   fs.writeFileSync('debug/diag.json', JSON.stringify(diag, null, 2));
