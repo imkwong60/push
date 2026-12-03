@@ -1,0 +1,13 @@
+{
+  "name": "viu-encore-pwa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "node scraper/scrape.mjs",
+    "notify": "node scraper/notify.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "web-push": "^3.6.7"
+  }
+}
