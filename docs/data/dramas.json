@@ -1,478 +1,557 @@
 {
-  "updatedAt": "2026-12-03T11:05:02.715Z",
+  "updatedAt": "2026-12-03T11:24:26.298Z",
   "source": "https://viu.tv/encore?sort=hot&type[]=5b0fa0001755f302885aa308",
   "items": [
     {
       "id": "namib",
-      "title": "更新至13集",
+      "title": "我的明星製作人",
+      "status": "更新至13集",
       "url": "https://viu.tv/encore/namib",
       "image": "https://static.viu.tv/resized-320/jw2C_vK7B8UbX_fi.jpg"
     },
     {
       "id": "for-eagle-brothers",
-      "title": "更新至14集",
+      "title": "拜託老鷹5兄弟!",
+      "status": "更新至14集",
       "url": "https://viu.tv/encore/for-eagle-brothers",
       "image": "https://static.viu.tv/resized-320/AYIUOzNF7igTP-dK.jpg"
     },
     {
       "id": "loves-ambition",
-      "title": "更新至11集",
+      "title": "許我耀眼",
+      "status": "更新至11集",
       "url": "https://viu.tv/encore/loves-ambition",
       "image": "https://static.viu.tv/resized-320/Pm8GkXceQC1DeU6J.jpg"
     },
     {
       "id": "phantom-lawyer",
-      "title": "22集完",
+      "title": "神與律師事務所",
+      "status": "22集完",
       "url": "https://viu.tv/encore/phantom-lawyer",
       "image": "https://static.viu.tv/resized-320/vOvN7MrtZdrrQdJm.jpg"
     },
     {
       "id": "crayon-shinchan",
-      "title": "更新至278集",
+      "title": "蠟筆小新",
+      "status": "更新至278集",
       "url": "https://viu.tv/encore/crayon-shinchan",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/201908/zh_tw/original_horizontal/s201908220091104.jpg"
     },
     {
       "id": "the-prisoner-of-beauty",
-      "title": "更新至28集",
+      "title": "折腰",
+      "status": "更新至28集",
       "url": "https://viu.tv/encore/the-prisoner-of-beauty",
       "image": "https://static.viu.tv/resized-320/csNUL3uC48ywVkZ_.jpg"
     },
     {
       "id": "justice-is-mine",
-      "title": "20集完",
+      "title": "絕命法官",
+      "status": "20集完",
       "url": "https://viu.tv/encore/justice-is-mine",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202509/zh_tw/original_horizontal/s202509300196164.jpg"
     },
     {
       "id": "dino-ranch-s3",
-      "title": "更新至20集",
+      "title": "恐龍大牧場",
+      "status": "更新至20集",
       "url": "https://viu.tv/encore/dino-ranch-s3",
       "image": "https://static.viu.tv/resized-320/-Wx_RDMFiZC-f_hj.jpg"
     },
     {
       "id": "spy-family-season-3",
-      "title": "更新至45集",
+      "title": "SPY×FAMILY間諜家家酒 第三季",
+      "status": "更新至45集",
       "url": "https://viu.tv/encore/spy-family-season-3",
       "image": "https://static.viu.tv/resized-320/m2WNpZjseLjtgfO0.jpg"
     },
     {
       "id": "the-narrow-road",
-      "title": "1集完",
+      "title": "窄路微塵",
+      "status": "1集完",
       "url": "https://viu.tv/encore/the-narrow-road",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202507/zh_tw/original_horizontal/s202507280193985.jpg"
     },
     {
       "id": "kamen-rider-my-th",
-      "title": "更新至11集",
+      "title": "幪面超人 MY-TH",
+      "status": "更新至11集",
       "url": "https://viu.tv/encore/kamen-rider-my-th",
       "image": "https://static.viu.tv/resized-320/LSFmkOuS_RQBGB4z.jpg"
     },
     {
       "id": "beauty-and-mr-romantic",
-      "title": "150集完",
+      "title": "美女與純情男",
+      "status": "150集完",
       "url": "https://viu.tv/encore/beauty-and-mr-romantic",
       "image": "https://static.viu.tv/resized-320/Jb_7iX-T8SFBH_Mv.jpg"
     },
     {
       "id": "shins-project",
-      "title": "16集完",
+      "title": "申社長Project",
+      "status": "16集完",
       "url": "https://viu.tv/encore/shins-project",
       "image": "https://static.viu.tv/resized-320/iXjt-6a5N2XF47n6.jpg"
     },
     {
       "id": "idol-i",
-      "title": "16集完",
+      "title": "偶像瘋子",
+      "status": "16集完",
       "url": "https://viu.tv/encore/idol-i",
       "image": "https://static.viu.tv/resized-320/PizYcxn0Y0qqAnuF.jpg"
     },
     {
       "id": "flourished-peony",
-      "title": "32集完",
+      "title": "國色芳華",
+      "status": "32集完",
       "url": "https://viu.tv/encore/flourished-peony",
       "image": "https://static.viu.tv/resized-320/OUWPgEYDwkndYPdN.jpg"
     },
     {
       "id": "ancient-aliens-s17",
-      "title": "更新至3集",
+      "title": "遠古外星人",
+      "status": "更新至3集",
       "url": "https://viu.tv/encore/ancient-aliens-s17",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207589.jpg"
     },
     {
       "id": "their-marriage",
-      "title": "9集完",
+      "title": "幸福的婚姻",
+      "status": "9集完",
       "url": "https://viu.tv/encore/their-marriage",
       "image": "https://static.viu.tv/resized-320/nxAR2_CpcUf-Sy2x.jpg"
     },
     {
       "id": "aaro-all-domain-anomaly-resolution-office",
-      "title": "10集完",
+      "title": "全領域異常解決室",
+      "status": "10集完",
       "url": "https://viu.tv/encore/aaro-all-domain-anomaly-resolution-office",
       "image": "https://static.viu.tv/resized-320/ouTC95GZi1Tm0HDE.jpg"
     },
     {
       "id": "s-line",
-      "title": "7集完",
+      "title": "S Line",
+      "status": "7集完",
       "url": "https://viu.tv/encore/s-line",
       "image": "https://static.viu.tv/resized-320/QhsxsKLQqumfMEHm.jpg"
     },
     {
       "id": "boonie-squad-3",
-      "title": "更新至12集",
+      "title": "熊熊幫幫團 3",
+      "status": "更新至12集",
       "url": "https://viu.tv/encore/boonie-squad-3",
       "image": "https://static.viu.tv/resized-320/wqM2LZi0PBM2dVBy.jpg"
     },
     {
       "id": "kill-my-sins",
-      "title": "30集完",
+      "title": "掌心",
+      "status": "30集完",
       "url": "https://viu.tv/encore/kill-my-sins",
       "image": "https://static.viu.tv/resized-320/f6nseKDU14RVkcQ0.jpg"
     },
     {
       "id": "my-little-pony-tell-your-tale-s1",
-      "title": "更新至2集",
+      "title": "小馬寶莉：小馬國大小事",
+      "status": "更新至2集",
       "url": "https://viu.tv/encore/my-little-pony-tell-your-tale-s1",
       "image": "https://static.viu.tv/resized-320/z0IKkAN_N4GxArgg.jpg"
     },
     {
       "id": "scrabble-s2",
-      "title": "更新至2集",
+      "title": "拼字王爭霸",
+      "status": "更新至2集",
       "url": "https://viu.tv/encore/scrabble-s2",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610230207646.jpg"
     },
     {
       "id": "a-bite-to-eat-with-alice",
-      "title": "更新至12集",
+      "title": "愛麗斯美味共嘗",
+      "status": "更新至12集",
       "url": "https://viu.tv/encore/a-bite-to-eat-with-alice",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206445.jpg"
     },
     {
       "id": "a-perfect-scam",
-      "title": "更新至5集",
+      "title": "A Perfect Scam",
+      "status": "更新至5集",
       "url": "https://viu.tv/encore/a-perfect-scam",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610150207427.jpg"
     },
     {
       "id": "the-summit-uk",
-      "title": "更新至6集",
+      "title": "奪金之巔 - 英國篇",
+      "status": "更新至6集",
       "url": "https://viu.tv/encore/the-summit-uk",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609240206745.jpg"
     },
     {
       "id": "prue-leiths-cotswold-kitchen-s3",
-      "title": "更新至15集",
+      "title": "科茲窩星級廚房",
+      "status": "更新至15集",
       "url": "https://viu.tv/encore/prue-leiths-cotswold-kitchen-s3",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206444.jpg"
     },
     {
       "id": "vanished-history",
-      "title": "更新至9集",
+      "title": "消失的古文明",
+      "status": "更新至9集",
       "url": "https://viu.tv/encore/vanished-history",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608260205811.jpg"
     },
     {
       "id": "dream-home-australia-s2",
-      "title": "更新至1集",
+      "title": "夢想家居大改造 澳洲篇",
+      "status": "更新至1集",
       "url": "https://viu.tv/encore/dream-home-australia-s2",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611130208345.jpg"
     },
     {
       "id": "manhunt-chasing-the-fox",
-      "title": "2集完",
+      "title": "Manhunt: Chasing The Fox",
+      "status": "2集完",
       "url": "https://viu.tv/encore/manhunt-chasing-the-fox",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610230207645.jpg"
     },
     {
       "id": "abandoned-americana-s4",
-      "title": "更新至7集",
+      "title": "失落的阿美利堅",
+      "status": "更新至7集",
       "url": "https://viu.tv/encore/abandoned-americana-s4",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206045.jpg"
     },
     {
       "id": "a-new-zealand-food-story-s4",
-      "title": "更新至4集",
+      "title": "尋味新西蘭",
+      "status": "更新至4集",
       "url": "https://viu.tv/encore/a-new-zealand-food-story-s4",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610150207428.jpg"
     },
     {
       "id": "good-employer-unlocked",
-      "title": "4集完",
+      "title": "解鎖好僱主",
+      "status": "4集完",
       "url": "https://viu.tv/encore/good-employer-unlocked",
       "image": "https://static.viu.tv/resized-320/P8OsOY8agvOLNw1F.jpg"
     },
     {
       "id": "great-continental-railway-journeys-s9",
-      "title": "10集完",
+      "title": "歐洲鐵路深度遊",
+      "status": "10集完",
       "url": "https://viu.tv/encore/great-continental-railway-journeys-s9",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608210205686.jpg"
     },
     {
       "id": "chef-and-my-fridge",
-      "title": "更新至39集",
+      "title": "拜託了冰箱",
+      "status": "更新至39集",
       "url": "https://viu.tv/encore/chef-and-my-fridge",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202509/zh_tw/original_horizontal/s202509180195790.jpg"
     },
     {
       "id": "people-watching-variety-program-monitoring",
-      "title": "更新至78集",
+      "title": "人類觀察學",
+      "status": "更新至78集",
       "url": "https://viu.tv/encore/people-watching-variety-program-monitoring",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202009/zh_tw/original_horizontal/s202009170114644.jpg"
     },
     {
       "id": "mlp-asia-2026",
-      "title": "更新至2集",
+      "title": "MLP Asia 2026",
+      "status": "更新至2集",
       "url": "https://viu.tv/encore/mlp-asia-2026",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611090208146.jpg"
     },
     {
       "id": "hells-kitchen-s23",
-      "title": "更新至10集",
+      "title": "地獄廚房",
+      "status": "更新至10集",
       "url": "https://viu.tv/encore/hells-kitchen-s23",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206446.jpg"
     },
     {
       "id": "love-island-usa-s6",
-      "title": "更新至6集",
+      "title": "求愛島 - 美國篇",
+      "status": "更新至6集",
       "url": "https://viu.tv/encore/love-island-usa-s6",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206049.jpg"
     },
     {
       "id": "burps-butts-and-bones",
-      "title": "更新至18集",
+      "title": "Burps, Butts and Bones",
+      "status": "更新至18集",
       "url": "https://viu.tv/encore/burps-butts-and-bones",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206048.jpg"
     },
     {
       "id": "wild-coastal-canada",
-      "title": "更新至9集",
+      "title": "Wild Coastal Canada",
+      "status": "更新至9集",
       "url": "https://viu.tv/encore/wild-coastal-canada",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206047.jpg"
     },
     {
       "id": "tokuson-life-hacks-s6",
-      "title": "更新至13集",
+      "title": "生活小貼士",
+      "status": "更新至13集",
       "url": "https://viu.tv/encore/tokuson-life-hacks-s6",
       "image": "https://static.viu.tv/resized-320/gjN3TT1Psd83ruSf.jpg"
     },
     {
       "id": "ultraman-teo",
-      "title": "更新至19集",
+      "title": "超人狄奧",
+      "status": "更新至19集",
       "url": "https://viu.tv/encore/ultraman-teo",
       "image": "https://static.viu.tv/resized-320/mFf7PBpNMPwisXgd.jpg"
     },
     {
       "id": "star-detective-precure",
-      "title": "更新至35集",
+      "title": "名偵探光之美少女！",
+      "status": "更新至35集",
       "url": "https://viu.tv/encore/star-detective-precure",
       "image": "https://static.viu.tv/resized-320/Tp8l2HWXk71ywIGM.jpg"
     },
     {
       "id": "password-s2",
-      "title": "更新至7集",
+      "title": "星級解碼",
+      "status": "更新至7集",
       "url": "https://viu.tv/encore/password-s2",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206046.jpg"
     },
     {
       "id": "clean-it-fix-it-s4",
-      "title": "更新至10集",
+      "title": "家居拯救隊",
+      "status": "更新至10集",
       "url": "https://viu.tv/encore/clean-it-fix-it-s4",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608210205684.jpg"
     },
     {
       "id": "canal-boat-diaries-s6",
-      "title": "更新至12集",
+      "title": "英倫運河日誌",
+      "status": "更新至12集",
       "url": "https://viu.tv/encore/canal-boat-diaries-s6",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202607/zh_tw/original_horizontal/s202607150204445.jpg"
     },
     {
       "id": "jonny-jetboy",
-      "title": "20集完",
+      "title": "噴氣小英雄",
+      "status": "20集完",
       "url": "https://viu.tv/encore/jonny-jetboy",
       "image": "https://static.viu.tv/resized-320/mvvCYF8ko4dy95Im.jpg"
     },
     {
       "id": "riddiculous-s2",
-      "title": "25集完",
+      "title": "解謎王挑戰賽",
+      "status": "25集完",
       "url": "https://viu.tv/encore/riddiculous-s2",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202604/zh_tw/original_horizontal/s202604290202246.jpg"
     },
     {
       "id": "food-trail-south-africa-s3",
-      "title": "更新至1集",
+      "title": "南非味覺之路",
+      "status": "更新至1集",
       "url": "https://viu.tv/encore/food-trail-south-africa-s3",
       "image": "https://static.viu.tv/resized-320/JLhx3DIqLFG-Z0ee.jpg"
     },
     {
       "id": "confession-of-pain",
-      "title": "1集完",
+      "title": "傷城",
+      "status": "1集完",
       "url": "https://viu.tv/encore/confession-of-pain",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202105/zh_tw/original_horizontal/s202105060129384.jpg"
     },
     {
       "id": "crime-scene-kitchen-s3",
-      "title": "更新至3集",
+      "title": "甜品鑑證科",
+      "status": "更新至3集",
       "url": "https://viu.tv/encore/crime-scene-kitchen-s3",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609240206725.jpg"
     },
     {
       "id": "the-drowning-pool",
-      "title": "2集完",
+      "title": "The Drowning Pool",
+      "status": "2集完",
       "url": "https://viu.tv/encore/the-drowning-pool",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207586.jpg"
     },
     {
       "id": "get-health-savvy-2026",
-      "title": "5集完",
+      "title": "健康識唔sick",
+      "status": "5集完",
       "url": "https://viu.tv/encore/get-health-savvy-2026",
       "image": "https://static.viu.tv/resized-320/386KsMNi2RPH2nQ0.jpg"
     },
     {
       "id": "cancer-detectives-finding-the-cures",
-      "title": "3集完",
+      "title": "抗癌最前線",
+      "status": "3集完",
       "url": "https://viu.tv/encore/cancer-detectives-finding-the-cures",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609240206746.jpg"
     },
     {
       "id": "prudential-hong-kong-tennis-open-2026",
-      "title": "7集完",
+      "title": "保誠香港網球公開賽2026",
+      "status": "7集完",
       "url": "https://viu.tv/encore/prudential-hong-kong-tennis-open-2026",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610210207544.jpg"
     },
     {
       "id": "beyblade-x-season-3",
-      "title": "更新至134集",
+      "title": "爆旋陀螺X 第3季",
+      "status": "更新至134集",
       "url": "https://viu.tv/encore/beyblade-x-season-3",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202512/zh_tw/original_horizontal/s202512180198808.jpg"
     },
     {
       "id": "mayday-s24",
-      "title": "10集完",
+      "title": "空中浩劫",
+      "status": "10集完",
       "url": "https://viu.tv/encore/mayday-s24",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202607/zh_tw/original_horizontal/s202607140204404.jpg"
     },
     {
       "id": "ultraman-teo-special-recap-episode-another-greetings-from-hyper-space",
-      "title": "1集完",
+      "title": "超人狄奧特別總集篇 續．超越時空的問候",
+      "status": "1集完",
       "url": "https://viu.tv/encore/ultraman-teo-special-recap-episode-another-greetings-from-hyper-space",
       "image": "https://static.viu.tv/resized-320/nNjzR6XaAqhrU7D7.jpg"
     },
     {
       "id": "hktdc-60-years-of-connecting-global-opportunities",
-      "title": "4集完",
+      "title": "香港貿發局 聯繫全球機遇60年",
+      "status": "4集完",
       "url": "https://viu.tv/encore/hktdc-60-years-of-connecting-global-opportunities",
       "image": "https://static.viu.tv/resized-320/ixYk0eIvN16MxhjW.jpg"
     },
     {
       "id": "it-remains",
-      "title": "1集完",
+      "title": "釀魂",
+      "status": "1集完",
       "url": "https://viu.tv/encore/it-remains",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202408/zh_tw/original_horizontal/s202408160181924.jpg"
     },
     {
       "id": "we-are-from-fresh-wave-2026",
-      "title": "9集完",
+      "title": "鮮浪潮．語 2026",
+      "status": "9集完",
       "url": "https://viu.tv/encore/we-are-from-fresh-wave-2026",
       "image": "https://static.viu.tv/resized-320/EFp51tjZjfce4CKL.jpg"
     },
     {
       "id": "japans-number-one-jerk-salaryman",
-      "title": "11集完",
+      "title": "日本第一的爛男人-我的假家人們",
+      "status": "11集完",
       "url": "https://viu.tv/encore/japans-number-one-jerk-salaryman",
       "image": "https://static.viu.tv/resized-320/8wzjvFttXsaYhbMh.jpg"
     },
     {
       "id": "the-hometown-taste",
-      "title": "10集完",
+      "title": "同鄉同味",
+      "status": "10集完",
       "url": "https://viu.tv/encore/the-hometown-taste",
       "image": "https://static.viu.tv/resized-320/NvI56Jm5DakLTiRs.jpg"
     },
     {
       "id": "i-want-to-die-alone",
-      "title": "6集完",
+      "title": "孤獨死又怎樣",
+      "status": "6集完",
       "url": "https://viu.tv/encore/i-want-to-die-alone",
       "image": "https://static.viu.tv/resized-320/rlNpUv1BbsmSEt4H.jpg"
     },
     {
       "id": "ultraman-teo-special-recap-episode-greetings-from-hyper-space",
-      "title": "1集完",
+      "title": "超人狄奧特別總集篇 超越時空的問候",
+      "status": "1集完",
       "url": "https://viu.tv/encore/ultraman-teo-special-recap-episode-greetings-from-hyper-space",
       "image": "https://static.viu.tv/resized-320/N8jQjkqtaZzRQW_T.jpg"
     },
     {
       "id": "audi-football-summit-2026",
-      "title": "1集完",
+      "title": "奧迪足球峰會 2026",
+      "status": "1集完",
       "url": "https://viu.tv/encore/audi-football-summit-2026",
       "image": "https://static.viu.tv/resized-320/KLkkGukUPINhkFsA.jpg"
     },
     {
       "id": "my-troublesome-star",
-      "title": "17集完",
+      "title": "金子般我的明星",
+      "status": "17集完",
       "url": "https://viu.tv/encore/my-troublesome-star",
       "image": "https://static.viu.tv/resized-320/Lb9rx6l1Vs8JByx4.jpg"
     },
     {
       "id": "fifa-world-cup-2026-tm-match-day-1-highlights",
-      "title": "34集完",
+      "title": "FIFA世界盃2026賽日劇場",
+      "status": "34集完",
       "url": "https://viu.tv/encore/fifa-world-cup-2026-tm-match-day-1-highlights",
       "image": "https://static.viu.tv/resized-320/sAS7LuVULquXzSIy.jpg"
     },
     {
       "id": "academia-create-like-and-share-season-4",
-      "title": "6集完",
+      "title": "學界Create, Like and Share 第四季",
+      "status": "6集完",
       "url": "https://viu.tv/encore/academia-create-like-and-share-season-4",
       "image": "https://static.viu.tv/resized-320/hj6kaw6UnhUwD8sC.jpg"
     },
     {
       "id": "are-you-the-one",
-      "title": "40集完",
+      "title": "柳舟記",
+      "status": "40集完",
       "url": "https://viu.tv/encore/are-you-the-one",
       "image": "https://static.viu.tv/resized-320/CZqHnZ1Jqfdv7VkR.jpg"
     },
     {
       "id": "the-8th-kkbox-hong-kong-music-awards-music-reborn",
-      "title": "12集完",
+      "title": "第八屆 KKBOX 香港風雲榜－Music Reborn",
+      "status": "12集完",
       "url": "https://viu.tv/encore/the-8th-kkbox-hong-kong-music-awards-music-reborn",
       "image": "https://static.viu.tv/resized-320/C5AGEkUT6k9H4f7d.jpg"
     },
     {
       "id": "planet-football",
-      "title": "3集完",
+      "title": "香港賽馬會帶俾你",
+      "status": "3集完",
       "url": "https://viu.tv/encore/planet-football",
       "image": "https://static.viu.tv/resized-320/OAV9EdvV7R4Tr8GG.jpg"
     },
     {
       "id": "what-comes-after-love",
-      "title": "8集完",
+      "title": "愛過之後來臨的",
+      "status": "8集完",
       "url": "https://viu.tv/encore/what-comes-after-love",
       "image": "https://static.viu.tv/resized-320/_3helbm0NFh2LkHi.jpg"
     },
     {
       "id": "academia-create-like-and-share-season-3",
-      "title": "更新至13集",
+      "title": "學界Create, Like and Share 第三季",
+      "status": "更新至13集",
       "url": "https://viu.tv/encore/academia-create-like-and-share-season-3",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202510/zh_tw/original_horizontal/s202510300197050.jpg"
     },
     {
       "id": "academia-create-like-and-share-season-2",
-      "title": "更新至15集",
+      "title": "學界Create, Like and Share 第二季",
+      "status": "更新至15集",
       "url": "https://viu.tv/encore/academia-create-like-and-share-season-2",
       "image": "https://static.viu.tv/resized-320/b-GrLHgNEhbNL4xm.jpg"
     },
     {
       "id": "academia-create-like-and-share",
-      "title": "更新至16集",
+      "title": "學界 Create, Like and Share",
+      "status": "更新至16集",
       "url": "https://viu.tv/encore/academia-create-like-and-share",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202410/zh_tw/original_horizontal/s202410090183885.jpg"
     },
     {
       "id": "justice-is-mine-prequel",
-      "title": "5集完",
+      "title": "絕命法官預告篇",
+      "status": "5集完",
       "url": "https://viu.tv/encore/justice-is-mine-prequel",
       "image": "https://static.viu.tv/resized-320/shares/vod_images/vi_voddrama_series_desc_t/202510/zh_tw/original_horizontal/s202510030196267.jpg"
     },
     {
       "id": "boyscation-too",
-      "title": "20集完",
+      "title": "Boyscation Too",
+      "status": "20集完",
       "url": "https://viu.tv/encore/boyscation-too",
       "image": "https://static.viu.tv/resized-320/I4mCWsTfMbC10pvU.jpg"
     }
