@@ -12,17 +12,13 @@ const KEYWORDS = [
 const EXCLUDE = ['动画库', '動畫庫'];
 const OUT = path.resolve('docs/data/pantv.json');
 const MAX_KEEP = 500;
-const MAX_TITLE_FETCH = 40;
+const MASS_NEW_LIMIT = 30;
 
 const norm = (s) => (s || '').replace(/\s+/g, '');
-const isBadTitle = (s) =>
-  !s ||
-  s.length < 2 ||
-  /^new$/i.test(s) ||
-  /^\d+$/.test(s) ||
-  /^\d{4}-\d{1,2}-\d{1,2}/.test(s) ||
-  /(前|ago)$/.test(s) ||
-  /^(上一页|下一页|上一頁|下一頁|尾页|尾頁)$/.test(s);
+const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+const endsEllipsis = (s) => /(\.\.\.|…)$/.test(s);
+
+fs.mkdirSync('debug', { recursive: true });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({
@@ -33,28 +29,26 @@ const ctx = await browser.newContext({
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
 });
 const page = await ctx.newPage();
-const page2 = await ctx.newPage();
 
-async function open(p, url, wait = 4000) {
-  await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await p.waitForTimeout(wait);
+async function open(url, wait = 4000) {
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(wait);
 }
 
-async function titleFromThreadPage(id) {
-  try {
-    await open(page2, `https://www.pantv.net/forum.php?mod=viewthread&tid=${id}`, 1500);
-    let t = (await page2.title()).trim();
-    t = t.split(/\s+-\s+/)[0].trim();
-    if (!t || /提示信息|登录|登錄|Just a moment|Attention Required/i.test(t)) return '';
-    return t;
-  } catch {
-    return '';
-  }
+function idFromHref(href) {
+  const m =
+    href.match(/thread-(\d+)-/) ||
+    href.match(/[?&]tid=(\d+)/) ||
+    href.match(/\/(\d{3,})(?:[-_.][^/]*)?$/) ||
+    href.match(/(\d{3,})(?!.*\d{3,})/);
+  return m ? m[1] : href;
 }
+
+const diag = [];
 
 try {
   // 1. 找板塊
-  await open(page, BASE);
+  await open(BASE);
   const links = await page.$$eval('a', (as) =>
     as.map((a) => ({ text: (a.innerText || a.title || '').trim(), href: a.href }))
   );
@@ -73,111 +67,98 @@ try {
   console.log('找到板塊:', sections);
 
   if (!sections.length) {
-    fs.mkdirSync('debug', { recursive: true });
     fs.writeFileSync('debug/links.txt', links.map((l) => `${l.text}\t${l.href}`).join('\n'));
     throw new Error('首頁找不到指定板塊,請看 debug');
   }
 
   // 2. 抓每個板塊的主題帖
   const found = [];
-  const foundIds = new Set();
+  const foundHref = new Set();
   let okSections = 0;
-  const diag = [];
 
   for (const s of sections) {
     try {
-      await open(page, s.url);
+      await open(s.url);
+      for (let i = 0; i < 3; i++) {
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await page.waitForTimeout(1200);
+      }
+
       const anchors = await page.$$eval('a', (as) =>
         as.map((a) => {
-          const img = a.querySelector('img');
+          const r = a.getBoundingClientRect();
           return {
-            text: (a.innerText || '').trim(),
-            content: (a.textContent || '').trim(),
+            text: (a.innerText || '').replace(/\s+/g, ' ').trim(),
             titleAttr: (a.getAttribute('title') || '').trim(),
-            imgAlt: img ? (img.alt || img.title || '').trim() : '',
-            cls: a.className || '',
             href: a.href,
+            left: Math.round(r.left),
+            vw: window.innerWidth,
           };
         })
       );
 
+      // 只要中間帖子欄:標題夠長、含「粵」或以《開頭、不在右邊欄
+      const cands = anchors.filter((a) => {
+        if (!a.href || a.href.startsWith('javascript') || a.href.endsWith('#')) return false;
+        if (a.href === s.url) return false;
+        if (a.text.length < 8) return false;
+        if (!(/[粤粵]/.test(a.text) || a.text.startsWith('《'))) return false;
+        if (a.left > a.vw * 0.66) return false;
+        if (a.left < a.vw * 0.12) return false;
+        return true;
+      });
+
+      // 依連結分組,挑最像標題的文字
       const groups = new Map();
-      for (const a of anchors) {
-        const m =
-          a.href.match(/thread-(\d+)-/) ||
-          a.href.match(/[?&]tid=(\d+)/) ||
-          a.href.match(/\/t\/(\d+)/);
-        if (!m) continue;
-        if (!groups.has(m[1])) groups.set(m[1], []);
-        groups.get(m[1]).push(a);
+      for (const a of cands) {
+        const key = a.href.split('#')[0];
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(a);
       }
 
       diag.push({
         section: s.name,
         url: s.url,
         totalAnchors: anchors.length,
-        threadGroups: groups.size,
-        sample: [...groups.entries()].slice(0, 5).map(([id, list]) => ({ id, list })),
+        candidates: cands.length,
+        groups: groups.size,
+        sample: [...groups.entries()].slice(0, 8).map(([href, list]) => ({
+          href,
+          texts: list.map((x) => x.text.slice(0, 60)),
+        })),
       });
 
       let n = 0;
-      for (const [id, list] of groups) {
-        if (foundIds.has(id)) continue;
-
-        const xst = list.find((a) => /\bxst\b/.test(a.cls) && !isBadTitle(a.text));
-        let title = xst?.text;
-
-        if (!title) {
-          const cands = list
-            .flatMap((a) => [a.text, a.content, a.titleAttr, a.imgAlt])
-            .filter((t) => !isBadTitle(t))
-            .sort((x, y) => y.length - x.length);
-          title = cands[0] || '';
-        }
-
-        if (/(\.\.\.|…)$/.test(title)) {
-          const full = list
-            .flatMap((a) => [a.titleAttr, a.imgAlt])
-            .find((t) => t && t.length > title.length - 3);
-          if (full) title = full;
-        }
-
-        foundIds.add(id);
-        found.push({
-          id,
-          title,
-          url: `https://www.pantv.net/forum.php?mod=viewthread&tid=${id}`,
-          section: s.name,
-        });
+      for (const [href, list] of groups) {
+        if (foundHref.has(href)) continue;
+        const texts = list.map((a) => a.text);
+        const complete = texts.filter((t) => !endsEllipsis(t));
+        const title = clean(
+          (complete.length ? complete : texts.sort((x, y) => y.length - x.length))[0]
+        );
+        foundHref.add(href);
+        found.push({ id: idFromHref(href), title, url: href, section: s.name });
         n++;
       }
-      console.log(`${s.name}: ${n} 帖(連結群組 ${groups.size},連結總數 ${anchors.length})`);
+      console.log(`${s.name}: ${n} 帖(候選連結 ${cands.length},連結總數 ${anchors.length})`);
       if (n > 0) okSections++;
     } catch (e) {
       console.error(`板塊失敗 ${s.name}:`, e.message);
     }
   }
 
-  if (!okSections) {
-    fs.mkdirSync('debug', { recursive: true });
-    fs.writeFileSync('debug/diag.json', JSON.stringify(diag, null, 2));
-    throw new Error('所有板塊都抓不到主題帖,請看 debug/diag.json');
-  }
+  fs.writeFileSync('debug/diag.json', JSON.stringify(diag, null, 2));
+  await page.screenshot({ path: 'debug/last.png', fullPage: false }).catch(() => {});
 
-  // 3. 比對
+  if (!okSections) throw new Error('所有板塊都抓不到主題帖,請看 debug/diag.json');
+
+  // 3. 比對(編號或標題任一相同,都視為舊帖)
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const prevIds = new Set((prev?.items || []).map((i) => i.id));
-  const fresh = prev ? found.filter((i) => !prevIds.has(i.id)) : [];
-
-  // 標題抓不到的,打開帖子頁面補上(新帖優先)
-  const needTitle = [...fresh, ...found.filter((i) => !fresh.includes(i))].filter((i) => !i.title);
-  let fetched = 0;
-  for (const it of needTitle) {
-    if (fetched >= MAX_TITLE_FETCH) break;
-    fetched++;
-    it.title = await titleFromThreadPage(it.id);
-  }
-  for (const it of found) if (!it.title) it.title = `帖子 ${it.id}`;
+  const prevTitles = new Set((prev?.items || []).map((i) => clean(i.title)));
+  const fresh = prev
+    ? found.filter((i) => !prevIds.has(i.id) && !prevTitles.has(clean(i.title)))
+    : [];
 
   if (!prev || fresh.length) {
     const items = prev ? [...fresh, ...prev.items].slice(0, MAX_KEEP) : found;
@@ -191,7 +172,9 @@ try {
 
   // 4. 推播
   const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_SUBSCRIPTIONS } = process.env;
-  if (fresh.length && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTIONS) {
+  if (fresh.length > MASS_NEW_LIMIT) {
+    console.log(`一次新增 ${fresh.length} 帖,視為重建基準,不推播`);
+  } else if (fresh.length && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTIONS) {
     webpush.setVapidDetails(VAPID_SUBJECT || 'mailto:you@example.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     const parsed = JSON.parse(PUSH_SUBSCRIPTIONS);
     const subs = Array.isArray(parsed) ? parsed : [parsed];
@@ -215,7 +198,7 @@ try {
     console.log('有新帖,但未設定推播參數');
   }
 } catch (e) {
-  fs.mkdirSync('debug', { recursive: true });
+  fs.writeFileSync('debug/diag.json', JSON.stringify(diag, null, 2));
   await page.screenshot({ path: 'debug/fail.png', fullPage: true }).catch(() => {});
   fs.writeFileSync('debug/fail.html', await page.content().catch(() => ''));
   console.error(e);
