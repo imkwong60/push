@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import webpush from 'web-push';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createClient } from '@supabase/supabase-js';
 
 const BASE = 'https://www.pantv.net/forum/';
 const KEYWORDS = [
@@ -170,40 +171,84 @@ try {
   }
   console.log(`共抓 ${found.length} 帖,新增 ${fresh.length} 帖`);
 
-  // 4. 推播
-  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_SUBSCRIPTIONS } = process.env;
+  // 4. 推播（改從 Supabase 讀訂閱）
+  const {
+    VAPID_PUBLIC_KEY,
+    VAPID_PRIVATE_KEY,
+    VAPID_SUBJECT,
+    SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY, // 建議用 service_role，避免 RLS 問題
+  } = process.env;
+
   if (fresh.length > MASS_NEW_LIMIT) {
     console.log(`一次新增 ${fresh.length} 帖,視為重建基準,不推播`);
-  } else if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTIONS) {
-    webpush.setVapidDetails(VAPID_SUBJECT || 'mailto:you@example.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-    const parsed = JSON.parse(PUSH_SUBSCRIPTIONS);
-    const subs = Array.isArray(parsed) ? parsed : [parsed];
-    const payload = JSON.stringify(
-      fresh.length
-        ? {
-            title: `PanTV 新增 ${fresh.length} 帖`,
-            body:
-              fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
-              (fresh.length > 4 ? '\n…' : ''),
-            url: fresh[0].url,
-            icon: './icons/icon-192.png',
-          }
-        : {
-            title: 'PanTV 沒有新片',
-            body: '目前沒有新帖',
-            icon: './icons/icon-192.png',
-          }
+  } else if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
+    webpush.setVapidDetails(
+      VAPID_SUBJECT || 'mailto:you@example.com',
+      VAPID_PUBLIC_KEY,
+      VAPID_PRIVATE_KEY
     );
-    for (const sub of subs) {
-      try {
-        await webpush.sendNotification(sub, payload);
-        console.log(fresh.length ? '已推播' : '已推播（沒有新片）');
-      } catch (e) {
-        console.error('推播失敗', e.statusCode, e.body || e.message);
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { data: rows, error } = await supabase
+      .from('push_subscriptions')
+      .select('id, endpoint, p256dh, auth');
+
+    if (error) {
+      console.error('讀取 push_subscriptions 失敗:', error.message);
+    } else if (!rows?.length) {
+      console.log('Supabase 沒有任何訂閱');
+    } else {
+      const payload = JSON.stringify(
+        fresh.length
+          ? {
+              title: `PanTV 新增 ${fresh.length} 帖`,
+              body:
+                fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
+                (fresh.length > 4 ? '\n…' : ''),
+              url: fresh[0].url,
+              icon: './icons/icon-192.png',
+            }
+          : {
+              title: 'PanTV 沒有新片',
+              body: '目前沒有新帖',
+              icon: './icons/icon-192.png',
+            }
+      );
+
+      for (const row of rows) {
+        const sub = {
+          endpoint: row.endpoint,
+          keys: { p256dh: row.p256dh, auth: row.auth },
+        };
+        try {
+          await webpush.sendNotification(sub, payload);
+          // 成功可更新 last_success_at（可選）
+          await supabase
+            .from('push_subscriptions')
+            .update({
+              last_success_at: new Date().toISOString(),
+              fail_count: 0,
+              last_error: null,
+            })
+            .eq('id', row.id);
+          console.log(fresh.length ? '已推播' : '已推播（沒有新片）', row.endpoint.slice(0, 40) + '…');
+        } catch (e) {
+          console.error('推播失敗', e.statusCode, e.body || e.message);
+          // 失敗可更新 last_failed_at / fail_count（可選）
+          await supabase
+            .from('push_subscriptions')
+            .update({
+              last_failed_at: new Date().toISOString(),
+              fail_count: (row.fail_count || 0) + 1,
+              last_error: String(e.statusCode || e.message).slice(0, 200),
+            })
+            .eq('id', row.id);
+        }
       }
     }
   } else if (fresh.length) {
-    console.log('有新帖,但未設定推播參數');
+    console.log('有新帖,但未設定推播參數（需要 VAPID_* + SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY）');
   } else {
     console.log('沒有新帖,且未設定推播參數');
   }
