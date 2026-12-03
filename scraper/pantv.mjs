@@ -9,10 +9,19 @@ const KEYWORDS = [
   '粤语剧集', '粵語劇集',
   '粤配纪录片', '粵配紀錄片',
 ];
+const EXCLUDE = ['动画库', '動畫庫'];
 const OUT = path.resolve('docs/data/pantv.json');
 const MAX_KEEP = 500;
 
 const norm = (s) => (s || '').replace(/\s+/g, '');
+const isBadTitle = (s) =>
+  !s ||
+  s.length < 2 ||
+  /^new$/i.test(s) ||
+  /^\d+$/.test(s) ||
+  /^\d{4}-\d{1,2}-\d{1,2}/.test(s) ||
+  /(前|ago)$/.test(s) ||
+  /^(上一页|下一页|上一頁|下一頁|尾页|尾頁)$/.test(s);
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({
@@ -41,6 +50,7 @@ try {
   for (const l of links) {
     const t = norm(l.text);
     if (!t || !l.href || seenHref.has(l.href)) continue;
+    if (EXCLUDE.some((k) => t.includes(k))) continue;
     if (KEYWORDS.some((k) => t.includes(k))) {
       seenHref.add(l.href);
       sections.push({ name: l.text.trim(), url: l.href });
@@ -50,31 +60,70 @@ try {
 
   if (!sections.length) {
     fs.mkdirSync('debug', { recursive: true });
-    fs.writeFileSync(
-      'debug/links.txt',
-      links.map((l) => `${l.text}\t${l.href}`).join('\n')
-    );
-    throw new Error('首頁找不到指定板塊(可能被擋、需登入,或名稱不同),請看 debug');
+    fs.writeFileSync('debug/links.txt', links.map((l) => `${l.text}\t${l.href}`).join('\n'));
+    throw new Error('首頁找不到指定板塊,請看 debug');
   }
 
   // 2. 抓每個板塊的主題帖
   const found = [];
+  const foundIds = new Set();
   let okSections = 0;
+
   for (const s of sections) {
     try {
       await open(s.url);
-      const threads = await page.$$eval('a', (as) =>
-        as.map((a) => ({ text: (a.innerText || '').trim(), href: a.href }))
+      const anchors = await page.$$eval('a', (as) =>
+        as.map((a) => ({
+          text: (a.innerText || '').trim(),
+          titleAttr: (a.getAttribute('title') || '').trim(),
+          cls: a.className || '',
+          href: a.href,
+        }))
       );
-      let n = 0;
-      for (const t of threads) {
+
+      // 依帖子 id 分組
+      const groups = new Map();
+      for (const a of anchors) {
         const m =
-          t.href.match(/thread-(\d+)-/) ||
-          t.href.match(/[?&]tid=(\d+)/) ||
-          t.href.match(/\/t\/(\d+)/);
-        if (!m || t.text.length < 2 || /^\d+$/.test(t.text)) continue;
-        if (found.some((f) => f.id === m[1])) continue;
-        found.push({ id: m[1], title: t.text, url: t.href, section: s.name });
+          a.href.match(/thread-(\d+)-/) ||
+          a.href.match(/[?&]tid=(\d+)/) ||
+          a.href.match(/\/t\/(\d+)/);
+        if (!m) continue;
+        if (!groups.has(m[1])) groups.set(m[1], []);
+        groups.get(m[1]).push(a);
+      }
+
+      let n = 0;
+      for (const [id, list] of groups) {
+        if (foundIds.has(id)) continue;
+
+        // 優先:Discuz 標題連結(class 含 xst)
+        const xst = list.find((a) => /\bxst\b/.test(a.cls) && !isBadTitle(a.text));
+        let title = xst?.text;
+
+        if (!title) {
+          // 其次:最長的合理文字(含 title 屬性)
+          const cands = list
+            .flatMap((a) => [a.text, a.titleAttr])
+            .filter((t) => !isBadTitle(t))
+            .sort((x, y) => y.length - x.length);
+          title = cands[0];
+        }
+        if (!title) continue;
+
+        // 若標題被截斷,嘗試用 title 屬性補完整
+        if (/(\.\.\.|…)$/.test(title)) {
+          const full = list.map((a) => a.titleAttr).find((t) => t && t.length > title.length - 3);
+          if (full) title = full;
+        }
+
+        foundIds.add(id);
+        found.push({
+          id,
+          title,
+          url: `https://www.pantv.net/forum.php?mod=viewthread&tid=${id}`,
+          section: s.name,
+        });
         n++;
       }
       console.log(`${s.name}: ${n} 帖`);
@@ -91,7 +140,7 @@ try {
   const fresh = prev ? found.filter((i) => !prevIds.has(i.id)) : [];
 
   if (!prev || fresh.length) {
-    const items = [...fresh, ...(prev?.items || []), ...(prev ? [] : found)].slice(0, MAX_KEEP);
+    const items = prev ? [...fresh, ...prev.items].slice(0, MAX_KEEP) : found;
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(
       OUT,
