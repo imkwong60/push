@@ -1,6 +1,13 @@
 // VAPID 公鑰可公開;私鑰絕不可放在前端
 const VAPID_PUBLIC_KEY = 'BNtUxRU1oQ_pfnfos06sCxB-wXRAXzd0NuNIm26mv7NQWpAbE8KwBTsBmRQowb1lE-aPVUQ6GiYzVb_F__u30Do';
 
+// Supabase
+const SUPABASE_URL = 'https://wanknivxcsrasdkkxmfr.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhbmtuaXZ4Y3NyYXNka2t4bWZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczMzE4NjcsImV4cCI6MjEwMjkwNzg2N30.tqsFimERtYCxoh8J-8FlqxByWtX2gNnyaGo08jditrs';
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const $ = (id) => document.getElementById(id);
 let items = [];
 
@@ -39,17 +46,54 @@ async function enablePush() {
   }
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') return alert('未允許通知權限');
+
   const reg = await navigator.serviceWorker.ready;
   const sub = (await reg.pushManager.getSubscription()) ||
-    await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC_KEY) });
-  $('sub').value = JSON.stringify(sub.toJSON(), null, 2);
+    await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: b64ToU8(VAPID_PUBLIC_KEY)
+    });
+
+  const json = sub.toJSON();
+
+  // 寫入 Supabase
+  const { error } = await supabase
+    .from('push_subscriptions')
+    .upsert(
+      {
+        endpoint: json.endpoint,
+        p256dh: json.keys.p256dh,
+        auth: json.keys.auth
+      },
+      { onConflict: 'endpoint' }   // 需要 table 有 UNIQUE(endpoint)
+    );
+
+  if (error) {
+    console.error(error);
+    // fallback：仍然顯示 JSON 方便手動處理
+    $('sub').value = JSON.stringify(json, null, 2);
+    $('dlg').querySelector('h3').textContent = '寫入 Supabase 失敗';
+    $('dlg').querySelector('p').innerHTML =
+      `錯誤：${error.message}<br>可先複製下方 JSON 手動處理，或先在 Supabase 加上 UNIQUE(endpoint)。`;
+    $('dlg').showModal();
+    return;
+  }
+
+  // 成功
+  $('sub').value = JSON.stringify(json, null, 2);
+  $('dlg').querySelector('h3').textContent = '推播訂閱成功（已寫入 Supabase）';
+  $('dlg').querySelector('p').innerHTML =
+    'Subscription 已儲存到 <code>push_subscriptions</code> 表。<br>下方 JSON 僅作備援，一般不用再貼到 GitHub Secrets。';
   $('dlg').showModal();
 }
 
 $('q').addEventListener('input', render);
 $('reload').onclick = load;
-$('push').onclick = () => enablePush().catch((e) => alert('訂閱失敗:' + e.message));
-$('copy').onclick = async () => { await navigator.clipboard.writeText($('sub').value); $('copy').textContent = '已複製'; };
+$('push').onclick = () => enablePush().catch((e) => alert('訂閱失敗: ' + e.message));
+$('copy').onclick = async () => {
+  await navigator.clipboard.writeText($('sub').value);
+  $('copy').textContent = '已複製';
+};
 $('close').onclick = () => $('dlg').close();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
