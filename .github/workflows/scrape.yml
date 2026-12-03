@@ -2,7 +2,7 @@ name: Scrape ViuTV encore
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   # 每 6 小時(UTC)
+     - cron: '0 12 * * *
   workflow_dispatch:
 
 permissions:
