@@ -1,0 +1,136 @@
+import { chromium } from 'playwright';
+import webpush from 'web-push';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const BASE = 'https://www.pantv.net/forum/';
+const KEYWORDS = [
+  '粤语动画', '粵語動畫',
+  '粤语剧集', '粵語劇集',
+  '粤配纪录片', '粵配紀錄片',
+];
+const OUT = path.resolve('docs/data/pantv.json');
+const MAX_KEEP = 500;
+
+const norm = (s) => (s || '').replace(/\s+/g, '');
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({
+  locale: 'zh-HK',
+  timezoneId: 'Asia/Hong_Kong',
+  viewport: { width: 1280, height: 900 },
+  userAgent:
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+});
+const page = await ctx.newPage();
+
+async function open(url) {
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(4000);
+}
+
+try {
+  // 1. 找板塊
+  await open(BASE);
+  const links = await page.$$eval('a', (as) =>
+    as.map((a) => ({ text: (a.innerText || a.title || '').trim(), href: a.href }))
+  );
+
+  const sections = [];
+  const seenHref = new Set();
+  for (const l of links) {
+    const t = norm(l.text);
+    if (!t || !l.href || seenHref.has(l.href)) continue;
+    if (KEYWORDS.some((k) => t.includes(k))) {
+      seenHref.add(l.href);
+      sections.push({ name: l.text.trim(), url: l.href });
+    }
+  }
+  console.log('找到板塊:', sections);
+
+  if (!sections.length) {
+    fs.mkdirSync('debug', { recursive: true });
+    fs.writeFileSync(
+      'debug/links.txt',
+      links.map((l) => `${l.text}\t${l.href}`).join('\n')
+    );
+    throw new Error('首頁找不到指定板塊(可能被擋、需登入,或名稱不同),請看 debug');
+  }
+
+  // 2. 抓每個板塊的主題帖
+  const found = [];
+  let okSections = 0;
+  for (const s of sections) {
+    try {
+      await open(s.url);
+      const threads = await page.$$eval('a', (as) =>
+        as.map((a) => ({ text: (a.innerText || '').trim(), href: a.href }))
+      );
+      let n = 0;
+      for (const t of threads) {
+        const m =
+          t.href.match(/thread-(\d+)-/) ||
+          t.href.match(/[?&]tid=(\d+)/) ||
+          t.href.match(/\/t\/(\d+)/);
+        if (!m || t.text.length < 2 || /^\d+$/.test(t.text)) continue;
+        if (found.some((f) => f.id === m[1])) continue;
+        found.push({ id: m[1], title: t.text, url: t.href, section: s.name });
+        n++;
+      }
+      console.log(`${s.name}: ${n} 帖`);
+      if (n > 0) okSections++;
+    } catch (e) {
+      console.error(`板塊失敗 ${s.name}:`, e.message);
+    }
+  }
+  if (!okSections) throw new Error('所有板塊都抓不到主題帖,請看 debug');
+
+  // 3. 比對
+  const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  const prevIds = new Set((prev?.items || []).map((i) => i.id));
+  const fresh = prev ? found.filter((i) => !prevIds.has(i.id)) : [];
+
+  if (!prev || fresh.length) {
+    const items = [...fresh, ...(prev?.items || []), ...(prev ? [] : found)].slice(0, MAX_KEEP);
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(
+      OUT,
+      JSON.stringify({ updatedAt: new Date().toISOString(), sections, items }, null, 2)
+    );
+  }
+  console.log(`共抓 ${found.length} 帖,新增 ${fresh.length} 帖`);
+
+  // 4. 推播
+  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_SUBSCRIPTIONS } = process.env;
+  if (fresh.length && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTIONS) {
+    webpush.setVapidDetails(VAPID_SUBJECT || 'mailto:you@example.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+    const parsed = JSON.parse(PUSH_SUBSCRIPTIONS);
+    const subs = Array.isArray(parsed) ? parsed : [parsed];
+    const payload = JSON.stringify({
+      title: `PanTV 新增 ${fresh.length} 帖`,
+      body:
+        fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
+        (fresh.length > 4 ? '\n…' : ''),
+      url: fresh[0].url,
+      icon: './icons/icon-192.png',
+    });
+    for (const sub of subs) {
+      try {
+        await webpush.sendNotification(sub, payload);
+        console.log('已推播');
+      } catch (e) {
+        console.error('推播失敗', e.statusCode, e.body || e.message);
+      }
+    }
+  } else if (fresh.length) {
+    console.log('有新帖,但未設定推播參數');
+  }
+} catch (e) {
+  fs.mkdirSync('debug', { recursive: true });
+  await page.screenshot({ path: 'debug/fail.png', fullPage: true }).catch(() => {});
+  fs.writeFileSync('debug/fail.html', await page.content().catch(() => ''));
+  console.error(e);
+  process.exitCode = 1;
+} finally {
+  await browser.close();
+}
