@@ -1,4 +1,4 @@
-const CACHE = 'viu-shell-v1';
+const CACHE = 'viu-shell-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
