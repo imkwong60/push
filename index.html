@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ViuTV 外購劇追蹤</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--fg:#14161a;--mut:#6b7280;--acc:#f5a300;--bd:#e5e7eb}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#1a1d23;--fg:#eceef1;--mut:#9aa3b0;--bd:#2a2e36}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  header{position:sticky;top:0;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--bd);z-index:5}
+  h1{font-size:18px;margin:0 0 8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=search]{flex:1;min-width:140px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+  button{padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+  button.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+  .meta{color:var(--mut);font-size:12px;margin-top:6px}
+  main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+  a.card img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--bd);display:block}
+  a.card span{display:block;padding:8px 10px;font-size:13px;font-weight:600}
+  .rank{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
+  .wrap{position:relative}
+  dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--fg);max-width:520px;width:92vw}
+  textarea{width:100%;height:160px;font:12px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>📺 ViuTV 外購劇(最多人睇)</h1>
+  <div class="row">
+    <input id="q" type="search" placeholder="搜尋劇名…">
+    <button id="reload">重新整理</button>
+    <button id="push" class="pri">開啟通知</button>
+  </div>
+  <div class="meta" id="meta">載入中…</div>
+</header>
+<main id="list"></main>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">推播訂閱已建立</h3>
+  <p style="font-size:13px;color:var(--mut)">複製下方 JSON,貼到 GitHub 專案 Settings → Secrets → <b>PUSH_SUBSCRIPTIONS</b>(多台裝置請包成陣列 <code>[ {...}, {...} ]</code>)。</p>
+  <textarea id="sub" readonly></textarea>
+  <div class="row" style="margin-top:10px;justify-content:flex-end">
+    <button id="copy" class="pri">複製</button>
+    <button id="close">關閉</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
