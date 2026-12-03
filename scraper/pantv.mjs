@@ -12,6 +12,7 @@ const KEYWORDS = [
 const EXCLUDE = ['动画库', '動畫庫'];
 const OUT = path.resolve('docs/data/pantv.json');
 const MAX_KEEP = 500;
+const MAX_TITLE_FETCH = 40;
 
 const norm = (s) => (s || '').replace(/\s+/g, '');
 const isBadTitle = (s) =>
@@ -32,15 +33,28 @@ const ctx = await browser.newContext({
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
 });
 const page = await ctx.newPage();
+const page2 = await ctx.newPage();
 
-async function open(url) {
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(4000);
+async function open(p, url, wait = 4000) {
+  await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await p.waitForTimeout(wait);
+}
+
+async function titleFromThreadPage(id) {
+  try {
+    await open(page2, `https://www.pantv.net/forum.php?mod=viewthread&tid=${id}`, 1500);
+    let t = (await page2.title()).trim();
+    t = t.split(/\s+-\s+/)[0].trim();
+    if (!t || /提示信息|登录|登錄|Just a moment|Attention Required/i.test(t)) return '';
+    return t;
+  } catch {
+    return '';
+  }
 }
 
 try {
   // 1. 找板塊
-  await open(BASE);
+  await open(page, BASE);
   const links = await page.$$eval('a', (as) =>
     as.map((a) => ({ text: (a.innerText || a.title || '').trim(), href: a.href }))
   );
@@ -68,20 +82,25 @@ try {
   const found = [];
   const foundIds = new Set();
   let okSections = 0;
+  const diag = [];
 
   for (const s of sections) {
     try {
-      await open(s.url);
+      await open(page, s.url);
       const anchors = await page.$$eval('a', (as) =>
-        as.map((a) => ({
-          text: (a.innerText || '').trim(),
-          titleAttr: (a.getAttribute('title') || '').trim(),
-          cls: a.className || '',
-          href: a.href,
-        }))
+        as.map((a) => {
+          const img = a.querySelector('img');
+          return {
+            text: (a.innerText || '').trim(),
+            content: (a.textContent || '').trim(),
+            titleAttr: (a.getAttribute('title') || '').trim(),
+            imgAlt: img ? (img.alt || img.title || '').trim() : '',
+            cls: a.className || '',
+            href: a.href,
+          };
+        })
       );
 
-      // 依帖子 id 分組
       const groups = new Map();
       for (const a of anchors) {
         const m =
@@ -93,27 +112,33 @@ try {
         groups.get(m[1]).push(a);
       }
 
+      diag.push({
+        section: s.name,
+        url: s.url,
+        totalAnchors: anchors.length,
+        threadGroups: groups.size,
+        sample: [...groups.entries()].slice(0, 5).map(([id, list]) => ({ id, list })),
+      });
+
       let n = 0;
       for (const [id, list] of groups) {
         if (foundIds.has(id)) continue;
 
-        // 優先:Discuz 標題連結(class 含 xst)
         const xst = list.find((a) => /\bxst\b/.test(a.cls) && !isBadTitle(a.text));
         let title = xst?.text;
 
         if (!title) {
-          // 其次:最長的合理文字(含 title 屬性)
           const cands = list
-            .flatMap((a) => [a.text, a.titleAttr])
+            .flatMap((a) => [a.text, a.content, a.titleAttr, a.imgAlt])
             .filter((t) => !isBadTitle(t))
             .sort((x, y) => y.length - x.length);
-          title = cands[0];
+          title = cands[0] || '';
         }
-        if (!title) continue;
 
-        // 若標題被截斷,嘗試用 title 屬性補完整
         if (/(\.\.\.|…)$/.test(title)) {
-          const full = list.map((a) => a.titleAttr).find((t) => t && t.length > title.length - 3);
+          const full = list
+            .flatMap((a) => [a.titleAttr, a.imgAlt])
+            .find((t) => t && t.length > title.length - 3);
           if (full) title = full;
         }
 
@@ -126,18 +151,33 @@ try {
         });
         n++;
       }
-      console.log(`${s.name}: ${n} 帖`);
+      console.log(`${s.name}: ${n} 帖(連結群組 ${groups.size},連結總數 ${anchors.length})`);
       if (n > 0) okSections++;
     } catch (e) {
       console.error(`板塊失敗 ${s.name}:`, e.message);
     }
   }
-  if (!okSections) throw new Error('所有板塊都抓不到主題帖,請看 debug');
+
+  if (!okSections) {
+    fs.mkdirSync('debug', { recursive: true });
+    fs.writeFileSync('debug/diag.json', JSON.stringify(diag, null, 2));
+    throw new Error('所有板塊都抓不到主題帖,請看 debug/diag.json');
+  }
 
   // 3. 比對
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const prevIds = new Set((prev?.items || []).map((i) => i.id));
   const fresh = prev ? found.filter((i) => !prevIds.has(i.id)) : [];
+
+  // 標題抓不到的,打開帖子頁面補上(新帖優先)
+  const needTitle = [...fresh, ...found.filter((i) => !fresh.includes(i))].filter((i) => !i.title);
+  let fetched = 0;
+  for (const it of needTitle) {
+    if (fetched >= MAX_TITLE_FETCH) break;
+    fetched++;
+    it.title = await titleFromThreadPage(it.id);
+  }
+  for (const it of found) if (!it.title) it.title = `帖子 ${it.id}`;
 
   if (!prev || fresh.length) {
     const items = prev ? [...fresh, ...prev.items].slice(0, MAX_KEEP) : found;
