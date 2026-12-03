@@ -1,6 +1,6 @@
 {
-  "name": "ViuTV 外購劇追蹤",
-  "short_name": "Viu外購劇",
+  "name": "爬蟲本本",
+  "short_name": "爬蟲本本",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
