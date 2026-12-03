@@ -21,7 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm' # 建議加上 cache，加快速度
 
       - run: npm install
 
