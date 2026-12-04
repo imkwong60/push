@@ -253,7 +253,7 @@
   <section class="view-dash">
     <div class="dash" id="dash"></div>
     <p class="meta" style="margin-top:16px">
-      頻率設定目前儲存在本機。實際爬蟲排程由 GitHub Actions 控制；之後可再做成與 Actions 同步。
+      開關與頻率寫入 Supabase <code>scraper_config</code>；Actions 每小時檢查，依 enabled / freq / last_run_at 決定是否真正爬取。
     </p>
   </section>
 
