@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 
+const SCRAPER_ID = 'pantv';
 const BASE = 'https://www.pantv.net/forum/';
 const KEYWORDS = [
   '粤语动画', '粵語動畫',
@@ -15,9 +16,96 @@ const OUT = path.resolve('docs/data/pantv.json');
 const MAX_KEEP = 500;
 const MASS_NEW_LIMIT = 30;
 
+const FREQ_MS = {
+  '1h': 1 * 3600 * 1000,
+  '6h': 6 * 3600 * 1000,
+  '12h': 12 * 3600 * 1000,
+  '23h': 23 * 3600 * 1000,
+  '3d': 3 * 24 * 3600 * 1000,
+  '7d': 7 * 24 * 3600 * 1000,
+};
+
 const norm = (s) => (s || '').replace(/\s+/g, '');
 const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
 const endsEllipsis = (s) => /(\.\.\.|…)$/.test(s);
+
+const {
+  VAPID_PUBLIC_KEY,
+  VAPID_PRIVATE_KEY,
+  VAPID_SUBJECT,
+  SUPABASE_URL,
+  SUPABASE_SERVICE_ROLE_KEY,
+} = process.env;
+
+function getSupabase() {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return null;
+  return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+}
+
+/** 讀取 Dashboard 設定；決定是否應在本次 Actions 執行 */
+async function shouldRun(supabase) {
+  if (!supabase) {
+    console.log('未設定 SUPABASE_*，略過頻率檢查，直接執行');
+    return { run: true, config: null };
+  }
+
+  const { data, error } = await supabase
+    .from('scraper_config')
+    .select('id, enabled, freq, last_run_at')
+    .eq('id', SCRAPER_ID)
+    .maybeSingle();
+
+  if (error) {
+    console.warn('讀取 scraper_config 失敗，預設執行:', error.message);
+    return { run: true, config: null };
+  }
+
+  // 尚無設定列 → 建立預設並執行
+  if (!data) {
+    const row = { id: SCRAPER_ID, enabled: true, freq: '23h', last_run_at: null };
+    await supabase.from('scraper_config').upsert(row, { onConflict: 'id' });
+    console.log('建立預設 scraper_config，執行爬取');
+    return { run: true, config: row };
+  }
+
+  if (!data.enabled) {
+    console.log(`[${SCRAPER_ID}] 已停用 (enabled=false)，跳過`);
+    return { run: false, config: data };
+  }
+
+  const interval = FREQ_MS[data.freq] ?? FREQ_MS['23h'];
+  if (data.last_run_at) {
+    const elapsed = Date.now() - new Date(data.last_run_at).getTime();
+    if (elapsed < interval) {
+      const remainMin = Math.ceil((interval - elapsed) / 60000);
+      console.log(
+        `[${SCRAPER_ID}] 頻率 ${data.freq}，距離上次 ${Math.floor(elapsed / 60000)} 分鐘，尚餘約 ${remainMin} 分鐘，跳過`
+      );
+      return { run: false, config: data };
+    }
+  }
+
+  console.log(`[${SCRAPER_ID}] 啟用中，頻率 ${data.freq}，開始爬取`);
+  return { run: true, config: data };
+}
+
+async function markLastRun(supabase) {
+  if (!supabase) return;
+  const now = new Date().toISOString();
+  const { error } = await supabase
+    .from('scraper_config')
+    .update({ last_run_at: now, updated_at: now })
+    .eq('id', SCRAPER_ID);
+  if (error) console.warn('更新 last_run_at 失敗:', error.message);
+  else console.log('已更新 last_run_at =', now);
+}
+
+// ---------- 主流程 ----------
+const supabase = getSupabase();
+const gate = await shouldRun(supabase);
+if (!gate.run) {
+  process.exit(0);
+}
 
 fs.mkdirSync('debug', { recursive: true });
 
@@ -98,7 +186,6 @@ try {
         })
       );
 
-      // 只要中間帖子欄:標題夠長、含「粵」或以《開頭、不在右邊欄
       const cands = anchors.filter((a) => {
         if (!a.href || a.href.startsWith('javascript') || a.href.endsWith('#')) return false;
         if (a.href === s.url) return false;
@@ -109,7 +196,6 @@ try {
         return true;
       });
 
-      // 依連結分組,挑最像標題的文字
       const groups = new Map();
       for (const a of cands) {
         const key = a.href.split('#')[0];
@@ -153,7 +239,7 @@ try {
 
   if (!okSections) throw new Error('所有板塊都抓不到主題帖,請看 debug/diag.json');
 
-  // 3. 比對(編號或標題任一相同,都視為舊帖)
+  // 3. 比對
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const prevIds = new Set((prev?.items || []).map((i) => i.id));
   const prevTitles = new Set((prev?.items || []).map((i) => clean(i.title)));
@@ -171,25 +257,19 @@ try {
   }
   console.log(`共抓 ${found.length} 帖,新增 ${fresh.length} 帖`);
 
-  // 4. 推播（從新 Supabase push_sub 讀訂閱）
-  const {
-    VAPID_PUBLIC_KEY,
-    VAPID_PRIVATE_KEY,
-    VAPID_SUBJECT,
-    SUPABASE_URL,
-    SUPABASE_SERVICE_ROLE_KEY,
-  } = process.env;
+  // 標記本次已跑（無論有無新帖，都算完成一次排程）
+  await markLastRun(supabase);
 
+  // 4. 推播
   if (fresh.length > MASS_NEW_LIMIT) {
     console.log(`一次新增 ${fresh.length} 帖,視為重建基準,不推播`);
-  } else if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
+  } else if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && supabase) {
     webpush.setVapidDetails(
       VAPID_SUBJECT || 'mailto:you@example.com',
       VAPID_PUBLIC_KEY,
       VAPID_PRIVATE_KEY
     );
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const { data: rows, error } = await supabase
       .from('push_sub')
       .select('id, endpoint, p256dh, auth');
@@ -226,7 +306,6 @@ try {
           console.log(fresh.length ? '已推播' : '已推播（沒有新片）', row.endpoint.slice(0, 40) + '…');
         } catch (e) {
           console.error('推播失敗', e.statusCode, e.body || e.message);
-          // minimal schema：不更新 fail_count；可選之後再擴充欄位
         }
       }
     }
