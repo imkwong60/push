@@ -40,10 +40,21 @@ const SCRAPERS = [
     freqs: ['30m', '1h', '6h'], // workflow 每 30 分鐘觸發一次，故最密 30m
     hasLihkg: true,
   },
+  {
+    id: 'jobsdb',
+    name: 'JobsDB 職位空缺',
+    desc: '關鍵字 + 地區 + 月薪 · 新職位即時通知',
+    dataUrl: 'docs/data/jobsdb.json',
+    defaultEnabled: true,
+    defaultFreq: '3d',
+    freqs: ['3d', '7d'], // workflow 每 3 天觸發一次，故最密 3d
+    hasJobs: true,
+  },
 ];
 
 let marketWatches = [];
 let lihkgWatches = [];
+let jobsWatches = [];
 
 const DCFEVER_CATEGORIES = [
   { id: 'all', label: '全站搜尋' },
@@ -407,6 +418,94 @@ function renderLihkgPanel() {
 }
 
 
+// ========== JobsDB watches ==========
+async function fetchJobsWatches() {
+  try {
+    const { data, error } = await supabase
+      .from('jobsdb_watch')
+      .select('id, keyword, location, salary_min, salary_max, exclude_words, enabled')
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    jobsWatches = data || [];
+  } catch (e) {
+    console.warn('讀取 JobsDB 條件失敗', e.message || e);
+    jobsWatches = [];
+  }
+}
+
+async function addJobsWatch({ keyword, location, min, max, exclude }) {
+  keyword = (keyword || '').trim();
+  location = (location || '').trim();
+  if (!keyword && !location) return alert('請至少輸入關鍵字或地區');
+  const num = (v) => (v === '' || v == null ? null : Math.max(0, Number(v)));
+  const row = {
+    keyword: keyword || null,
+    location: location || null,
+    salary_min: num(min),
+    salary_max: num(max),
+    exclude_words: (exclude || '').trim() || null,
+    enabled: true,
+  };
+  const { data, error } = await supabase.from('jobsdb_watch').insert(row).select().single();
+  if (error) return alert('新增失敗：' + error.message);
+  jobsWatches.push(data);
+  setMetaHint('已新增職位條件：' + (keyword || location));
+  renderDash();
+}
+
+async function removeJobsWatch(id) {
+  const { error } = await supabase.from('jobsdb_watch').delete().eq('id', id);
+  if (error) return alert('刪除失敗：' + error.message);
+  jobsWatches = jobsWatches.filter((w) => String(w.id) !== String(id));
+  setMetaHint('已刪除條件');
+  renderDash();
+}
+
+async function toggleJobsWatch(id, enabled) {
+  const { error } = await supabase.from('jobsdb_watch').update({ enabled }).eq('id', id);
+  if (error) return alert('更新失敗：' + error.message);
+  const w = jobsWatches.find((x) => String(x.id) === String(id));
+  if (w) w.enabled = enabled;
+  renderDash();
+}
+
+function renderJobsPanel() {
+  const rows = jobsWatches
+    .map((w) => {
+      const salary =
+        w.salary_min != null || w.salary_max != null
+          ? `月薪 HK$${w.salary_min ?? '—'} – ${w.salary_max ?? '—'}`
+          : '不限薪金';
+      return `
+    <div class="watch-row">
+      <label class="toggle" title="啟用此條件">
+        <input type="checkbox" data-jb-toggle="${w.id}" ${w.enabled ? 'checked' : ''}>
+        <span></span>
+      </label>
+      <span class="watch-kw">${esc(w.keyword || '(全部職位)')}</span>
+      ${w.location ? `<span class="watch-cat">${esc(w.location)}</span>` : ''}
+      <span class="watch-price">${salary}${w.exclude_words ? ' · 排除 ' + esc(w.exclude_words) : ''}</span>
+      <button type="button" class="ghost" data-jb-del="${w.id}">刪</button>
+    </div>`;
+    })
+    .join('');
+
+  return `
+    <div class="watch-panel">
+      <div class="watch-title">職位搜尋條件（每個條件讀最近 7 日、最新刊登第一頁）</div>
+      ${rows || '<div class="meta">尚未新增條件</div>'}
+      <div class="watch-form">
+        <input id="jb-kw" type="text" placeholder="關鍵字 例如 data analyst" maxlength="80">
+        <input id="jb-loc" type="text" placeholder="地區（英文）例如 Kwun Tong" maxlength="60" style="min-width:110px;flex:0 1 160px">
+        <input id="jb-min" type="number" placeholder="月薪最低" min="0" step="1000">
+        <input id="jb-max" type="number" placeholder="月薪最高" min="0" step="1000">
+        <input id="jb-ex" type="text" placeholder="排除字眼 例如 intern senior" maxlength="80">
+        <button type="button" class="pri" id="jb-add">新增</button>
+      </div>
+    </div>`;
+}
+
+
 // 資料快取
 const cache = {}; // id -> { updatedAt, items, sections? }
 
@@ -498,6 +597,7 @@ function renderDash() {
         </div>
         ${s.hasWatches ? renderWatchPanel() : ''}
         ${s.hasLihkg ? renderLihkgPanel() : ''}
+        ${s.hasJobs ? renderJobsPanel() : ''}
       </article>
     `;
   }).join('');
@@ -549,6 +649,27 @@ function renderDash() {
   $('dash').querySelectorAll('[data-lk-toggle]').forEach((el) => {
     el.onchange = () => toggleLihkgWatch(el.dataset.lkToggle, el.checked);
   });
+
+  // JobsDB watches
+  const jbAdd = $('jb-add');
+  if (jbAdd) {
+    jbAdd.onclick = () =>
+      addJobsWatch({
+        keyword: $('jb-kw').value,
+        location: $('jb-loc').value,
+        min: $('jb-min').value,
+        max: $('jb-max').value,
+        exclude: $('jb-ex').value,
+      });
+  }
+  $('dash').querySelectorAll('[data-jb-del]').forEach((el) => {
+    el.onclick = () => {
+      if (confirm('刪除此條件？')) removeJobsWatch(el.dataset.jbDel);
+    };
+  });
+  $('dash').querySelectorAll('[data-jb-toggle]').forEach((el) => {
+    el.onchange = () => toggleJobsWatch(el.dataset.jbToggle, el.checked);
+  });
 }
 
 let currentListId = null;
@@ -580,7 +701,24 @@ function renderList() {
     return;
   }
 
-  $('list').classList.toggle('text-list', currentListId === 'lihkg');
+  $('list').classList.toggle('text-list', currentListId === 'lihkg' || currentListId === 'jobsdb');
+  if (currentListId === 'jobsdb') {
+    $('list').innerHTML = rows
+      .map(
+        (it) => `
+        <a class="item thread" href="${esc(it.url)}" target="_blank" rel="noopener">
+          <span class="title">${esc(it.title)}</span>
+          <span class="thread-meta">
+            ${it.company ? `<strong>${esc(it.company)}</strong>` : ''}
+            ${it.location ? `<span>📍 ${esc(it.location)}</span>` : ''}
+            ${it.salary ? `<span class="price-tag" style="margin:0">${esc(it.salary)}</span>` : ''}
+            <span>${esc(it.postedText || fmtTime(it.firstSeen))}</span>
+          </span>
+        </a>`
+      )
+      .join('');
+    return;
+  }
   if (currentListId === 'lihkg') {
     $('list').innerHTML = rows
       .map(
@@ -618,6 +756,7 @@ async function loadAll() {
   await fetchAllSettings();
   await fetchMarketWatches();
   await fetchLihkgWatches();
+  await fetchJobsWatches();
   await Promise.all(SCRAPERS.map(loadScraperData));
   const total = SCRAPERS.reduce((n, s) => n + (cache[s.id]?.items?.length || 0), 0);
   const times = SCRAPERS.map((s) => cache[s.id]?.updatedAt).filter(Boolean);
