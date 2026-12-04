@@ -17,7 +17,11 @@ import { createClient } from '@supabase/supabase-js';
 
 const SCRAPER_ID = 'lihkg';
 const CATEGORY_ID = 1; // 1 = 吹水台
-const CATEGORY_URL = `https://lihkg.com/category/${CATEGORY_ID}`;
+// 「最新」與「熱門」排序各掃一次（熱門帖不一定出現在最新頁）
+const PAGE_URLS = [
+  `https://lihkg.com/category/${CATEGORY_ID}?order=now`,
+  `https://lihkg.com/category/${CATEGORY_ID}?order=hot`,
+];
 const OUT = path.resolve('docs/data/lihkg.json');
 const MAX_KEEP = 300;
 const SCHEDULE_SLACK_MS = 2 * 60 * 1000; // cron 有時間誤差，避免 10m 頻率被隔次跳過
@@ -152,16 +156,20 @@ async function readThreadsFromDom(page) {
     for (const a of document.querySelectorAll('a[href*="/thread/"]')) {
       const m = a.getAttribute('href').match(/\/thread\/(\d+)/);
       if (!m || seen.has(m[1])) continue;
-      const title = (a.innerText || '').trim().split('\n')[0];
-      if (!title) continue;
+      const text = (a.innerText || '').trim();
+      const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) continue;
+      // 卡片內有暱稱 / 時間 / 分類標籤，標題通常最長
+      const title = lines.reduce((x, y) => (y.length > x.length ? y : x), '');
       seen.add(m[1]);
-      out.push({ id: m[1], title });
+      out.push({ id: m[1], title, text: lines.join(' ') });
     }
     return out;
   });
   return rows.map((r) => ({
     id: r.id,
     title: r.title,
+    text: r.text, // 比對用全文（只在 DOM 後備模式）
     url: `https://lihkg.com/thread/${r.id}/page/1`,
     replies: null,
     likes: null,
@@ -171,13 +179,13 @@ async function readThreadsFromDom(page) {
   }));
 }
 
-async function fetchThreads(page) {
+async function fetchThreads(page, url) {
   const netLog = [];
   let resolveApi;
   const apiThreads = new Promise((resolve) => (resolveApi = resolve));
 
   // 不靠 URL：任何 fetch/xhr 回應只要 JSON 長得像帖子列表就收
-  page.on('response', async (r) => {
+  const onResponse = async (r) => {
     const type = r.request().resourceType();
     if (type !== 'fetch' && type !== 'xhr') return;
     const entry = { url: r.url().slice(0, 200), status: r.status() };
@@ -192,15 +200,16 @@ async function fetchThreads(page) {
     } catch {
       /* 非 JSON，略過 */
     }
-  });
+  };
+  page.on('response', onResponse);
 
   try {
-    await page.goto(CATEGORY_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     const items = await Promise.race([
       apiThreads,
       new Promise((resolve) => setTimeout(() => resolve(null), 30000)),
     ]);
-    if (items) return items.map(normalizeThread);
+    if (items) return { mode: 'api', threads: items.map(normalizeThread) };
 
     // API 沒攔到 → 後備讀 DOM
     console.warn('未攔截到帖子 API，改讀頁面 DOM。網絡紀錄：', JSON.stringify(netLog));
@@ -208,13 +217,15 @@ async function fetchThreads(page) {
     const domThreads = await readThreadsFromDom(page);
     if (domThreads.length) {
       console.warn(`DOM 後備讀到 ${domThreads.length} 帖（無回覆數；「最少回覆」會被略過）`);
-      return domThreads;
+      return { mode: 'dom', threads: domThreads };
     }
     const title = await page.title().catch(() => '');
     throw new Error(`API 與 DOM 都讀不到帖子（頁面標題：${title}）`);
   } catch (error) {
-    fs.writeFileSync('debug/lihkg-network.json', JSON.stringify(netLog, null, 2));
+    fs.writeFileSync(`debug/lihkg-network-${url.split('=').pop()}.json`, JSON.stringify(netLog, null, 2));
     throw error;
+  } finally {
+    page.off('response', onResponse);
   }
 }
 
@@ -296,6 +307,7 @@ let page = null;
 try {
   const found = new Map();
   let scanned = 0;
+  let pageErrors = 0;
 
   if (active.length) {
     browser = await launchBrowser();
@@ -307,20 +319,34 @@ try {
     });
     page = await context.newPage();
 
-    const threads = await fetchThreads(page);
+    const byId = new Map();
+    for (const url of PAGE_URLS) {
+      try {
+        const { mode, threads: got } = await fetchThreads(page, url);
+        console.log(`${url} → ${mode} 模式，${got.length} 帖；樣本：`);
+        for (const t of got.slice(0, 5)) console.log(`   · [${t.replies ?? '?'}回覆] ${t.title}`);
+        for (const t of got) if (!byId.has(t.id)) byId.set(t.id, t);
+      } catch (error) {
+        console.error(`掃描失敗 ${url}:`, error.message);
+        pageErrors++;
+      }
+    }
+    if (!byId.size) throw new Error('兩個排序頁都讀不到帖子');
+    const threads = [...byId.values()];
     scanned = threads.length;
-    console.log(`連登吹水台抓到 ${scanned} 帖`);
+    console.log(`合共 ${scanned} 帖（已去重）`);
 
     for (const thread of threads) {
       for (const watch of active) {
         if (thread.replies != null && thread.replies < (watch.min_replies || 0)) continue;
-        if (!matches(thread.title, watch)) continue;
+        if (!matches(thread.text || thread.title, watch)) continue;
         const id = String(watch.id);
         const existing = found.get(thread.id);
         if (existing) {
           existing.watchIds.push(id);
         } else {
-          found.set(thread.id, { ...thread, keyword: watch.keyword, watchIds: [id] });
+          const { text, ...rest } = thread; // text 只供比對，不寫入 JSON
+          found.set(thread.id, { ...rest, keyword: watch.keyword, watchIds: [id] });
         }
       }
     }
