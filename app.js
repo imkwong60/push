@@ -35,6 +35,20 @@ const SCRAPERS = [
 /** carousell_watch rows */
 let carousellWatches = [];
 
+const CAROUSELL_CATEGORIES = [
+  { id: 'all', label: '全站搜尋' },
+  { id: '461', label: '電腦科技' },
+  { id: '462', label: '手提電話' },
+  { id: '531', label: '電子遊戲' },
+  { id: '5462', label: '家庭電器' },
+  { id: '459', label: '音響器材' },
+  { id: '6', label: '攝影器材' },
+];
+function catLabel(id) {
+  return CAROUSELL_CATEGORIES.find((c) => c.id === id)?.label || id || '全站';
+}
+
+
 const FREQ_OPTIONS = [
   { value: '1h', label: '每小時', ms: 1 * 3600 * 1000 },
   { value: '6h', label: '每 6 小時', ms: 6 * 3600 * 1000 },
@@ -202,7 +216,7 @@ async function fetchCarousellWatches() {
   try {
     const { data, error } = await supabase
       .from('carousell_watch')
-      .select('id, keyword, price_min, price_max, enabled')
+      .select('id, keyword, price_min, price_max, category, enabled')
       .order('created_at', { ascending: true });
     if (error) throw error;
     carousellWatches = data || [];
@@ -212,13 +226,14 @@ async function fetchCarousellWatches() {
   }
 }
 
-async function addCarousellWatch(keyword, priceMin, priceMax) {
+async function addCarousellWatch(keyword, priceMin, priceMax, category) {
   keyword = (keyword || '').trim();
   if (!keyword) return alert('請輸入關鍵字');
   const row = {
     keyword,
     price_min: priceMin === '' || priceMin == null ? null : Number(priceMin),
     price_max: priceMax === '' || priceMax == null ? null : Number(priceMax),
+    category: category || 'all',
     enabled: true,
   };
   const { data, error } = await supabase.from('carousell_watch').insert(row).select().single();
@@ -263,18 +278,24 @@ function renderWatchPanel() {
         <span></span>
       </label>
       <span class="watch-kw">${(w.keyword || '').replace(/</g, '&lt;')}</span>
+      <span class="watch-cat">${catLabel(w.category || 'all')}</span>
       <span class="watch-price">HK$${w.price_min ?? '—'} – ${w.price_max ?? '—'}</span>
       <button type="button" class="ghost" data-watch-del="${w.id}">刪</button>
     </div>`
     )
     .join('');
 
+  const catOpts = CAROUSELL_CATEGORIES.map(
+    (c) => `<option value="${c.id}">${c.label}</option>`
+  ).join('');
+
   return `
     <div class="watch-panel">
-      <div class="watch-title">監控關鍵字</div>
+      <div class="watch-title">監控關鍵字（只爬約 2 頁 · 點「顯示更多結果」）</div>
       ${rows || '<div class="meta">尚未新增關鍵字</div>'}
       <div class="watch-form">
         <input id="cw-kw" type="text" placeholder="關鍵字 例如 iPhone 15" maxlength="80">
+        <select id="cw-cat">${catOpts}</select>
         <input id="cw-min" type="number" placeholder="最低價" min="0" step="1">
         <input id="cw-max" type="number" placeholder="最高價" min="0" step="1">
         <button type="button" class="pri" id="cw-add">新增</button>
@@ -393,7 +414,7 @@ function renderDash() {
   const addBtn = $('cw-add');
   if (addBtn) {
     addBtn.onclick = () =>
-      addCarousellWatch($('cw-kw').value, $('cw-min').value, $('cw-max').value).then(() => {
+      addCarousellWatch($('cw-kw').value, $('cw-min').value, $('cw-max').value, $('cw-cat')?.value || 'all').then(() => {
         if ($('cw-kw')) $('cw-kw').value = '';
         if ($('cw-min')) $('cw-min').value = '';
         if ($('cw-max')) $('cw-max').value = '';
