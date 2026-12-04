@@ -221,7 +221,7 @@ async function scrapeKeyword(page, keyword, priceMin, priceMax) {
     });
   }
   console.log(`  → 頁面 ${raw.length} 項，符合價錢 ${out.length} 項`);
-  return out;
+  return { items: out, rawCount: raw.length };
 }
 
 // ---------- main ----------
@@ -261,6 +261,7 @@ const page = await ctx.newPage();
 
 const found = [];
 const foundIds = new Set();
+let totalRawCount = 0;
 
 try {
   // 先逛首頁一下更像真人
@@ -269,8 +270,9 @@ try {
 
   for (const w of watches) {
     try {
-      const list = await scrapeKeyword(page, w.keyword, w.price_min, w.price_max);
-      for (const it of list) {
+      const result = await scrapeKeyword(page, w.keyword, w.price_min, w.price_max);
+      totalRawCount += result.rawCount;
+      for (const it of result.items) {
         if (foundIds.has(it.id)) continue;
         foundIds.add(it.id);
         found.push({ ...it, watchId: w.id });
@@ -283,6 +285,12 @@ try {
   }
 
   await page.screenshot({ path: 'debug/carousell-last.png', fullPage: false }).catch(() => {});
+
+  if (totalRawCount === 0) {
+    fs.writeFileSync('debug/carousell-empty.html', await page.content());
+    await page.screenshot({ path: 'debug/carousell-empty.png', fullPage: false });
+    throw new Error('所有關鍵字均未抽取到 listing；保留現有 JSON，請檢查 debug artifact');
+  }
 
   // 與舊資料比對
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
