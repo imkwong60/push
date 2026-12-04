@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:18:32.171Z",
+  "updatedAt": "2026-12-04T21:10:00.013Z",
   "watches": [
     {
       "id": 1,
@@ -14,54 +14,51 @@
       "enabled": true
     },
     {
-      "id": 4,
-      "keyword": "Bug價",
+      "id": 7,
+      "keyword": "突發",
       "min_replies": 0,
       "enabled": true
     },
     {
-      "id": 5,
-      "keyword": "Bitcoin",
+      "id": 8,
+      "keyword": "小鳳姐",
       "min_replies": 0,
       "enabled": true
     },
     {
-      "id": 6,
-      "keyword": "Aa",
+      "id": 9,
+      "keyword": "機票",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 10,
+      "keyword": "月經",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 11,
+      "keyword": "樓市",
       "min_replies": 0,
       "enabled": true
     }
   ],
   "items": [
     {
-      "id": "4187825",
-      "title": "拍拖食飯AA制，正常嗎？",
-      "url": "https://lihkg.com/thread/4187825/page/1",
-      "replies": 195,
-      "likes": 198,
-      "dislikes": 18,
-      "nickname": "生存好難",
-      "createdAt": "2026-12-04T01:21:14.000Z",
-      "keyword": "Aa",
+      "id": "4187900",
+      "title": "蔡天鳳碎屍案「超級凶宅」都有買家敲門！樓市熱浪席捲全城，大陽春一觸即發？",
+      "url": "https://lihkg.com/thread/4187900/page/1",
+      "replies": 77,
+      "likes": 5,
+      "dislikes": 50,
+      "nickname": "wuwuwawawuwa",
+      "createdAt": "2026-12-04T04:42:20.000Z",
+      "keyword": "樓市",
       "watchIds": [
-        "6"
+        "11"
       ],
-      "firstSeen": "2026-12-04T12:18:32.163Z"
-    },
-    {
-      "id": "4187603",
-      "title": "Bitcoin 玩撚完了",
-      "url": "https://lihkg.com/thread/4187603/page/1",
-      "replies": 169,
-      "likes": 127,
-      "dislikes": 29,
-      "nickname": "馬掃墓",
-      "createdAt": "2026-12-03T09:53:52.000Z",
-      "keyword": "Bitcoin",
-      "watchIds": [
-        "5"
-      ],
-      "firstSeen": "2026-12-04T12:09:10.739Z"
+      "firstSeen": "2026-12-04T21:10:00.013Z"
     }
   ]
 }
