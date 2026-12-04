@@ -29,14 +29,18 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
 
+      - name: Install xvfb (headed browser)
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
       - name: Scrape JobsDB and notify
         env:
+          JOBSDB_HEADED: '1'
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: node scraper/jobsdb.mjs
+        run: xvfb-run -a node scraper/jobsdb.mjs
 
       - name: Upload debug on failure
         if: failure()
