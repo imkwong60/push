@@ -30,9 +30,20 @@ const SCRAPERS = [
     defaultFreq: '6h',
     hasWatches: true,
   },
+  {
+    id: 'lihkg',
+    name: 'LIHKG 連登 吹水台',
+    desc: '自設關鍵字 · 標題命中即推播',
+    dataUrl: 'docs/data/lihkg.json',
+    defaultEnabled: true,
+    defaultFreq: '30m',
+    freqs: ['10m', '30m', '1h', '6h'],
+    hasLihkg: true,
+  },
 ];
 
 let marketWatches = [];
+let lihkgWatches = [];
 
 const DCFEVER_CATEGORIES = [
   { id: 'all', label: '全站搜尋' },
@@ -61,6 +72,8 @@ function catLabel(id) {
 
 
 const FREQ_OPTIONS = [
+  { value: '10m', label: '每 10 分鐘', ms: 10 * 60 * 1000 },
+  { value: '30m', label: '每 30 分鐘', ms: 30 * 60 * 1000 },
   { value: '1h', label: '每小時', ms: 1 * 3600 * 1000 },
   { value: '6h', label: '每 6 小時', ms: 6 * 3600 * 1000 },
   { value: '12h', label: '每 12 小時', ms: 12 * 3600 * 1000 },
@@ -315,6 +328,85 @@ function renderWatchPanel() {
 }
 
 
+// ========== LIHKG watch keywords ==========
+const esc = (v) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+async function fetchLihkgWatches() {
+  try {
+    const { data, error } = await supabase
+      .from('lihkg_watch')
+      .select('id, keyword, min_replies, enabled')
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    lihkgWatches = data || [];
+  } catch (e) {
+    console.warn('讀取 LIHKG 關鍵字失敗', e.message || e);
+    lihkgWatches = [];
+  }
+}
+
+async function addLihkgWatch(keyword, minReplies) {
+  keyword = (keyword || '').trim();
+  if (!keyword) return alert('請輸入關鍵字');
+  const row = {
+    keyword,
+    min_replies: minReplies === '' || minReplies == null ? 0 : Math.max(0, Number(minReplies)),
+    enabled: true,
+  };
+  const { data, error } = await supabase.from('lihkg_watch').insert(row).select().single();
+  if (error) return alert('新增失敗：' + error.message);
+  lihkgWatches.push(data);
+  setMetaHint('已新增連登字眼：' + keyword);
+  renderDash();
+}
+
+async function removeLihkgWatch(id) {
+  const { error } = await supabase.from('lihkg_watch').delete().eq('id', id);
+  if (error) return alert('刪除失敗：' + error.message);
+  lihkgWatches = lihkgWatches.filter((w) => String(w.id) !== String(id));
+  setMetaHint('已刪除字眼');
+  renderDash();
+}
+
+async function toggleLihkgWatch(id, enabled) {
+  const { error } = await supabase.from('lihkg_watch').update({ enabled }).eq('id', id);
+  if (error) return alert('更新失敗：' + error.message);
+  const w = lihkgWatches.find((x) => String(x.id) === String(id));
+  if (w) w.enabled = enabled;
+  renderDash();
+}
+
+function renderLihkgPanel() {
+  const rows = lihkgWatches
+    .map(
+      (w) => `
+    <div class="watch-row">
+      <label class="toggle" title="啟用此字眼">
+        <input type="checkbox" data-lk-toggle="${w.id}" ${w.enabled ? 'checked' : ''}>
+        <span></span>
+      </label>
+      <span class="watch-kw">${esc(w.keyword)}</span>
+      <span class="watch-price">${w.min_replies > 0 ? `回覆 ≥ ${w.min_replies}` : '不限回覆'}</span>
+      <button type="button" class="ghost" data-lk-del="${w.id}">刪</button>
+    </div>`
+    )
+    .join('');
+
+  return `
+    <div class="watch-panel">
+      <div class="watch-title">監控字眼（只比對標題）</div>
+      ${rows || '<div class="meta">尚未新增字眼</div>'}
+      <div class="watch-form">
+        <input id="lk-kw" type="text" placeholder="例如 特價 / 快閃 iphone / 特價 -預購" maxlength="80">
+        <input id="lk-min" type="number" placeholder="最少回覆" min="0" step="1">
+        <button type="button" class="pri" id="lk-add">新增</button>
+      </div>
+      <div class="meta">空格 = 且；「-」開頭 = 排除。例：<code>特價 -預購</code>。「最少回覆」可用嚟只收有人討論嘅帖。</div>
+    </div>`;
+}
+
+
 // 資料快取
 const cache = {}; // id -> { updatedAt, items, sections? }
 
@@ -396,7 +488,7 @@ function renderDash() {
           <label>
             頻率
             <select data-freq="${s.id}">
-              ${FREQ_OPTIONS.map(
+              ${FREQ_OPTIONS.filter((f) => !s.freqs || s.freqs.includes(f.value) || f.value === st.freq).map(
                 (f) =>
                   `<option value="${f.value}" ${f.value === st.freq ? 'selected' : ''}>${f.label}</option>`
               ).join('')}
@@ -405,6 +497,7 @@ function renderDash() {
           <button data-view="${s.id}" class="pri">查看列表</button>
         </div>
         ${s.hasWatches ? renderWatchPanel() : ''}
+        ${s.hasLihkg ? renderLihkgPanel() : ''}
       </article>
     `;
   }).join('');
@@ -439,6 +532,23 @@ function renderDash() {
   $('dash').querySelectorAll('[data-watch-toggle]').forEach((el) => {
     el.onchange = () => toggleMarketWatch(el.dataset.watchToggle, el.checked);
   });
+
+  // LIHKG watches
+  const lkAdd = $('lk-add');
+  if (lkAdd) {
+    lkAdd.onclick = () => addLihkgWatch($('lk-kw').value, $('lk-min').value);
+    $('lk-kw').onkeydown = (e) => {
+      if (e.key === 'Enter') lkAdd.click();
+    };
+  }
+  $('dash').querySelectorAll('[data-lk-del]').forEach((el) => {
+    el.onclick = () => {
+      if (confirm('刪除此字眼？')) removeLihkgWatch(el.dataset.lkDel);
+    };
+  });
+  $('dash').querySelectorAll('[data-lk-toggle]').forEach((el) => {
+    el.onchange = () => toggleLihkgWatch(el.dataset.lkToggle, el.checked);
+  });
 }
 
 let currentListId = null;
@@ -470,6 +580,23 @@ function renderList() {
     return;
   }
 
+  $('list').classList.toggle('text-list', currentListId === 'lihkg');
+  if (currentListId === 'lihkg') {
+    $('list').innerHTML = rows
+      .map(
+        (it) => `
+        <a class="item thread" href="${esc(it.url)}" target="_blank" rel="noopener">
+          <span class="title">${esc(it.title)}</span>
+          <span class="thread-meta">
+            <span class="watch-cat">${esc(it.keyword || '')}</span>
+            💬 ${it.replies ?? 0} · 👍 ${it.likes ?? 0} · 👎 ${it.dislikes ?? 0} · ${fmtTime(it.createdAt)}
+          </span>
+        </a>`
+      )
+      .join('');
+    return;
+  }
+
   $('list').innerHTML = rows
     .map((it) => {
       const title = (it.title || '').replace(/</g, '&lt;');
@@ -490,6 +617,7 @@ async function loadAll() {
   $('meta').textContent = '載入中…';
   await fetchAllSettings();
   await fetchMarketWatches();
+  await fetchLihkgWatches();
   await Promise.all(SCRAPERS.map(loadScraperData));
   const total = SCRAPERS.reduce((n, s) => n + (cache[s.id]?.items?.length || 0), 0);
   const times = SCRAPERS.map((s) => cache[s.id]?.updatedAt).filter(Boolean);
