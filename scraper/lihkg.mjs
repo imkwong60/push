@@ -90,6 +90,11 @@ async function shouldRun() {
     console.log(`[${SCRAPER_ID}] 已停用，跳過`);
     return false;
   }
+  // 手動 Run（workflow_dispatch）不受頻率限制，方便測試
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+    console.log(`[${SCRAPER_ID}] 手動觸發，略過頻率檢查`);
+    return true;
+  }
   const interval = FREQ_MS[data.freq] ?? FREQ_MS['30m'];
   if (data.last_run_at) {
     const elapsed = Date.now() - new Date(data.last_run_at).getTime();
