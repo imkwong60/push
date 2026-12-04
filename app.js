@@ -37,9 +37,22 @@ const FREQ_OPTIONS = [
 const remoteSettings = {}; // id -> { enabled, freq, last_run_at }
 
 async function fetchAllSettings() {
+  if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+    console.warn('SUPABASE_ANON_KEY 尚未設定，設定只存在本機 UI，不會寫入 Supabase');
+    for (const s of SCRAPERS) {
+      remoteSettings[s.id] = {
+        enabled: s.defaultEnabled ?? true,
+        freq: s.defaultFreq ?? '23h',
+        last_run_at: null,
+      };
+    }
+    return;
+  }
+
   try {
     const { data, error } = await supabase.from('scraper_config').select('*');
     if (error) throw error;
+    console.log('[scraper_config] 讀取', data);
     for (const row of data || []) {
       remoteSettings[row.id] = {
         enabled: !!row.enabled,
@@ -47,7 +60,7 @@ async function fetchAllSettings() {
         last_run_at: row.last_run_at || null,
       };
     }
-    // 確保每個 SCRAPERS 都有預設列（首次使用）
+    // 首次：補預設列
     for (const s of SCRAPERS) {
       if (!remoteSettings[s.id]) {
         const row = {
@@ -56,8 +69,14 @@ async function fetchAllSettings() {
           freq: s.defaultFreq ?? '23h',
           last_run_at: null,
         };
-        remoteSettings[s.id] = row;
-        await supabase.from('scraper_config').upsert(row, { onConflict: 'id' });
+        remoteSettings[s.id] = {
+          enabled: row.enabled,
+          freq: row.freq,
+          last_run_at: null,
+        };
+        const { error: upErr } = await supabase.from('scraper_config').upsert(row, { onConflict: 'id' });
+        if (upErr) console.error('建立預設 scraper_config 失敗', upErr);
+        else console.log('[scraper_config] 已建立預設列', s.id);
       }
     }
   } catch (e) {
@@ -84,7 +103,28 @@ function getScraperSetting(id) {
   };
 }
 
+function setMetaHint(msg, isError = false) {
+  const el = $('meta');
+  if (!el) return;
+  el.dataset.prev = el.dataset.prev || el.textContent;
+  el.textContent = msg;
+  el.style.color = isError ? 'var(--danger, #dc2626)' : '';
+  clearTimeout(setMetaHint._t);
+  setMetaHint._t = setTimeout(() => {
+    el.textContent = el.dataset.prev || el.textContent;
+    el.style.color = '';
+  }, 4000);
+}
+
 async function setScraperSetting(id, patch) {
+  // 明顯錯誤：還沒換 anon key
+  if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+    alert(
+      '尚未設定 SUPABASE_ANON_KEY。\n請打開 app.js，把 YOUR_SUPABASE_ANON_KEY 換成 Supabase Project Settings → API → anon public key。'
+    );
+    return;
+  }
+
   const cur = getScraperSetting(id);
   const next = {
     id,
@@ -97,22 +137,50 @@ async function setScraperSetting(id, patch) {
     freq: next.freq,
     last_run_at: next.last_run_at,
   };
-  // 樂觀更新 UI
   renderDash();
+  setMetaHint(`儲存 ${id} 設定中…`);
+
   try {
-    const { error } = await supabase.from('scraper_config').upsert(
-      {
-        id: next.id,
-        enabled: next.enabled,
-        freq: next.freq,
-        // 不覆寫 last_run_at（由 scraper 寫）
-      },
-      { onConflict: 'id' }
-    );
+    // 用 upsert；只寫 enabled/freq，不動 last_run_at
+    const { data, error } = await supabase
+      .from('scraper_config')
+      .upsert(
+        {
+          id: next.id,
+          enabled: next.enabled,
+          freq: next.freq,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'id' }
+      )
+      .select('id, enabled, freq, last_run_at, updated_at')
+      .single();
+
     if (error) throw error;
+
+    if (data) {
+      remoteSettings[id] = {
+        enabled: !!data.enabled,
+        freq: data.freq || next.freq,
+        last_run_at: data.last_run_at || null,
+      };
+    }
+    console.log('[scraper_config] 已寫入', data || next);
+    setMetaHint(`已同步到 Supabase：${id} → ${next.enabled ? '開' : '關'} / ${next.freq}`);
+    renderDash();
   } catch (e) {
     console.error('寫入 scraper_config 失敗', e);
-    alert('設定寫入 Supabase 失敗：' + (e.message || e) + '\n請確認已建立 scraper_config 表與 RLS。');
+    const msg = e?.message || e?.error_description || String(e);
+    setMetaHint('寫入失敗：' + msg, true);
+    alert(
+      '設定寫入 Supabase 失敗：\n' +
+        msg +
+        '\n\n請檢查：\n' +
+        '1. app.js 的 SUPABASE_ANON_KEY 是否正確\n' +
+        '2. 是否已建立 scraper_config 表\n' +
+        '3. RLS policy 是否允許 anon INSERT/UPDATE\n' +
+        '4. 瀏覽器 Console 有無 CORS / 401 錯誤'
+    );
   }
 }
 
