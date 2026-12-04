@@ -171,13 +171,13 @@ try {
   }
   console.log(`共抓 ${found.length} 帖,新增 ${fresh.length} 帖`);
 
-  // 4. 推播（改從 Supabase 讀訂閱）
+  // 4. 推播（從新 Supabase push_sub 讀訂閱）
   const {
     VAPID_PUBLIC_KEY,
     VAPID_PRIVATE_KEY,
     VAPID_SUBJECT,
     SUPABASE_URL,
-    SUPABASE_SERVICE_ROLE_KEY, // 建議用 service_role，避免 RLS 問題
+    SUPABASE_SERVICE_ROLE_KEY,
   } = process.env;
 
   if (fresh.length > MASS_NEW_LIMIT) {
@@ -191,13 +191,13 @@ try {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const { data: rows, error } = await supabase
-      .from('push_subscriptions')
+      .from('push_sub')
       .select('id, endpoint, p256dh, auth');
 
     if (error) {
-      console.error('讀取 push_subscriptions 失敗:', error.message);
+      console.error('讀取 push_sub 失敗:', error.message);
     } else if (!rows?.length) {
-      console.log('Supabase 沒有任何訂閱');
+      console.log('Supabase push_sub 沒有任何訂閱');
     } else {
       const payload = JSON.stringify(
         fresh.length
@@ -223,27 +223,10 @@ try {
         };
         try {
           await webpush.sendNotification(sub, payload);
-          // 成功可更新 last_success_at（可選）
-          await supabase
-            .from('push_subscriptions')
-            .update({
-              last_success_at: new Date().toISOString(),
-              fail_count: 0,
-              last_error: null,
-            })
-            .eq('id', row.id);
           console.log(fresh.length ? '已推播' : '已推播（沒有新片）', row.endpoint.slice(0, 40) + '…');
         } catch (e) {
           console.error('推播失敗', e.statusCode, e.body || e.message);
-          // 失敗可更新 last_failed_at / fail_count（可選）
-          await supabase
-            .from('push_subscriptions')
-            .update({
-              last_failed_at: new Date().toISOString(),
-              fail_count: (row.fail_count || 0) + 1,
-              last_error: String(e.statusCode || e.message).slice(0, 200),
-            })
-            .eq('id', row.id);
+          // minimal schema：不更新 fail_count；可選之後再擴充欄位
         }
       }
     }
