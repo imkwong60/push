@@ -2,7 +2,7 @@ name: Scrape PanTV
 
 on:
   schedule:
-    - cron: '0 */23 * * *' # 每 23 小時執行一次
+    - cron: '0 */23 * * *' # 約每 23 小時
   workflow_dispatch:
 
 permissions:
@@ -28,11 +28,11 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Scrape and notify
-        # env 必須正確縮排在 step 之下
         env:
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          # 新 Supabase project
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scraper/pantv.mjs
@@ -49,5 +49,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
-          # 檢查是否有變更才 commit，避免無謂的報錯
           git diff --cached --quiet || (git commit -m "chore: update pantv" && git pull --rebase && git push)
