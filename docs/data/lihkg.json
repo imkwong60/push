@@ -1,15 +1,9 @@
 {
-  "updatedAt": "2026-12-04T12:09:10.739Z",
+  "updatedAt": "2026-12-04T12:18:32.171Z",
   "watches": [
     {
       "id": 1,
       "keyword": "特價",
-      "min_replies": 0,
-      "enabled": true
-    },
-    {
-      "id": 2,
-      "keyword": "平過",
       "min_replies": 0,
       "enabled": true
     },
@@ -30,9 +24,30 @@
       "keyword": "Bitcoin",
       "min_replies": 0,
       "enabled": true
+    },
+    {
+      "id": 6,
+      "keyword": "Aa",
+      "min_replies": 0,
+      "enabled": true
     }
   ],
   "items": [
+    {
+      "id": "4187825",
+      "title": "拍拖食飯AA制，正常嗎？",
+      "url": "https://lihkg.com/thread/4187825/page/1",
+      "replies": 195,
+      "likes": 198,
+      "dislikes": 18,
+      "nickname": "生存好難",
+      "createdAt": "2026-12-04T01:21:14.000Z",
+      "keyword": "Aa",
+      "watchIds": [
+        "6"
+      ],
+      "firstSeen": "2026-12-04T12:18:32.163Z"
+    },
     {
       "id": "4187603",
       "title": "Bitcoin 玩撚完了",
