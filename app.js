@@ -19,45 +19,101 @@ const SCRAPERS = [
     desc: '粵語動畫 / 劇集 / 紀錄片',
     dataUrl: 'docs/data/pantv.json',
     defaultEnabled: true,
-    defaultFreq: '23h', // 對應現有 workflow
+    defaultFreq: '23h',
   },
-  // 之後可加：
-  // { id: 'viutv', name: 'ViuTV 外購劇', dataUrl: 'docs/data/dramas.json', ... }
 ];
 
 const FREQ_OPTIONS = [
-  { value: '1h', label: '每小時' },
-  { value: '6h', label: '每 6 小時' },
-  { value: '12h', label: '每 12 小時' },
-  { value: '23h', label: '約每天' },
-  { value: '3d', label: '每 3 天' },
-  { value: '7d', label: '每 7 天' },
+  { value: '1h', label: '每小時', ms: 1 * 3600 * 1000 },
+  { value: '6h', label: '每 6 小時', ms: 6 * 3600 * 1000 },
+  { value: '12h', label: '每 12 小時', ms: 12 * 3600 * 1000 },
+  { value: '23h', label: '約每天', ms: 23 * 3600 * 1000 },
+  { value: '3d', label: '每 3 天', ms: 3 * 24 * 3600 * 1000 },
+  { value: '7d', label: '每 7 天', ms: 7 * 24 * 3600 * 1000 },
 ];
 
-// 本機設定（開關 + 頻率）
-const SETTINGS_KEY = 'scraper_settings_v1';
-function loadSettings() {
+// ========== 設定：存 Supabase scraper_config（真正連動 Actions）==========
+// 本機 cache，避免每次 render 都打 API
+const remoteSettings = {}; // id -> { enabled, freq, last_run_at }
+
+async function fetchAllSettings() {
   try {
-    return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-  } catch {
-    return {};
+    const { data, error } = await supabase.from('scraper_config').select('*');
+    if (error) throw error;
+    for (const row of data || []) {
+      remoteSettings[row.id] = {
+        enabled: !!row.enabled,
+        freq: row.freq || '23h',
+        last_run_at: row.last_run_at || null,
+      };
+    }
+    // 確保每個 SCRAPERS 都有預設列（首次使用）
+    for (const s of SCRAPERS) {
+      if (!remoteSettings[s.id]) {
+        const row = {
+          id: s.id,
+          enabled: s.defaultEnabled ?? true,
+          freq: s.defaultFreq ?? '23h',
+          last_run_at: null,
+        };
+        remoteSettings[s.id] = row;
+        await supabase.from('scraper_config').upsert(row, { onConflict: 'id' });
+      }
+    }
+  } catch (e) {
+    console.warn('讀取 scraper_config 失敗，使用預設', e.message || e);
+    for (const s of SCRAPERS) {
+      if (!remoteSettings[s.id]) {
+        remoteSettings[s.id] = {
+          enabled: s.defaultEnabled ?? true,
+          freq: s.defaultFreq ?? '23h',
+          last_run_at: null,
+        };
+      }
+    }
   }
 }
-function saveSettings(s) {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
-}
+
 function getScraperSetting(id) {
-  const all = loadSettings();
   const def = SCRAPERS.find((x) => x.id === id);
+  const r = remoteSettings[id];
   return {
-    enabled: all[id]?.enabled ?? def?.defaultEnabled ?? true,
-    freq: all[id]?.freq ?? def?.defaultFreq ?? '23h',
+    enabled: r?.enabled ?? def?.defaultEnabled ?? true,
+    freq: r?.freq ?? def?.defaultFreq ?? '23h',
+    last_run_at: r?.last_run_at ?? null,
   };
 }
-function setScraperSetting(id, patch) {
-  const all = loadSettings();
-  all[id] = { ...getScraperSetting(id), ...patch };
-  saveSettings(all);
+
+async function setScraperSetting(id, patch) {
+  const cur = getScraperSetting(id);
+  const next = {
+    id,
+    enabled: patch.enabled !== undefined ? !!patch.enabled : cur.enabled,
+    freq: patch.freq !== undefined ? patch.freq : cur.freq,
+    last_run_at: cur.last_run_at,
+  };
+  remoteSettings[id] = {
+    enabled: next.enabled,
+    freq: next.freq,
+    last_run_at: next.last_run_at,
+  };
+  // 樂觀更新 UI
+  renderDash();
+  try {
+    const { error } = await supabase.from('scraper_config').upsert(
+      {
+        id: next.id,
+        enabled: next.enabled,
+        freq: next.freq,
+        // 不覆寫 last_run_at（由 scraper 寫）
+      },
+      { onConflict: 'id' }
+    );
+    if (error) throw error;
+  } catch (e) {
+    console.error('寫入 scraper_config 失敗', e);
+    alert('設定寫入 Supabase 失敗：' + (e.message || e) + '\n請確認已建立 scraper_config 表與 RLS。');
+  }
 }
 
 // 資料快取
@@ -76,6 +132,17 @@ function fmtTime(iso) {
   } catch {
     return iso;
   }
+}
+
+function nextDueLabel(st) {
+  if (!st.enabled) return '已停用';
+  if (!st.last_run_at) return '下次 Actions 觸發時會跑';
+  const opt = FREQ_OPTIONS.find((f) => f.value === st.freq);
+  const ms = opt?.ms ?? 23 * 3600 * 1000;
+  const due = new Date(new Date(st.last_run_at).getTime() + ms);
+  const now = Date.now();
+  if (due.getTime() <= now) return '已到期，等下次 Actions';
+  return '預計 ' + fmtTime(due.toISOString());
 }
 
 async function loadScraperData(scraper) {
@@ -114,9 +181,10 @@ function renderDash() {
         </div>
         <div class="stats">
           <div>項目：<strong>${data.error ? '載入失敗' : count}</strong></div>
-          <div>更新：<strong>${fmtTime(data.updatedAt)}</strong></div>
+          <div>資料更新：<strong>${fmtTime(data.updatedAt)}</strong></div>
           <div>頻率：<strong>${freqLabel}</strong></div>
-          <div>來源：<strong>${s.id}</strong></div>
+          <div>上次爬取：<strong>${fmtTime(st.last_run_at)}</strong></div>
+          <div style="grid-column:1/-1">下次：<strong>${nextDueLabel(st)}</strong></div>
         </div>
         <div class="controls">
           <label>
@@ -143,18 +211,11 @@ function renderDash() {
 
   $('dash').innerHTML = html || '<div class="empty">尚未設定任何爬蟲</div>';
 
-  // bind
   $('dash').querySelectorAll('[data-toggle]').forEach((el) => {
-    el.onchange = () => {
-      setScraperSetting(el.dataset.toggle, { enabled: el.checked });
-      renderDash();
-    };
+    el.onchange = () => setScraperSetting(el.dataset.toggle, { enabled: el.checked });
   });
   $('dash').querySelectorAll('[data-freq]').forEach((el) => {
-    el.onchange = () => {
-      setScraperSetting(el.dataset.freq, { freq: el.value });
-      renderDash();
-    };
+    el.onchange = () => setScraperSetting(el.dataset.freq, { freq: el.value });
   });
   $('dash').querySelectorAll('[data-view]').forEach((el) => {
     el.onclick = () => openList(el.dataset.view);
@@ -207,12 +268,11 @@ function renderList() {
 
 async function loadAll() {
   $('meta').textContent = '載入中…';
+  await fetchAllSettings();
   await Promise.all(SCRAPERS.map(loadScraperData));
   const total = SCRAPERS.reduce((n, s) => n + (cache[s.id]?.items?.length || 0), 0);
   const times = SCRAPERS.map((s) => cache[s.id]?.updatedAt).filter(Boolean);
-  const latest = times.length
-    ? times.sort().slice(-1)[0]
-    : null;
+  const latest = times.length ? times.sort().slice(-1)[0] : null;
   $('meta').textContent = `共 ${SCRAPERS.length} 個來源 · ${total} 項 · 最新更新 ${fmtTime(latest)}`;
   renderDash();
   if (currentListId) renderList();
@@ -226,8 +286,10 @@ function b64ToU8(b64) {
 }
 
 function isIos() {
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
 }
 
 async function enablePush() {
@@ -239,8 +301,11 @@ async function enablePush() {
     return;
   }
 
-  // iOS 必須在 standalone（主畫面）模式才可靠
-  if (isIos() && !window.navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches) {
+  if (
+    isIos() &&
+    !window.navigator.standalone &&
+    !window.matchMedia('(display-mode: standalone)').matches
+  ) {
     $('dlg-msg').innerHTML =
       '請先把本站<strong>加入主畫面</strong>，再從主畫面圖示開啟，然後按「開啟通知」。';
     $('sub').value = '';
@@ -265,7 +330,6 @@ async function enablePush() {
 
   const json = sub.toJSON();
 
-  // 寫入新表 push_sub（minimal: endpoint, p256dh, auth）
   const { error } = await supabase.from('push_sub').upsert(
     {
       endpoint: json.endpoint,
