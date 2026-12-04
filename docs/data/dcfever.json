@@ -1,5 +1,414 @@
 {
-  "updatedAt": null,
-  "watches": [],
-  "items": []
+  "updatedAt": "2026-12-04T09:52:33.785Z",
+  "watches": [
+    {
+      "id": "55285b78-3270-4b5e-870e-bffcac259c52",
+      "keyword": "Asus",
+      "price_min": 2000,
+      "price_max": 4000,
+      "category": "2"
+    }
+  ],
+  "items": [
+    {
+      "id": "11204232",
+      "title": "ASUS 2024 VivoBook 17X",
+      "url": "https://www.dcfever.com/trading/view.php?id=11204232",
+      "priceText": "HK$2,000",
+      "image": null,
+      "price": 2000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11204190",
+      "title": "Asus ProArt RTX 4060 8GB OC",
+      "url": "https://www.dcfever.com/trading/view.php?id=11204190",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/12/3/21/647235_1796304294_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11204164",
+      "title": "ASUS ROG Rapture GT-BE19000Ai WiFi 7 ...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11204164",
+      "priceText": "HK$3,800",
+      "image": "https://cdn03.dcfever.com/media/trade/26/12/3/20/264090_1796299931_1_sqt.jpg",
+      "price": 3800,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11203984",
+      "title": "Asus TUF gaming RTX 3080 o10g",
+      "url": "https://www.dcfever.com/trading/view.php?id=11203984",
+      "priceText": "HK$2,800",
+      "image": "https://cdn03.dcfever.com/media/trade/26/12/3/14/321986_1796280612_1_sqt.jpg",
+      "price": 2800,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11203216",
+      "title": "asus vivobook x1504za",
+      "url": "https://www.dcfever.com/trading/view.php?id=11203216",
+      "priceText": "HK$2,300",
+      "image": "https://cdn03.dcfever.com/media/trade/26/12/1/20/465335_1796128790_1_sqt.jpg",
+      "price": 2300,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11202398",
+      "title": "{限售6部} [迷你] ASUS PN62S (10代 4核...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11202398",
+      "priceText": "HK$2,580",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/30/7/156671_1795995401_1_sqt.jpg",
+      "price": 2580,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11202135",
+      "title": "(華碩輕薄15.6寸Vivobook 文書機🔥) ASU...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11202135",
+      "priceText": "HK$2,680",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/29/16/753157_1795939856_1_sqt.jpg",
+      "price": 2680,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11201867",
+      "title": "出行貨 8成新 ASUS ROG CROSSHAIR X870E...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11201867",
+      "priceText": "HK$3,500",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/28/23/830749_1795880969_1_sqt.jpg",
+      "price": 3500,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11200830",
+      "title": "ASUS ROG Strix 4K144hz電競螢幕XG27UQ",
+      "url": "https://www.dcfever.com/trading/view.php?id=11200830",
+      "priceText": "HK$2,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/26/22/981857_1795702992_1_sqt.jpg",
+      "price": 2000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11199935",
+      "title": "asus 5060 dual 8gb",
+      "url": "https://www.dcfever.com/trading/view.php?id=11199935",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/25/14/1286548_1795588488_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11198550",
+      "title": "港行 兩年保 華碩 ASUS RTX 5050 OC Edi...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11198550",
+      "priceText": "HK$2,899",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/22/15/408990_1795331149_1_sqt.jpg",
+      "price": 2899,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11195062",
+      "title": "Asus RT-BE92U BE9700 Tri-band Wi-fi 7...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11195062",
+      "priceText": "HK$2,400",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/15/1/78380_1794677840_1_sqt.jpg",
+      "price": 2400,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11194788",
+      "title": "asus TUF Dash F15 i7",
+      "url": "https://www.dcfever.com/trading/view.php?id=11194788",
+      "priceText": "HK$3,500",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/14/15/1117230_1794641201_3_sqt.jpg",
+      "price": 3500,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11194781",
+      "title": "ASUS PN51 Mini PC PN51E [內地版] 升級...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11194781",
+      "priceText": "HK$2,200",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/14/15/33109_1794640581_1_sqt.jpg",
+      "price": 2200,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11193090",
+      "title": "(超輕薄華碩🔥) Asus Zenbook 13.3寸 In...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11193090",
+      "priceText": "HK$3,680",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/11/14/763479_1794377400_1_sqt.jpg",
+      "price": 3680,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11188448",
+      "title": "asus 5060",
+      "url": "https://www.dcfever.com/trading/view.php?id=11188448",
+      "priceText": "HK$3,100",
+      "image": "https://cdn03.dcfever.com/media/trade/26/11/1/16/1286548_1793522997_1_sqt.jpg",
+      "price": 3100,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11186401",
+      "title": "Asus rtx 5060 oc dual",
+      "url": "https://www.dcfever.com/trading/view.php?id=11186401",
+      "priceText": "HK$3,200",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/28/21/820367_1793192479_1_sqt.jpg",
+      "price": 3200,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11184133",
+      "title": "ASUS Zenbook 14 OLED UX3402ZA，i5-124...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11184133",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/24/14/612983_1792822777_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11180117",
+      "title": "ASUS tuf 3080 10gb 新淨 已過保養期",
+      "url": "https://www.dcfever.com/trading/view.php?id=11180117",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/16/11/753409_1792119907_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11179337",
+      "title": "asus B660M-A D4 / i7 12700 / SNVS500G...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11179337",
+      "priceText": "HK$2,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/14/16/993766_1791965319_1_sqt.jpg",
+      "price": 2000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11177986",
+      "title": "ASUS TUF Gaming GeForce RTX 3080 顯示...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11177986",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/11/23/753409_1791733318_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11177928",
+      "title": "代售ROG Rapture GT-BE98 BE25000 Wi-Fi...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11177928",
+      "priceText": "HK$3,900",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/11/20/865681_1791722672_1_sqt.jpg",
+      "price": 3900,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11177184",
+      "title": "asus ROG",
+      "url": "https://www.dcfever.com/trading/view.php?id=11177184",
+      "priceText": "HK$3,750",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/10/9/748350_1791597430_1_sqt.jpg",
+      "price": 3750,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11175859",
+      "title": "（sold) ASUS ProArt Display PA279CRV專...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11175859",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/10/7/12/182778_1791346706_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11170192",
+      "title": "Asus UX5400E i7 1165G7 16Gb+512Gb tou...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11170192",
+      "priceText": "HK$2,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/9/26/19/618480_1790422329_1_sqt.jpg",
+      "price": 2000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11168639",
+      "title": "(4K 360度Touch Mon 超輕薄華碩🔥) Asus...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11168639",
+      "priceText": "HK$3,980",
+      "image": "https://cdn03.dcfever.com/media/trade/26/9/23/17/750947_1790156283_1_sqt.jpg",
+      "price": 3980,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11167226",
+      "title": "ASUS DUAL GeForce RTX 5060 OC 顯示卡",
+      "url": "https://www.dcfever.com/trading/view.php?id=11167226",
+      "priceText": "HK$2,700",
+      "image": "https://cdn03.dcfever.com/media/trade/26/9/21/11/741412_1789961410_1_sqt.jpg",
+      "price": 2700,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11164118",
+      "title": "（升級放售有單有保養）ASUS Dual GeFor...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11164118",
+      "priceText": "HK$3,900",
+      "image": "https://cdn03.dcfever.com/media/trade/26/9/15/13/1249433_1789450929_1_sqt.jpg",
+      "price": 3900,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11161967",
+      "title": "Asus ROG Crosshair Hero X870E Motherb...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11161967",
+      "priceText": "HK$3,800",
+      "image": "https://cdn03.dcfever.com/media/trade/26/9/11/7/203310_1789082088_1_sqt.jpg",
+      "price": 3800,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11151511",
+      "title": "asus rog rtx3080",
+      "url": "https://www.dcfever.com/trading/view.php?id=11151511",
+      "priceText": "HK$2,400",
+      "image": "https://cdn03.dcfever.com/media/trade/26/8/21/20/1066339_1787313610_1_sqt.jpg",
+      "price": 2400,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11150601",
+      "title": "ASUS ROG Strix RTX 3080 Ti O12G Gaming...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11150601",
+      "priceText": "HK$3,300",
+      "image": "https://cdn03.dcfever.com/media/trade/26/8/20/0/674199_1787155760_1_sqt.jpg",
+      "price": 3300,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11148613",
+      "title": "Asus Rog strix x870e-e gaming wifi",
+      "url": "https://www.dcfever.com/trading/view.php?id=11148613",
+      "priceText": "HK$2,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/8/16/0/681719_1786812225_1_sqt.jpg",
+      "price": 2000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11144618",
+      "title": "Asus tuf gaming 4070ti",
+      "url": "https://www.dcfever.com/trading/view.php?id=11144618",
+      "priceText": "HK$3,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/8/7/21/881967_1786109705_1_sqt.jpg",
+      "price": 3000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11141210",
+      "title": "95%新 ASUS ROG G15 i5-10300H GTX1650T...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11141210",
+      "priceText": "HK$2,900",
+      "image": "https://cdn03.dcfever.com/media/trade/26/7/31/23/842844_1785512235_1_sqt.jpg",
+      "price": 2900,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11132059",
+      "title": "ASUS VivoBook 14 (11代 4核 i5 / 14\" 全...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11132059",
+      "priceText": "HK$2,580",
+      "image": "https://cdn03.dcfever.com/media/trade/26/7/12/11/156671_1783825813_1_sqt.jpg",
+      "price": 2580,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11130981",
+      "title": "ASUS ROG Swift PG43UQ 43吋 4K 144Hz m...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11130981",
+      "priceText": "HK$2,000",
+      "image": "https://cdn03.dcfever.com/media/trade/26/7/9/21/533003_1783602516_1_sqt.jpg",
+      "price": 2000,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11129417",
+      "title": "Asus PG32UQX",
+      "url": "https://www.dcfever.com/trading/view.php?id=11129417",
+      "priceText": "HK$3,800",
+      "image": "https://cdn03.dcfever.com/media/trade/26/7/6/23/1259128_1783352811_1_sqt.jpg",
+      "price": 3800,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11122579",
+      "title": "(超抵用TUF❤️‍🔥ASUS電競機)ASUS AMD...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11122579",
+      "priceText": "HK$2,380",
+      "image": "https://cdn03.dcfever.com/media/trade/26/6/23/15/750947_1782200418_1_sqt.jpg",
+      "price": 2380,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11122499",
+      "title": "[🔋全新電池] ASUS VivoBook 14 (11代 4...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11122499",
+      "priceText": "HK$2,380",
+      "image": "https://cdn03.dcfever.com/media/trade/26/6/23/13/156671_1782191053_1_sqt.jpg",
+      "price": 2380,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    },
+    {
+      "id": "11121521",
+      "title": "（頂級華碩ROG RTX電競機🔥)ASUS ROG i7...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11121521",
+      "priceText": "HK$3,680",
+      "image": "https://cdn03.dcfever.com/media/trade/26/6/21/14/750947_1782022265_1_sqt.jpg",
+      "price": 3680,
+      "keyword": "Asus",
+      "watchId": "55285b78-3270-4b5e-870e-bffcac259c52"
+    }
+  ]
 }
