@@ -236,6 +236,48 @@
     font-size: 12px;
     line-height: 1.45;
   }
+
+  .watch-panel {
+    border-top: 1px solid var(--bd);
+    padding-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .watch-title { font-size: 13px; font-weight: 600; color: var(--fg); }
+  .watch-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .watch-kw { font-weight: 600; flex: 1; min-width: 80px; }
+  .watch-price { color: var(--mut); font-size: 12px; }
+  .watch-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .watch-form input[type=text],
+  .watch-form input[type=number] {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  .watch-form input[type=text] { flex: 1; min-width: 120px; }
+  .watch-form input[type=number] { width: 96px; }
+  .price-tag {
+    display: block;
+    font-weight: 600;
+    color: var(--acc2);
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
 </style>
 </head>
 <body>
