@@ -2,7 +2,8 @@ name: Scrape PanTV
 
 on:
   schedule:
-    - cron: '0 */23 * * *' # 約每 23 小時
+    # 每小時檢查一次；是否真的爬取由 scraper_config（enabled + freq + last_run_at）決定
+    - cron: '5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +33,6 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
-          # 新 Supabase project
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scraper/pantv.mjs
