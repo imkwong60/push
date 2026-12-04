@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T09:52:33.785Z",
+  "updatedAt": "2026-12-04T09:59:52.616Z",
   "watches": [
     {
       "id": "55285b78-3270-4b5e-870e-bffcac259c52",
@@ -7,9 +7,76 @@
       "price_min": 2000,
       "price_max": 4000,
       "category": "2"
+    },
+    {
+      "id": "3dd9c4af-ed08-4880-99cf-069962ec87c8",
+      "keyword": "Iphone 13",
+      "price_min": 500,
+      "price_max": 1300,
+      "category": "all"
     }
   ],
   "items": [
+    {
+      "id": "11113523",
+      "title": "iPhone 13 mini",
+      "url": "https://www.dcfever.com/trading/view.php?id=11113523",
+      "priceText": "HK$1,200",
+      "image": "https://cdn03.dcfever.com/media/trade/26/6/5/12/1185351_1780633746_1_sqt.jpg",
+      "price": 1200,
+      "keyword": "Iphone 13",
+      "watchId": "3dd9c4af-ed08-4880-99cf-069962ec87c8"
+    },
+    {
+      "id": "11086810",
+      "title": "iPhone 13 mini",
+      "url": "https://www.dcfever.com/trading/view.php?id=11086810",
+      "priceText": "HK$1,300",
+      "image": "https://cdn03.dcfever.com/media/trade/26/4/16/13/418027_1776315783_1_sqt.jpg",
+      "price": 1300,
+      "keyword": "Iphone 13",
+      "watchId": "3dd9c4af-ed08-4880-99cf-069962ec87c8"
+    },
+    {
+      "id": "11063819",
+      "title": "🔥iPhone 12 128GB 綠色 換原裝屏 全正...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11063819",
+      "priceText": "HK$1,300",
+      "image": "https://cdn03.dcfever.com/media/trade/26/3/3/12/1270865_1772511038_1_sqt.jpg",
+      "price": 1300,
+      "keyword": "Iphone 13",
+      "watchId": "3dd9c4af-ed08-4880-99cf-069962ec87c8"
+    },
+    {
+      "id": "10910483",
+      "title": "iPhone 13",
+      "url": "https://www.dcfever.com/trading/view.php?id=10910483",
+      "priceText": "HK$500",
+      "image": null,
+      "price": 500,
+      "keyword": "Iphone 13",
+      "watchId": "3dd9c4af-ed08-4880-99cf-069962ec87c8"
+    },
+    {
+      "id": "10679488",
+      "title": "(電子之家，超多apple 靚機）Apple iPhon...",
+      "url": "https://www.dcfever.com/trading/view.php?id=10679488",
+      "priceText": "HK$1,280",
+      "image": "https://cdn03.dcfever.com/media/trade/24/9/23/18/601331_1727086499_1_sqt.jpg",
+      "price": 1280,
+      "keyword": "Iphone 13",
+      "watchId": "3dd9c4af-ed08-4880-99cf-069962ec87c8"
+    },
+    {
+      "id": "10666288",
+      "title": "(跌價了😍荃灣實體店，超多高品質Apple ...",
+      "url": "https://www.dcfever.com/trading/view.php?id=10666288",
+      "priceText": "HK$1,280",
+      "image": null,
+      "price": 1280,
+      "keyword": "Iphone 13",
+      "watchId": "3dd9c4af-ed08-4880-99cf-069962ec87c8"
+    },
     {
       "id": "11204232",
       "title": "ASUS 2024 VivoBook 17X",
