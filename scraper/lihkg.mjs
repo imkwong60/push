@@ -131,25 +131,8 @@ async function launchBrowser() {
   }
 }
 
-async function fetchThreads(page) {
-  const apiResponse = page.waitForResponse(
-    (r) => r.url().includes('/api_v2/thread/category') && r.status() === 200,
-    { timeout: 60000 }
-  );
-  await page.goto(CATEGORY_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-
-  let json;
-  try {
-    json = await (await apiResponse).json();
-  } catch (error) {
-    const title = await page.title().catch(() => '');
-    throw new Error(`等不到連登 API 回應（頁面標題：${title}）— 可能被 Cloudflare 擋住：${error.message}`);
-  }
-  if (json?.success !== 1 || !Array.isArray(json?.response?.items)) {
-    throw new Error('連登 API 回傳格式不符：' + JSON.stringify(json).slice(0, 200));
-  }
-
-  return json.response.items.map((t) => ({
+function normalizeThread(t) {
+  return {
     id: String(t.thread_id),
     title: String(t.title || ''),
     url: `https://lihkg.com/thread/${t.thread_id}/page/1`,
@@ -158,7 +141,81 @@ async function fetchThreads(page) {
     dislikes: t.dislike_count ?? 0,
     nickname: t.user_nickname || '',
     createdAt: t.create_time ? new Date(t.create_time * 1000).toISOString() : null,
+  };
+}
+
+// 後備：直接讀頁面上的帖子連結（只有標題 + id，沒有回覆數）
+async function readThreadsFromDom(page) {
+  const rows = await page.evaluate(() => {
+    const seen = new Set();
+    const out = [];
+    for (const a of document.querySelectorAll('a[href*="/thread/"]')) {
+      const m = a.getAttribute('href').match(/\/thread\/(\d+)/);
+      if (!m || seen.has(m[1])) continue;
+      const title = (a.innerText || '').trim().split('\n')[0];
+      if (!title) continue;
+      seen.add(m[1]);
+      out.push({ id: m[1], title });
+    }
+    return out;
+  });
+  return rows.map((r) => ({
+    id: r.id,
+    title: r.title,
+    url: `https://lihkg.com/thread/${r.id}/page/1`,
+    replies: null,
+    likes: null,
+    dislikes: null,
+    nickname: '',
+    createdAt: null,
   }));
+}
+
+async function fetchThreads(page) {
+  const netLog = [];
+  let resolveApi;
+  const apiThreads = new Promise((resolve) => (resolveApi = resolve));
+
+  // 不靠 URL：任何 fetch/xhr 回應只要 JSON 長得像帖子列表就收
+  page.on('response', async (r) => {
+    const type = r.request().resourceType();
+    if (type !== 'fetch' && type !== 'xhr') return;
+    const entry = { url: r.url().slice(0, 200), status: r.status() };
+    netLog.push(entry);
+    try {
+      const json = await r.json();
+      const items = json?.response?.items;
+      if (Array.isArray(items) && items.length && items[0]?.thread_id != null) {
+        entry.matched = true;
+        resolveApi(items);
+      }
+    } catch {
+      /* 非 JSON，略過 */
+    }
+  });
+
+  try {
+    await page.goto(CATEGORY_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const items = await Promise.race([
+      apiThreads,
+      new Promise((resolve) => setTimeout(() => resolve(null), 30000)),
+    ]);
+    if (items) return items.map(normalizeThread);
+
+    // API 沒攔到 → 後備讀 DOM
+    console.warn('未攔截到帖子 API，改讀頁面 DOM。網絡紀錄：', JSON.stringify(netLog));
+    await page.waitForTimeout(3000);
+    const domThreads = await readThreadsFromDom(page);
+    if (domThreads.length) {
+      console.warn(`DOM 後備讀到 ${domThreads.length} 帖（無回覆數；「最少回覆」會被略過）`);
+      return domThreads;
+    }
+    const title = await page.title().catch(() => '');
+    throw new Error(`API 與 DOM 都讀不到帖子（頁面標題：${title}）`);
+  } catch (error) {
+    fs.writeFileSync('debug/lihkg-network.json', JSON.stringify(netLog, null, 2));
+    throw error;
+  }
 }
 
 // ---------- 合併 ----------
@@ -201,7 +258,7 @@ async function notify(toNotify) {
   const body =
     toNotify
       .slice(0, 5)
-      .map((i) => `【${i.keyword}】${i.title}（${i.replies} 回覆）`)
+      .map((i) => `【${i.keyword}】${i.title}${i.replies != null ? `（${i.replies} 回覆）` : ''}`)
       .join('\n') + (toNotify.length > 5 ? '\n…' : '');
   const payload = JSON.stringify({
     title: `連登 命中 ${toNotify.length} 帖`,
@@ -246,6 +303,7 @@ try {
       locale: 'zh-HK',
       timezoneId: 'Asia/Hong_Kong',
       viewport: { width: 1280, height: 900 },
+      serviceWorkers: 'block', // service worker 發出的請求 Playwright 攔不到
     });
     page = await context.newPage();
 
@@ -255,7 +313,7 @@ try {
 
     for (const thread of threads) {
       for (const watch of active) {
-        if (thread.replies < (watch.min_replies || 0)) continue;
+        if (thread.replies != null && thread.replies < (watch.min_replies || 0)) continue;
         if (!matches(thread.title, watch)) continue;
         const id = String(watch.id);
         const existing = found.get(thread.id);
