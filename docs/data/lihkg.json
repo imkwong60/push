@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-04T11:54:39.030Z",
+  "watches": [
+    {
+      "id": 1,
+      "keyword": "特價",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "keyword": "平過",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "keyword": "快閃",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "keyword": "Bug價",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "keyword": "Bitcoin",
+      "min_replies": 0,
+      "enabled": true
+    }
+  ],
+  "items": []
+}
