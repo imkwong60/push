@@ -22,30 +22,41 @@ const SCRAPERS = [
     defaultFreq: '23h',
   },
   {
-    id: 'carousell',
-    name: 'Carousell 香港',
-    desc: '關鍵字 + 價錢監控 · 最新上架',
-    dataUrl: 'docs/data/carousell.json',
+    id: 'dcfever',
+    name: 'DCFever 二手市集',
+    desc: '關鍵字 + 價錢監控 · 最新刊登',
+    dataUrl: 'docs/data/dcfever.json',
     defaultEnabled: true,
     defaultFreq: '6h',
     hasWatches: true,
   },
 ];
 
-/** carousell_watch rows */
-let carousellWatches = [];
+let marketWatches = [];
 
-const CAROUSELL_CATEGORIES = [
+const DCFEVER_CATEGORIES = [
   { id: 'all', label: '全站搜尋' },
-  { id: '461', label: '電腦科技' },
-  { id: '462', label: '手提電話' },
-  { id: '531', label: '電子遊戲' },
-  { id: '5462', label: '家庭電器' },
-  { id: '459', label: '音響器材' },
-  { id: '6', label: '攝影器材' },
+  { id: '2', label: '電腦' },
+  { id: '3', label: '手機通訊' },
+  { id: '43', label: '遊戲機、模型' },
+  { id: '104', label: '電器傢俱' },
+  { id: '44', label: '影音產品' },
+  { id: '1', label: '攝影產品' },
 ];
+const LEGACY_CATEGORY_MAP = {
+  '461': '2',
+  '462': '3',
+  '531': '43',
+  '5462': '104',
+  '459': '44',
+  '6': '1',
+};
+function normalizedCategory(id) {
+  return LEGACY_CATEGORY_MAP[id] || id || 'all';
+}
 function catLabel(id) {
-  return CAROUSELL_CATEGORIES.find((c) => c.id === id)?.label || id || '全站';
+  const category = normalizedCategory(id);
+  return DCFEVER_CATEGORIES.find((c) => c.id === category)?.label || '全站搜尋';
 }
 
 
@@ -211,22 +222,22 @@ async function setScraperSetting(id, patch) {
 }
 
 
-// ========== Carousell watches ==========
-async function fetchCarousellWatches() {
+// ========== DCFever watch keywords ==========
+async function fetchMarketWatches() {
   try {
     const { data, error } = await supabase
       .from('carousell_watch')
       .select('id, keyword, price_min, price_max, category, enabled')
       .order('created_at', { ascending: true });
     if (error) throw error;
-    carousellWatches = data || [];
+    marketWatches = data || [];
   } catch (e) {
-    console.warn('讀取 carousell_watch 失敗', e.message || e);
-    carousellWatches = [];
+    console.warn('讀取監控關鍵字失敗', e.message || e);
+    marketWatches = [];
   }
 }
 
-async function addCarousellWatch(keyword, priceMin, priceMax, category) {
+async function addMarketWatch(keyword, priceMin, priceMax, category) {
   keyword = (keyword || '').trim();
   if (!keyword) return alert('請輸入關鍵字');
   const row = {
@@ -241,35 +252,35 @@ async function addCarousellWatch(keyword, priceMin, priceMax, category) {
     alert('新增失敗：' + error.message);
     return;
   }
-  carousellWatches.push(data);
+  marketWatches.push(data);
   setMetaHint('已新增關鍵字：' + keyword);
   renderDash();
 }
 
-async function removeCarousellWatch(id) {
+async function removeMarketWatch(id) {
   const { error } = await supabase.from('carousell_watch').delete().eq('id', id);
   if (error) {
     alert('刪除失敗：' + error.message);
     return;
   }
-  carousellWatches = carousellWatches.filter((w) => w.id !== id);
+  marketWatches = marketWatches.filter((w) => w.id !== id);
   setMetaHint('已刪除關鍵字');
   renderDash();
 }
 
-async function toggleCarousellWatch(id, enabled) {
+async function toggleMarketWatch(id, enabled) {
   const { error } = await supabase.from('carousell_watch').update({ enabled }).eq('id', id);
   if (error) {
     alert('更新失敗：' + error.message);
     return;
   }
-  const w = carousellWatches.find((x) => x.id === id);
+  const w = marketWatches.find((x) => x.id === id);
   if (w) w.enabled = enabled;
   renderDash();
 }
 
 function renderWatchPanel() {
-  const rows = carousellWatches
+  const rows = marketWatches
     .map(
       (w) => `
     <div class="watch-row">
@@ -285,13 +296,13 @@ function renderWatchPanel() {
     )
     .join('');
 
-  const catOpts = CAROUSELL_CATEGORIES.map(
+  const catOpts = DCFEVER_CATEGORIES.map(
     (c) => `<option value="${c.id}">${c.label}</option>`
   ).join('');
 
   return `
     <div class="watch-panel">
-      <div class="watch-title">監控關鍵字（只爬約 2 頁 · 點「顯示更多結果」）</div>
+      <div class="watch-title">監控關鍵字（每項最多檢查兩頁最新結果）</div>
       ${rows || '<div class="meta">尚未新增關鍵字</div>'}
       <div class="watch-form">
         <input id="cw-kw" type="text" placeholder="關鍵字 例如 iPhone 15" maxlength="80">
@@ -410,11 +421,11 @@ function renderDash() {
     el.onclick = () => openList(el.dataset.view);
   });
 
-  // Carousell watches
+  // DCFever market watches
   const addBtn = $('cw-add');
   if (addBtn) {
     addBtn.onclick = () =>
-      addCarousellWatch($('cw-kw').value, $('cw-min').value, $('cw-max').value, $('cw-cat')?.value || 'all').then(() => {
+      addMarketWatch($('cw-kw').value, $('cw-min').value, $('cw-max').value, $('cw-cat')?.value || 'all').then(() => {
         if ($('cw-kw')) $('cw-kw').value = '';
         if ($('cw-min')) $('cw-min').value = '';
         if ($('cw-max')) $('cw-max').value = '';
@@ -422,11 +433,11 @@ function renderDash() {
   }
   $('dash').querySelectorAll('[data-watch-del]').forEach((el) => {
     el.onclick = () => {
-      if (confirm('刪除此關鍵字？')) removeCarousellWatch(el.dataset.watchDel);
+      if (confirm('刪除此關鍵字？')) removeMarketWatch(el.dataset.watchDel);
     };
   });
   $('dash').querySelectorAll('[data-watch-toggle]').forEach((el) => {
-    el.onchange = () => toggleCarousellWatch(el.dataset.watchToggle, el.checked);
+    el.onchange = () => toggleMarketWatch(el.dataset.watchToggle, el.checked);
   });
 }
 
@@ -478,7 +489,7 @@ function renderList() {
 async function loadAll() {
   $('meta').textContent = '載入中…';
   await fetchAllSettings();
-  await fetchCarousellWatches();
+  await fetchMarketWatches();
   await Promise.all(SCRAPERS.map(loadScraperData));
   const total = SCRAPERS.reduce((n, s) => n + (cache[s.id]?.items?.length || 0), 0);
   const times = SCRAPERS.map((s) => cache[s.id]?.updatedAt).filter(Boolean);
