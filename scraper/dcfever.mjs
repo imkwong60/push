@@ -8,6 +8,7 @@ import webpush from 'web-push';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@supabase/supabase-js';
+import { mergeItems } from './dcfever-data.mjs';
 
 const SCRAPER_ID = 'dcfever';
 const BASE = 'https://www.dcfever.com/trading';
@@ -139,7 +140,7 @@ async function loadWatches(supabase) {
   const { data, error } = await supabase
     .from('carousell_watch')
     .select('id, keyword, price_min, price_max, category, enabled')
-    .eq('enabled', true);
+    .order('created_at', { ascending: true });
   if (error) throw new Error(`讀取監控關鍵字失敗: ${error.message}`);
   return data || [];
 }
@@ -247,38 +248,40 @@ if (!supabase) {
 if (!(await shouldRun(supabase))) process.exit(0);
 
 const watches = await loadWatches(supabase);
-if (!watches.length) {
-  console.log('沒有啟用中的監控關鍵字，結束');
-  await markLastRun(supabase);
-  process.exit(0);
-}
+const activeWatches = watches.filter((watch) => watch.enabled);
+if (!activeWatches.length) console.log('沒有啟用中的監控關鍵字，檢查已刪除監控的舊商品');
 
 fs.mkdirSync('debug', { recursive: true });
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 
-const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({
-  locale: 'zh-HK',
-  timezoneId: 'Asia/Hong_Kong',
-  viewport: { width: 1280, height: 900 },
-});
-const page = await context.newPage();
-const found = [];
-const foundIds = new Set();
+const browser = activeWatches.length ? await chromium.launch({ headless: true }) : null;
+const context = browser
+  ? await browser.newContext({
+      locale: 'zh-HK',
+      timezoneId: 'Asia/Hong_Kong',
+      viewport: { width: 1280, height: 900 },
+    })
+  : null;
+const page = context ? await context.newPage() : null;
+const foundById = new Map();
 let totalRawCount = 0;
 let confirmedEmptyCount = 0;
 let failedKeywords = 0;
 
 try {
-  for (const watch of watches) {
+  for (const watch of activeWatches) {
     try {
       const result = await scrapeKeyword(page, watch);
       totalRawCount += result.rawCount;
       if (result.confirmedEmpty) confirmedEmptyCount++;
       for (const item of result.items) {
-        if (foundIds.has(item.id)) continue;
-        foundIds.add(item.id);
-        found.push(item);
+        const watchId = String(watch.id);
+        const existing = foundById.get(item.id);
+        if (existing) {
+          existing.watchIds = [...new Set([...existing.watchIds, watchId])];
+        } else {
+          foundById.set(item.id, { ...item, watchId, watchIds: [watchId] });
+        }
       }
       await sleep(800);
     } catch (error) {
@@ -287,17 +290,21 @@ try {
     }
   }
 
-  if (failedKeywords > 0 || (totalRawCount === 0 && confirmedEmptyCount !== watches.length)) {
+  if (
+    failedKeywords > 0 ||
+    (activeWatches.length > 0 && totalRawCount === 0 && confirmedEmptyCount !== activeWatches.length)
+  ) {
     throw new Error('有關鍵字未能取得有效搜尋結果；保留現有 JSON，請檢查 debug artifact');
   }
 
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const prevItems = prev?.items || [];
-  const prevIds = new Set(prevItems.map((item) => item.id));
-  const fresh = found.filter((item) => !prevIds.has(item.id));
-  const items = [...fresh, ...prevItems]
-    .filter((item, index, list) => list.findIndex((other) => other.id === item.id) === index)
-    .slice(0, MAX_KEEP);
+  const { fresh, items } = mergeItems(
+    [...foundById.values()],
+    prevItems,
+    new Set(watches.map((watch) => String(watch.id))),
+    MAX_KEEP
+  );
   const isBaseline = !prev || !prev.updatedAt;
   const toNotify = isBaseline ? [] : fresh;
 
@@ -312,6 +319,7 @@ try {
           price_min: watch.price_min,
           price_max: watch.price_max,
           category: categoryId(watch.category) || 'all',
+          enabled: watch.enabled,
         })),
         items,
       },
@@ -319,7 +327,7 @@ try {
       2
     )
   );
-  console.log(`共找到 ${totalRawCount} 項搜尋結果，符合價格 ${found.length} 項，新增 ${fresh.length}${isBaseline ? '（首次基準，不推播）' : ''}`);
+  console.log(`共找到 ${totalRawCount} 項搜尋結果，符合價格 ${foundById.size} 項，新增 ${fresh.length}${isBaseline ? '（首次基準，不推播）' : ''}，保留 ${items.length} 項`);
 
   await markLastRun(supabase);
 
@@ -361,10 +369,12 @@ try {
     console.log('有新貨但未設定 VAPID 推播參數');
   }
 } catch (error) {
-  fs.writeFileSync('debug/dcfever-error.html', await page.content().catch(() => ''));
-  await page.screenshot({ path: 'debug/dcfever-error.png', fullPage: false }).catch(() => {});
+  if (page) {
+    fs.writeFileSync('debug/dcfever-error.html', await page.content().catch(() => ''));
+    await page.screenshot({ path: 'debug/dcfever-error.png', fullPage: false }).catch(() => {});
+  }
   console.error(error);
   process.exitCode = 1;
 } finally {
-  await browser.close();
+  if (browser) await browser.close();
 }
