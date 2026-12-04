@@ -45,6 +45,34 @@ if (!supabase) throw new Error('未設定 SUPABASE_URL 或 SUPABASE_SERVICE_ROLE
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const CHALLENGE_RE = /just a moment|attention required|checking your browser|請稍候|安全驗證/i;
+const CHALLENGE_WAIT_MS = 45000;
+
+class CloudflareError extends Error {
+  constructor(msg) {
+    super(msg);
+    this.cloudflare = true;
+  }
+}
+
+// Cloudflare 驗證頁有機會幾秒後自動放行，最多等 45 秒
+async function waitOutChallenge(page) {
+  const start = Date.now();
+  let title = await page.title().catch(() => '');
+  if (!CHALLENGE_RE.test(title)) return;
+  console.log(`  偵測到 Cloudflare 驗證頁（${title}），等待放行…`);
+  while (CHALLENGE_RE.test(title) && Date.now() - start < CHALLENGE_WAIT_MS) {
+    await sleep(2500);
+    title = await page.title().catch(() => '');
+  }
+  if (CHALLENGE_RE.test(title)) {
+    throw new CloudflareError(
+      `Cloudflare 驗證未通過（${title}）— GitHub Actions 的 IP 被擋；請改用 self-hosted runner（住宅 IP）或 JobsDB 內建職位提醒`
+    );
+  }
+  console.log('  驗證已放行');
+}
+
 // ---------- 排程閘 ----------
 async function shouldRun() {
   const { data, error } = await supabase
@@ -217,6 +245,7 @@ async function scrapeWatch(page, watch) {
 
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await waitOutChallenge(page);
     let hasAnchors = true;
     try {
       await page.waitForSelector('a[href*="/job/"]', { timeout: 25000 });
@@ -360,7 +389,19 @@ try {
     } catch {
       chromium = (await import('playwright')).chromium;
     }
-    browser = await chromium.launch({ headless: true });
+    const headed = process.env.JOBSDB_HEADED === '1';
+    const launchOpts = {
+      headless: !headed,
+      args: ['--disable-blink-features=AutomationControlled'],
+    };
+    try {
+      // 優先用真正的 Google Chrome（指紋較像一般用戶）；沒有就退回內建 Chromium
+      browser = await chromium.launch({ ...launchOpts, channel: 'chrome' });
+      console.log(`使用 Google Chrome（${headed ? 'headed' : 'headless'}）`);
+    } catch {
+      browser = await chromium.launch(launchOpts);
+      console.log(`使用內建 Chromium（${headed ? 'headed' : 'headless'}）`);
+    }
     const context = await browser.newContext({
       locale: 'en-HK',
       timezoneId: 'Asia/Hong_Kong',
@@ -384,6 +425,10 @@ try {
       } catch (error) {
         failed++;
         console.error(`條件失敗「${watch.keyword}」:`, error.message);
+        if (error.cloudflare) {
+          console.error('已被 Cloudflare 擋住，不再嘗試其餘條件');
+          break;
+        }
       }
     }
     if (failed > 0) throw new Error('有搜尋條件未能取得結果；保留現有 JSON，請檢查 debug artifact');
