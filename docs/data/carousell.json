@@ -1,1 +1,12 @@
-{"updatedAt":null,"watches":[],"items":[]}
+{
+  "updatedAt": "2026-12-04T08:34:02.129Z",
+  "watches": [
+    {
+      "id": "35a9a6b4-8879-463a-87e7-ae5dc1bf1b7b",
+      "keyword": "Logitech",
+      "price_min": 100,
+      "price_max": 500
+    }
+  ],
+  "items": []
+}
