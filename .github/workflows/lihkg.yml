@@ -3,7 +3,7 @@ name: Scrape LIHKG Keywords
 on:
   schedule:
     # 每 30 分鐘觸發（避開整點高峰）；實際是否爬取仍由 scraper_config（enabled + freq）決定，預設 30m
-    - cron: '*/15 * * * *' # 每 15 分鐘啟動一次，確保不會錯過任何 30 分鐘的窗口
+   - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
 
 permissions:
