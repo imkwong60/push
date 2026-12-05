@@ -20,6 +20,29 @@ const MASS_NEW_LIMIT = 80;
 // 只保留最近 N 日有 fresh 更新嘅項目做「熱門／更新」；全表仍寫入 stats
 const FRESH_DAYS = 45;
 
+/** 粵語配音／外語雙語：日劇、韓劇、動畫等（排除「原聲版」） */
+const DUB_TAG_KEYWORDS = [
+  '日劇', '韓劇', '日本', '韓國', '動畫', '卡通', '動漫', '卡通片',
+  '雙語', '配音', '粵語配音',
+];
+const DUB_TITLE_EXCLUDE = ['原聲版', '原音版', 'original language', '(原聲)'];
+// 主要：日／韓（港台粵語配音最常見）；明確標「配音／雙語」都收
+const DUB_LANG_OK = ['japanese', 'korean'];
+
+function isCantoneseDubCandidate(item) {
+  const title = (item.title || '');
+  const titleL = title.toLowerCase();
+  if (DUB_TITLE_EXCLUDE.some((x) => title.includes(x) || titleL.includes(x.toLowerCase()))) {
+    return false;
+  }
+  const tags = [...(item.tags || []), ...(item.genres || [])].join(' ');
+  // 明確配音／雙語／日韓劇標籤
+  if (DUB_TAG_KEYWORDS.some((k) => tags.includes(k) || title.includes(k))) return true;
+  const lang = (item.originalLanguage || '').toLowerCase();
+  if (lang && DUB_LANG_OK.some((l) => lang.includes(l))) return true;
+  return false;
+}
+
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -107,12 +130,27 @@ const raw = data.programmes || [];
 console.log(`API 回傳 ${raw.length} 個節目`);
 
 const all = raw.map(mapProgramme).filter((x) => x.id && x.title);
-// 最近有更新嘅優先
-const recent = all
+
+// 標示是否粵語配音候選
+for (const it of all) {
+  it.isDub = isCantoneseDubCandidate(it);
+  if (it.isDub && !(it.topics || []).includes('粵語配音')) {
+    it.topics = ['粵語配音', ...(it.topics || [])];
+  }
+}
+
+const dubAll = all.filter((x) => x.isDub);
+console.log(`粵語配音候選（全庫）: ${dubAll.length} / ${all.length}`);
+
+// 最近有更新：配音優先列出，其餘仍保留
+const recentAll = all
   .filter((x) => x.freshAt && isWithinDays(Date.parse(x.freshAt), FRESH_DAYS))
   .sort((a, b) => String(b.freshAt).localeCompare(String(a.freshAt)));
 
-console.log(`最近 ${FRESH_DAYS} 日有更新: ${recent.length}`);
+const recentDub = recentAll.filter((x) => x.isDub);
+const recent = [...recentDub, ...recentAll.filter((x) => !x.isDub)];
+
+console.log(`最近 ${FRESH_DAYS} 日有更新: ${recentAll.length}（其中配音 ${recentDub.length}）`);
 
 // 按類型粗分
 const byGenre = {};
@@ -159,8 +197,9 @@ fs.writeFileSync(
     {
       updatedAt: new Date().toISOString(),
       totalProgrammes: all.length,
+      dubProgrammes: dubAll.length,
       freshDays: FRESH_DAYS,
-      topics: ['劇集', '節目', '新一集'],
+      topics: ['粵語配音', '劇集', '節目', '新一集'],
       genreStats: byGenre,
       items: merged,
     },
@@ -199,10 +238,11 @@ if (notifyList.length > MASS_NEW_LIMIT) {
     console.error('讀取訂閱失敗:', error.message);
   } else if (rows?.length) {
     const lines = notifyList.slice(0, 5).map((i) => {
+      const dub = i.isDub ? '🎙 ' : '';
       if (i.change === 'new_episode') {
-        return `${i.title} 第${i.episodeNum}集`;
+        return `${dub}${i.title} 第${i.episodeNum}集`;
       }
-      return `新節目 ${i.title}`;
+      return `${dub}新節目 ${i.title}`;
     });
     const payload = JSON.stringify({
       title: `ViuTV 更新 ${notifyList.length} 則`,
