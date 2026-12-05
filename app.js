@@ -33,15 +33,17 @@ const SCRAPERS = [
   {
     id: 'lihkg',
     name: 'LIHKG 連登 吹水台',
-    desc: '自設關鍵字 · 標題命中即推播',
+    desc: '自設關鍵字 · 標題命中即推播 · 頻率由 GitHub Actions 控制（越密越好）',
     dataUrl: 'docs/data/lihkg.json',
     defaultEnabled: true,
+    defaultFreq: '10m',
+    hideFreq: true, // 不給用家選擇頻率
     hasLihkg: true,
   },
   {
     id: 'jetsotoday',
     name: 'Jetso Today 著數',
-    desc: '7-11 / OK / 開倉 / 自助餐 / 生日',
+    desc: '7-11 / OK / 開倉 / 自助餐 / 生日 / 新界街頭 · 只收當月',
     dataUrl: 'docs/data/jetsotoday.json',
     defaultEnabled: true,
     defaultFreq: '23h',
@@ -556,7 +558,12 @@ function renderDash() {
     const badge = st.enabled
       ? '<span class="badge on">啟用</span>'
       : '<span class="badge off">停用</span>';
-    const freqLabel = FREQ_OPTIONS.find((f) => f.value === st.freq)?.label || st.freq;
+    const freqLabel = s.hideFreq
+      ? '由 Actions 控制'
+      : (FREQ_OPTIONS.find((f) => f.value === st.freq)?.label || st.freq);
+    const nextLabel = s.hideFreq
+      ? (st.enabled ? '下次 Actions 觸發就會跑' : '已停用')
+      : nextDueLabel(st);
 
     return `
       <article class="scraper-card" data-id="${s.id}">
@@ -572,7 +579,7 @@ function renderDash() {
           <div>資料更新：<strong>${fmtTime(data.updatedAt)}</strong></div>
           <div>頻率：<strong>${freqLabel}</strong></div>
           <div>上次爬取：<strong>${fmtTime(st.last_run_at)}</strong></div>
-          <div style="grid-column:1/-1">下次：<strong>${nextDueLabel(st)}</strong></div>
+          <div style="grid-column:1/-1">下次：<strong>${nextLabel}</strong></div>
         </div>
         <div class="controls">
           <label>
@@ -582,6 +589,7 @@ function renderDash() {
             </span>
             開關
           </label>
+          ${s.hideFreq ? '' : `
           <label>
             頻率
             <select data-freq="${s.id}">
@@ -591,6 +599,7 @@ function renderDash() {
               ).join('')}
             </select>
           </label>
+          `}
           <button data-view="${s.id}" class="pri">查看列表</button>
         </div>
         ${s.hasWatches ? renderWatchPanel() : ''}
