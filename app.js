@@ -36,8 +36,6 @@ const SCRAPERS = [
     desc: '自設關鍵字 · 標題命中即推播',
     dataUrl: 'docs/data/lihkg.json',
     defaultEnabled: true,
-    defaultFreq: '30m',
-    freqs: ['30m', '1h', '6h'], // workflow 每 30 分鐘觸發一次，故最密 30m
     hasLihkg: true,
   },
   {
