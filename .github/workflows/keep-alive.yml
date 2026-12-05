@@ -1,0 +1,30 @@
+name: Keep Alive
+
+on:
+  schedule:
+    # 設定為每個月 1 號的午夜 0:00 執行一次（UTC 時間），你可以自行調整 cron 頻率
+    - cron: '0 0 1 * *'
+  workflow_dispatch: # 允許你手動在 GitHub 網站上按按鈕測試
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # 賦予寫入權限，讓它能夠自動 commit 程式碼
+    steps:
+      - name: 檢出專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 更新保持活躍的記錄檔
+        run: |
+          # 寫入當前時間到 keep-alive.txt
+          date -u +"%Y-%m-%d %H:%M:%S UTC" > keep-alive.txt
+          
+          # 設定 Git 提交的使用者身分（使用 GitHub Actions 官方機器人）
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          
+          # 提交並推送變更
+          git add keep-alive.txt
+          git commit -m "chore: auto-update keep-alive timestamp [skip ci]" || echo "沒有需要變更的檔案"
+          git push
