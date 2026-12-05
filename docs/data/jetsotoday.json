@@ -1,5 +1,5 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-05T08:54:35.114Z",
   "topics": [
     "7-11",
     "OK",
@@ -9,5 +9,257 @@
     "生日優惠",
     "街頭推廣-新界"
   ],
-  "items": []
+  "stats": {
+    "優惠券": 13,
+    "街頭推廣-新界": 2,
+    "7-11": 5,
+    "OK": 2,
+    "開倉情報": 2
+  },
+  "items": [
+    {
+      "id": "marathon-sports-202611",
+      "title": "馬拉松聖誕快閃優惠｜門市玩小遊戲即減$25！附參與GigaSports分店",
+      "url": "https://www.jetsotoday.com/marathon-sports-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261205-MarathonSports.jpg",
+      "date": "Sat, 05 Dec 2026 08:24:53 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-nov-20261130",
+      "title": "百佳超級市場11月優惠｜易賞錢領$22優惠券！網購92折兼免運費",
+      "url": "https://www.jetsotoday.com/parknshop-nov-20261130/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-parknshophk.jpeg",
+      "date": "Sat, 05 Dec 2026 07:41:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "choi-fung-bath-202611",
+      "title": "彩豐街頭快閃活動｜指定日子免費派發沐浴露試用裝！",
+      "url": "https://www.jetsotoday.com/choi-fung-bath-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261121-choi-fung.jpeg",
+      "date": "Sat, 05 Dec 2026 07:11:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "kirin-beer-gwp-202612",
+      "title": "麒麟一番搾換購2026｜便利店買滿$48 加$15換漸變色系不鏽鋼杯！",
+      "url": "https://www.jetsotoday.com/kirin-beer-gwp-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261205-kirin.jpg",
+      "date": "Sat, 05 Dec 2026 07:01:23 +0000",
+      "topics": [
+        "7-11",
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-sou-sou-20261230",
+      "title": "OK便利店SOU・SOU換購活動｜全套6款！10個e印仔+$65換實用掛飾盲盒！",
+      "url": "https://www.jetsotoday.com/circle-k-sou-sou-20261230/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261119-sou-sou.jpg",
+      "date": "Sat, 05 Dec 2026 06:11:02 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "dettol-kuromi-202612",
+      "title": "免費派滴露Kuromi濕紙巾｜屯門市廣場指定週末快閃 Follow即送試用裝",
+      "url": "https://www.jetsotoday.com/dettol-kuromi-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261125-dettol-HK.jpg",
+      "date": "Sat, 05 Dec 2026 01:26:01 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "moneyback-st-20261214",
+      "title": "屈臣氏酒窖沙田開幕優惠｜易賞錢搶手價$100 換購澳洲紅酒",
+      "url": "https://www.jetsotoday.com/moneyback-st-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261124-moneyback.jpeg",
+      "date": "Fri, 04 Dec 2026 23:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "starbucks-certificate-202611",
+      "title": "【Starbucks星巴克聖誕禮券套裝】送免費飲品及買1送1優惠券",
+      "url": "https://www.jetsotoday.com/starbucks-certificate-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261105-Starbucks.jpeg",
+      "date": "Fri, 04 Dec 2026 22:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "tenrenstea-app-2026",
+      "title": "天仁茗茶 APP 限定 2026 電子優惠券大放送",
+      "url": "https://www.jetsotoday.com/tenrenstea-app-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/01/20260102-tenren.jpg",
+      "date": "Fri, 04 Dec 2026 22:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "king-bakery-member-202608",
+      "title": "蛋撻王優惠｜登記新會員即送$180迎新獎賞！買蛋撻或兩餸飯儲分",
+      "url": "https://www.jetsotoday.com/king-bakery-member-202608/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/08/20260814-King-Bakery.jpg",
+      "date": "Fri, 04 Dec 2026 19:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "uny-payme-20261231",
+      "title": "UNY PayMe優惠2026｜掃碼搶$4快閃折扣券！消費滿$100即減",
+      "url": "https://www.jetsotoday.com/uny-payme-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261129-UNY-X-PayMe.jpeg",
+      "date": "Fri, 04 Dec 2026 17:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-vita-20261208",
+      "title": "7-Eleven 優惠｜維他無糖茶500毫升買2送1 平均只需$6.4 支",
+      "url": "https://www.jetsotoday.com/7-eleven-vita-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-7-eleven-vita.jpg",
+      "date": "Fri, 04 Dec 2026 15:21:13 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "zero2-coffee-academics-2026",
+      "title": "ZERO2 零活易完成指定綠色行動換領 Coffee Academics 電子現金券",
+      "url": "https://www.jetsotoday.com/zero2-coffee-academics-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/06/20260617-Coffee-Academics.jpg",
+      "date": "Fri, 04 Dec 2026 15:11:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "watsons-88-20261205",
+      "title": "屈臣氏網店額外88折優惠｜滿額優惠層層疊",
+      "url": "https://www.jetsotoday.com/watsons-88-20261205/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-Watsons.jpg",
+      "date": "Fri, 04 Dec 2026 13:59:45 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fairwood-pot-202611",
+      "title": "【大快活環保還煲2026】回收連鎖快餐店外賣瓦煲 送$8現金券無最低消費",
+      "url": "https://www.jetsotoday.com/fairwood-pot-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261129-fairwood.jpeg",
+      "date": "Fri, 04 Dec 2026 13:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-bro-20261229",
+      "title": "7CAFÉ X 十八Bro 換購推廣｜買7CAFÉ咖啡換領券送限量「十八Bro雙層吸管杯」",
+      "url": "https://www.jetsotoday.com/7-eleven-bro-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-7-Eleven-bro.jpg",
+      "date": "Fri, 04 Dec 2026 13:44:29 +0000",
+      "topics": [
+        "7-11",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "tamagotchi-20261214",
+      "title": "Tamagotchi 他媽哥池30週年展｜中環打卡送摺紙信紙及7折購物券！",
+      "url": "https://www.jetsotoday.com/tamagotchi-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261124-TOYC.jpeg",
+      "date": "Fri, 04 Dec 2026 13:26:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-sanrio-add-20261229",
+      "title": "7-Eleven換購「心願留言錄音機」優惠 +$50 即可加碼換電子遊戲機",
+      "url": "https://www.jetsotoday.com/7-eleven-sanrio-add-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-7-Eleven-sanrio.jpg",
+      "date": "Fri, 04 Dec 2026 13:24:39 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "hung-fook-tong-7-eleven-202611",
+      "title": "【7-Eleven鴻福堂優惠2026】買2支蘆薈飲品 免費送蘆薈濕紙巾！",
+      "url": "https://www.jetsotoday.com/hung-fook-tong-7-eleven-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261129-Hung-Fook-Tong.jpeg",
+      "date": "Fri, 04 Dec 2026 11:56:01 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "yuu-wellcome-20261210",
+      "title": "【yuu積分換惠康現金券2026】賺額外高達10%！Häagen-Dazs雪糕$50件",
+      "url": "https://www.jetsotoday.com/yuu-wellcome-20261210/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261129-yuu.jpeg",
+      "date": "Fri, 04 Dec 2026 11:26:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "apple-tree-20261208",
+      "title": "【蘋果樹聖誕圖書大開倉2026】低至1折、$10特價區！",
+      "url": "https://www.jetsotoday.com/apple-tree-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261126-Apple-Tree-300x375.jpg",
+      "date": null,
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "warehouse"
+    },
+    {
+      "id": "reecho-20261227",
+      "title": "Re:echo石門Outlet開倉低至3折｜羽絨背囊露營裝備出清",
+      "url": "https://www.jetsotoday.com/reecho-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-reechooutdoor-300x300.jpg",
+      "date": null,
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "warehouse"
+    }
+  ]
 }
