@@ -313,10 +313,17 @@ try {
   const prevIds = new Set((prev?.items || []).map((i) => i.id));
   const fresh = prev ? thisMonth.filter((i) => !prevIds.has(i.id)) : thisMonth.slice();
 
-  const items = prev
-    ? [...fresh, ...(prev.items || []).filter((i) => !fresh.find((f) => f.id === i.id))].slice(0, MAX_KEEP)
+  // 過月自動清：合併後只保留當月（date 同月 或 URL 含當月年月）
+  const isCurrentMonthItem = (x) =>
+    (x.date && isSameMonth(x.date)) || monthFromUrl(x.url);
+
+  const merged = prev
+    ? [...fresh, ...(prev.items || []).filter((i) => !fresh.find((f) => f.id === i.id))]
     : thisMonth;
-  const finalItems = prev ? items : thisMonth;
+
+  const finalItems = merged.filter(isCurrentMonthItem).slice(0, MAX_KEEP);
+  const purged = merged.length - finalItems.length;
+  if (purged > 0) console.log(`已清走非當月 ${purged} 篇`);
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
