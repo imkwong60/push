@@ -48,6 +48,14 @@ const SCRAPERS = [
     defaultEnabled: true,
     defaultFreq: '23h',
   },
+{
+  id: 'klook',
+  name: 'Klook 快閃',
+  desc: '搜尋快閃活動 + 每日 joyfuldeals 優惠碼 · 港／內地',
+  dataUrl: 'docs/data/klook.json',
+  defaultEnabled: true,
+  defaultFreq: '23h',
+},
 ];
 
 let marketWatches = [];
