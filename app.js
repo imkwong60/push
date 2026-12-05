@@ -41,14 +41,12 @@ const SCRAPERS = [
     hasLihkg: true,
   },
   {
-    id: 'jobsdb',
-    name: 'JobsDB 職位空缺',
-    desc: '關鍵字 + 地區 + 月薪 · 新職位即時通知',
-    dataUrl: 'docs/data/jobsdb.json',
+    id: 'jetsotoday',
+    name: 'Jetso Today 著數',
+    desc: '7-11 / OK / 開倉 / 自助餐 / 生日 / 新界街頭 · 只收當月',
+    dataUrl: 'docs/data/jetsotoday.json',
     defaultEnabled: true,
-    defaultFreq: '3d',
-    freqs: ['3d', '7d'], // workflow 每 3 天觸發一次，故最密 3d
-    hasJobs: true,
+    defaultFreq: '23h',
   },
 ];
 
