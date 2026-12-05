@@ -43,7 +43,7 @@ const SCRAPERS = [
   {
     id: 'jetsotoday',
     name: 'Jetso Today 著數',
-    desc: '7-11 / OK / 開倉 / 自助餐 / 生日 / 新界街頭 · 只收當月',
+    desc: '7-11 / OK / 開倉 / 自助餐 / 生日',
     dataUrl: 'docs/data/jetsotoday.json',
     defaultEnabled: true,
     defaultFreq: '23h',
