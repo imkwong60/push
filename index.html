@@ -88,14 +88,22 @@
     font-size: 16px;
     font-weight: 700;
   }
-  .badge {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .badge.on { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
-  .badge.off { background: color-mix(in srgb, var(--off) 22%, transparent); color: var(--off); }
+.badge {
+  font-size: 11px;
+  padding: 3px 10px;           /* 增加左右內距，讓文字有呼吸空間 */
+  border-radius: 999px;        /* 確保兩端是完美的半圓膠囊形 */
+  font-weight: 600;
+  display: inline-flex;        /* 讓對齊更穩定 */
+  align-items: center;
+}
+.badge.on { 
+  background: color-mix(in srgb, var(--ok) 16%, transparent); 
+  color: var(--ok); 
+}
+.badge.off { 
+  background: color-mix(in srgb, var(--off) 20%, transparent); 
+  color: var(--off); 
+}
   .stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
