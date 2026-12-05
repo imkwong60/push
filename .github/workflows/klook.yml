@@ -24,9 +24,7 @@ jobs:
 
       - run: npm install
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps chromium
-
+      # 已改用 JSON API，唔使裝 Playwright
       - name: Scrape and notify
         env:
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
