@@ -1,10 +1,139 @@
 {
-  "updatedAt": "2026-12-05T09:26:51.051Z",
+  "updatedAt": "2026-12-05T09:32:47.199Z",
   "topics": [
     "快閃活動",
     "每日快閃",
     "優惠碼"
   ],
-  "stats": {},
-  "items": []
+  "stats": {
+    "快閃活動": 7
+  },
+  "items": [
+    {
+      "id": "108551",
+      "title": "半島酒店 x 天星小輪「世星號」維港遊｜維港半島經典下午茶、黃昏雞尾酒維港遊",
+      "url": "https://www.klook.com/zh-HK/activity/108551-the-peninsula-star-ferry-afternoon-tea/",
+      "image": "https://res.klook.com/image/upload/activities/xvfzuivisegji2scevcz.jpg",
+      "priceText": "HK$ 968",
+      "price": 968,
+      "originalPrice": null,
+      "location": "香港",
+      "category": "遊船河",
+      "rating": "4.8",
+      "booked": "500+ 人參加過",
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:香港 快閃",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "99444",
+      "title": "L’Occitane en Provence 法式擴香石調香工作坊",
+      "url": "https://www.klook.com/zh-HK/activity/99444-workshop-loccitane-experience-hong-kong-hotel-magical/",
+      "image": "https://res.klook.com/image/upload/activities/e9hakc7c0vfkjdiolxnu.jpg",
+      "priceText": "HK$ 100",
+      "price": 100,
+      "originalPrice": null,
+      "location": "香港",
+      "category": "Spa",
+      "rating": "4.7",
+      "booked": "700+ 人參加過",
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:香港 快閃",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "249774",
+      "title": "L’Occitane en Provence 法式花萃蠟燭療癒工作坊",
+      "url": "https://www.klook.com/zh-HK/activity/249774-l-occitane-en-provence-french-botanical-candle-workshop/",
+      "image": "https://res.klook.com/image/upload/activities/fyzkclouqjme34xyuc6l.jpg",
+      "priceText": "HK$ 300",
+      "price": 300,
+      "originalPrice": null,
+      "location": "香港",
+      "category": "Spa",
+      "rating": null,
+      "booked": null,
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:香港 快閃",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "86237",
+      "title": "洋紫荊維港遊",
+      "url": "https://www.klook.com/zh-HK/activity/86237-goldspark/",
+      "image": "https://res.klook.com/image/upload/activities/xtfeep8iantpz2gdt64q.jpg",
+      "priceText": "HK$ 210",
+      "price": 210,
+      "originalPrice": null,
+      "location": "香港",
+      "category": "觀光郵輪",
+      "rating": "4.2",
+      "booked": "10K+ 人參加過",
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:香港 自助餐",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "123340",
+      "title": "V水療 - 澳門威尼斯人",
+      "url": "https://www.klook.com/zh-HK/activity/123340-venetian-macao-v-spa/",
+      "image": "https://res.klook.com/image/upload/activities/c3immuylfpiw0hl1u8kk.jpg",
+      "priceText": "HK$ 418",
+      "price": 418,
+      "originalPrice": null,
+      "location": "澳門",
+      "category": "Spa",
+      "rating": "4.9",
+      "booked": "1K+ 人參加過",
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:快閃優惠",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "123339",
+      "title": "麗舍水療中心 - 澳門巴黎人",
+      "url": "https://www.klook.com/zh-HK/activity/123339-parisian-macao-le-spa-tique/",
+      "image": "https://res.klook.com/image/upload/activities/k9ldqu4yaqnzbxcp8mxn.jpg",
+      "priceText": "HK$ 419",
+      "price": 419,
+      "originalPrice": null,
+      "location": "澳門",
+      "category": "Spa",
+      "rating": "4.8",
+      "booked": "700+ 人參加過",
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:快閃優惠",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "92727",
+      "title": "沐舍 按摩及SPA體驗｜全身按摩、足底按摩、汗蒸足浴 | 尖沙咀、灣仔",
+      "url": "https://www.klook.com/zh-HK/activity/92727-mwellness-massage-hong-kong/",
+      "image": "https://res.klook.com/image/upload/activities/j2gyuzjdemaendgielam.jpg",
+      "priceText": "HK$ 388",
+      "price": 388,
+      "originalPrice": null,
+      "location": "香港",
+      "category": "Spa",
+      "rating": "4.5",
+      "booked": "2K+ 人參加過",
+      "topics": [
+        "快閃活動"
+      ],
+      "source": "search:快閃優惠",
+      "date": "2026-12-05"
+    }
+  ]
 }
