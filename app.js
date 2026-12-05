@@ -48,14 +48,6 @@ const SCRAPERS = [
     defaultEnabled: true,
     defaultFreq: '23h',
   },
-{
-  id: 'klook',
-  name: 'Klook 快閃',
-  desc: '搜尋快閃活動 + 每日 joyfuldeals 優惠碼 · 港／內地',
-  dataUrl: 'docs/data/klook.json',
-  defaultEnabled: true,
-  defaultFreq: '23h',
-},
 ];
 
 let marketWatches = [];
@@ -64,12 +56,6 @@ let jobsWatches = [];
 
 const DCFEVER_CATEGORIES = [
   { id: 'all', label: '全站搜尋' },
-  { id: '2', label: '電腦' },
-  { id: '3', label: '手機通訊' },
-  { id: '43', label: '遊戲機、模型' },
-  { id: '104', label: '電器傢俱' },
-  { id: '44', label: '影音產品' },
-  { id: '1', label: '攝影產品' },
 ];
 const LEGACY_CATEGORY_MAP = {
   '461': '2',
