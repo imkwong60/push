@@ -48,6 +48,14 @@ const SCRAPERS = [
     defaultEnabled: true,
     defaultFreq: '23h',
   },
+  {
+  id: 'viutv',
+  name: 'ViuTV 節目',
+  desc: '劇集／節目列表 · 監察新一集上架',
+  dataUrl: 'docs/data/viutv.json',
+  defaultEnabled: true,
+  defaultFreq: '23h',
+},
 ];
 
 let marketWatches = [];
@@ -133,7 +141,7 @@ async function fetchAllSettings() {
       }
     }
   } catch (e) {
-    console.warn('讀取 scraper_config 失敗，使用預設', e.message || e);
+    console.warn('讀取 scraper_config 失敗，使預設', e.message || e);
     for (const s of SCRAPERS) {
       if (!remoteSettings[s.id]) {
         remoteSettings[s.id] = {
@@ -194,7 +202,7 @@ async function setScraperSetting(id, patch) {
   setMetaHint(`儲存 ${id} 設定中…`);
 
   try {
-    // 用 upsert；只寫 enabled/freq，不動 last_run_at
+    //  upsert；只寫 enabled/freq，不動 last_run_at
     const { data, error } = await supabase
       .from('scraper_config')
       .upsert(
@@ -300,7 +308,7 @@ function renderWatchPanel() {
     .map(
       (w) => `
     <div class="watch-row">
-      <label class="toggle" title="啟用此關鍵字">
+      <label class="toggle" title="啟此關鍵字">
         <input type="checkbox" data-watch-toggle="${w.id}" ${w.enabled ? 'checked' : ''}>
         <span></span>
       </label>
