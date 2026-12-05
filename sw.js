@@ -1,5 +1,5 @@
 /* Service Worker — Push + 快取（JS/HTML 改 network-first，避免卡舊 app.js） */
-const CACHE = 'yu-res-v5';
+const CACHE = 'yu-res-v6';
 const PRECACHE = [
   './icons/icon-192.png',
   './manifest.webmanifest',
