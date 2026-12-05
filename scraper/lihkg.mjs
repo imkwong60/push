@@ -24,7 +24,7 @@ const PAGE_URLS = [
 ];
 const OUT = path.resolve('docs/data/lihkg.json');
 const MAX_KEEP = 300;
-const SCHEDULE_SLACK_MS = 2 * 60 * 1000; // cron 有時間誤差，避免 10m 頻率被隔次跳過
+const SCHEDULE_SLACK_MS = 10 * 60 * 1000; // cron 有時間誤差，避免 10m 頻率被隔次跳過
 
 const FREQ_MS = {
   '10m': 10 * 60 * 1000,
