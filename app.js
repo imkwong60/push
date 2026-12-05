@@ -33,7 +33,7 @@ const SCRAPERS = [
   {
     id: 'lihkg',
     name: 'LIHKG 連登 吹水台',
-    desc: '自設關鍵字 · 標題命中即推播 · 頻率由 GitHub Actions 控制（越密越好）',
+    desc: '自設關鍵字 · 標題命中即推播',
     dataUrl: 'docs/data/lihkg.json',
     defaultEnabled: true,
     defaultFreq: '10m',
