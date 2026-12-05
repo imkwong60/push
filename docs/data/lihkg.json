@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:46:31.566Z",
+  "updatedAt": "2026-12-05T21:33:34.062Z",
   "watches": [
     {
       "id": 1,
@@ -46,6 +46,21 @@
   ],
   "items": [
     {
+      "id": "4188463",
+      "title": "（突發！）網傳GTA6 PC將於明年一月正式推出！為4K 60FPS版本 官方將於三天內發正式公告",
+      "url": "https://lihkg.com/thread/4188463/page/1",
+      "replies": 63,
+      "likes": 26,
+      "dislikes": 18,
+      "nickname": "以揉制肛",
+      "createdAt": "2026-12-05T13:02:55.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-05T21:33:34.056Z"
+    },
+    {
       "id": "4188246",
       "title": "[突發] 肥豬Email 一對一coaching開放報名了",
       "url": "https://lihkg.com/thread/4188246/page/1",
@@ -64,8 +79,8 @@
       "id": "4188209",
       "title": "（含相）突發．大埔困𨋢12 大隻佬被困",
       "url": "https://lihkg.com/thread/4188209/page/1",
-      "replies": 192,
-      "likes": 227,
+      "replies": 210,
+      "likes": 265,
       "dislikes": 10,
       "nickname": "Sehoon",
       "createdAt": "2026-12-05T00:23:33.000Z",
