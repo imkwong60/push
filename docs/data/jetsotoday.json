@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T08:54:35.114Z",
+  "updatedAt": "2026-12-06T09:55:36.307Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,13 +10,234 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 13,
+    "優惠券": 14,
+    "7-11": 4,
+    "自助餐優惠": 1,
     "街頭推廣-新界": 2,
-    "7-11": 5,
-    "OK": 2,
     "開倉情報": 2
   },
   "items": [
+    {
+      "id": "zakura-beauty-lip-202612",
+      "title": "Zakura Beauty 冬至快問快答｜送Beauty Latte 保濕潤唇膏",
+      "url": "https://www.jetsotoday.com/zakura-beauty-lip-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261202-zakura.jpg",
+      "date": "Sun, 06 Dec 2026 09:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "zakura-202611",
+      "title": "Zakura 互動抽獎遊戲｜睇圖答問題免費贏Zakura 護手霜",
+      "url": "https://www.jetsotoday.com/zakura-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261106-zakura.jpg",
+      "date": "Sun, 06 Dec 2026 07:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-dinotaeng-20261215",
+      "title": "7-Eleven 優惠｜買Häagen-Dazs雪糕迷你杯送Häagen-Dazs x DINOTAENG抹手巾",
+      "url": "https://www.jetsotoday.com/7-eleven-dinotaeng-20261215/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261206-DINOTAENG.jpg",
+      "date": "Sun, 06 Dec 2026 07:24:38 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "octopus-promotion-20270220",
+      "title": "八達通優惠｜港鐵送$10增值額！樂悠咭、學生折扣優惠",
+      "url": "https://www.jetsotoday.com/octopus-promotion-20270220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261106-octopus.jpg",
+      "date": "Sun, 06 Dec 2026 06:56:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-alipayhk-20270131",
+      "title": "百佳12月至1月限定優惠｜用AlipayHK埋單 買$200即減$20",
+      "url": "https://www.jetsotoday.com/parknshop-alipayhk-20270131/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261206-PARKnSHOP-Supermarket-alipay.jpeg",
+      "date": "Sun, 06 Dec 2026 06:14:48 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-iphone-20261231",
+      "title": "百佳聖誕大抽獎2026｜買滿$50即抽即中 贏東京雙人之旅及iPhone 18 Pro Max",
+      "url": "https://www.jetsotoday.com/parknshop-iphone-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261206-PARKnSHOP-Supermarket-HK.jpeg",
+      "date": "Sun, 06 Dec 2026 04:54:57 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-7cafe-20261231",
+      "title": "7CAFÉ冰沙減$3優惠｜八達通App下載優惠券！免費拎十八Bro數碼卡",
+      "url": "https://www.jetsotoday.com/7-eleven-7cafe-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261125-7-eleven-7cafe.jpg",
+      "date": "Sun, 06 Dec 2026 04:11:03 +0000",
+      "topics": [
+        "7-11",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "toppot-20261210",
+      "title": "一鼎台式火鍋旺角朗豪坊免費食｜12月指定日子每日11:30起免加一請食一人鍋",
+      "url": "https://www.jetsotoday.com/toppot-20261210/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-top-pot.jpg",
+      "date": "Sun, 06 Dec 2026 03:41:01 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "wellcome-grabtue-20261207",
+      "title": "惠康必搶星期二 免費領取電子換購券+$1換1排玉泉®梳打",
+      "url": "https://www.jetsotoday.com/wellcome-grabtue-20261207/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-wellcome.jpeg",
+      "date": "Sun, 06 Dec 2026 01:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "buildings-department-20261212",
+      "title": "週末親子免費好去處｜屋宇署開放日2026免費入場！設攤位遊戲、講座及巡迴展覽",
+      "url": "https://www.jetsotoday.com/buildings-department-20261212/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261116-Buildings-Department.jpg",
+      "date": "Sun, 06 Dec 2026 00:56:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-mint-202610",
+      "title": "【7-Eleven薄荷朱古力新地】逢星期五買一送一！",
+      "url": "https://www.jetsotoday.com/7-eleven-mint-202610/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/10/20261014-7-eleven-mint.jpg",
+      "date": "Sat, 05 Dec 2026 22:26:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "pacific-coffee-app-2026",
+      "title": "Pacific Coffee 會員多重優惠、免費登記迎新好禮、免費獲贈電子優惠券",
+      "url": "https://www.jetsotoday.com/pacific-coffee-app-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/04/20260421-Pacific-Coffee.jpg",
+      "date": "Sat, 05 Dec 2026 21:56:01 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "ds_groceries-octopus-202611",
+      "title": "大生生活超市優惠｜首次綁定八達通送購物環保袋、OREO x BTS夾心餅！",
+      "url": "https://www.jetsotoday.com/ds_groceries-octopus-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-ds_groceries.jpg",
+      "date": "Sat, 05 Dec 2026 21:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "octopus-tamjai-202611",
+      "title": "八達通App獨家優惠｜譚仔三哥$50現金券限時8折價$40！",
+      "url": "https://www.jetsotoday.com/octopus-tamjai-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-Octopus.jpeg",
+      "date": "Sat, 05 Dec 2026 19:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "vitavitasoy-20270331",
+      "title": "免費下載維他奶®便利店限時優惠券 &#124; 至2027年3月31日",
+      "url": "https://www.jetsotoday.com/vitavitasoy-20270331/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/04/20260413-vitasoy.jpg",
+      "date": "Sat, 05 Dec 2026 19:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-kowloondairy-20261231",
+      "title": "7仔維記優惠｜免費下載維記電子優惠咭！無限次重複使用（至31/12）",
+      "url": "https://www.jetsotoday.com/7-eleven-kowloondairy-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/09/20260902-kowloondairy.jpg",
+      "date": "Sat, 05 Dec 2026 18:26:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "yves-rocher-xmas-20261231",
+      "title": "【Yves Rocher聖誕優惠】免費換領植萃護理旅行裝+$80購物優惠券！",
+      "url": "https://www.jetsotoday.com/yves-rocher-xmas-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-yves-rocher.jpg",
+      "date": "Sat, 05 Dec 2026 17:56:01 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fairwood-pot-rice-202611",
+      "title": "大快活煲仔飯2026｜蛋黃鳳凰盞煲仔飯$57起！外賣加$8原煲還煲回贈",
+      "url": "https://www.jetsotoday.com/fairwood-pot-rice-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261125-fairwood.jpeg",
+      "date": "Sat, 05 Dec 2026 15:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "outback-steakhouse-members-20261215",
+      "title": "Outback Steakhouse 感謝折｜會員即領3張75折券！新會籍送$400+拼盤",
+      "url": "https://www.jetsotoday.com/outback-steakhouse-members-20261215/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-outbacksteakhousehk.jpg",
+      "date": "Sat, 05 Dec 2026 14:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "country-parks-20270531",
+      "title": "四山旅遊綠遊四山印記｜13個印章收集點儲四山護照換限量版襟章",
+      "url": "https://www.jetsotoday.com/country-parks-20270531/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261130-Country-Park.jpeg",
+      "date": "Sat, 05 Dec 2026 11:56:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
     {
       "id": "marathon-sports-202611",
       "title": "馬拉松聖誕快閃優惠｜門市玩小遊戲即減$25！附參與GigaSports分店",
