@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T10:54:21.706Z",
+  "updatedAt": "2026-12-06T11:26:29.244Z",
   "totalProgrammes": 1055,
   "dubProgrammes": 113,
   "freshDays": 45,
@@ -10,24 +10,92 @@
     "新一集"
   ],
   "genreStats": {
+    "新聞": 13,
+    "飲食": 55,
     "兒童": 27,
+    "生活資訊": 131,
+    "動漫": 3,
     "旅遊": 109,
     "綜藝": 192,
     "劇集": 140,
     "體育": 24,
-    "新聞": 13,
+    "其他": 3,
+    "電影": 6,
     "晚吹": 40,
-    "生活資訊": 131,
-    "飲食": 55,
     "實況娛樂": 278,
     "紀錄片": 9,
-    "動漫": 3,
-    "電影": 6,
-    "其他": 3,
     "訪談": 24,
     "5週年": 1
   },
   "items": [
+    {
+      "id": "S202509180195790",
+      "programmeId": "S202509180195790",
+      "slug": "chef-and-my-fridge",
+      "title": "拜託了冰箱",
+      "titleEn": "Chef & My Fridge",
+      "url": "https://www.viu.tv/encore/chef-and-my-fridge",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202509/zh_tw/original_horizontal/s202509180195790.jpg",
+      "episodeNum": 40,
+      "episodesCount": 5,
+      "totalEpisodeNo": 42,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "韓國",
+        "綜藝節目",
+        "飲食",
+        "煮食",
+        "比賽"
+      ],
+      "genres": [
+        "飲食"
+      ],
+      "originalLanguage": "Korean",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202609070206106",
+      "programmeId": "S202609070206106",
+      "slug": "kamen-rider-my-th",
+      "title": "幪面超人 MY-TH",
+      "titleEn": "Kamen Rider MY-TH",
+      "url": "https://www.viu.tv/encore/kamen-rider-my-th",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206106.jpg",
+      "episodeNum": 12,
+      "episodesCount": 2,
+      "totalEpisodeNo": 50,
+      "schedule": "逢星期日 11:00AM",
+      "synopsis": "",
+      "tags": [
+        "日本",
+        "動漫",
+        "日本動漫"
+      ],
+      "genres": [
+        "動漫"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "Bandai 呈獻",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "動漫"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
     {
       "id": "S202604010201644",
       "programmeId": "S202604010201644",
@@ -88,6 +156,35 @@
       "topics": [
         "粵語配音",
         "兒童"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202608190205584",
+      "programmeId": "S202608190205584",
+      "slug": "tokuson-life-hacks-s6",
+      "title": "生活小貼士",
+      "titleEn": "TOKUSON: Life Hacks! S6",
+      "url": "https://www.viu.tv/encore/tokuson-life-hacks-s6",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608190205584.jpg",
+      "episodeNum": 14,
+      "episodesCount": 4,
+      "totalEpisodeNo": 30,
+      "schedule": "逢星期六 7:30PM",
+      "synopsis": "每個人在生活中都需要小小生活技倆！邀請嘉賓一起做實驗，這些小實驗為我們帶來驚喜，而且亦是改變我們生活的小貼士！在這個節目裡，會教導你許多關於烹飪、清潔、儲物、打掃收拾的生活技巧，讓你簡單又輕鬆地完成家庭事務，令生活更加幸福。看完這個節目後，你的家務將會變得完全不同。",
+      "tags": [],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "生活資訊"
       ],
       "source": "programmes",
       "isDub": true
@@ -366,103 +463,6 @@
       "isDub": true
     },
     {
-      "id": "S202509180195790",
-      "programmeId": "S202509180195790",
-      "slug": "chef-and-my-fridge",
-      "title": "拜託了冰箱",
-      "titleEn": "Chef & My Fridge",
-      "url": "https://www.viu.tv/encore/chef-and-my-fridge",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202509/zh_tw/original_horizontal/s202509180195790.jpg",
-      "episodeNum": 39,
-      "episodesCount": 5,
-      "totalEpisodeNo": 42,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [
-        "韓國",
-        "綜藝節目",
-        "飲食",
-        "煮食",
-        "比賽"
-      ],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "Korean",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "飲食"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202609070206106",
-      "programmeId": "S202609070206106",
-      "slug": "kamen-rider-my-th",
-      "title": "幪面超人 MY-TH",
-      "titleEn": "Kamen Rider MY-TH",
-      "url": "https://www.viu.tv/encore/kamen-rider-my-th",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206106.jpg",
-      "episodeNum": 11,
-      "episodesCount": 2,
-      "totalEpisodeNo": 50,
-      "schedule": "逢星期日 11:00AM",
-      "synopsis": "",
-      "tags": [
-        "日本",
-        "動漫",
-        "日本動漫"
-      ],
-      "genres": [
-        "動漫"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "Bandai 呈獻",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "動漫"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202608190205584",
-      "programmeId": "S202608190205584",
-      "slug": "tokuson-life-hacks-s6",
-      "title": "生活小貼士",
-      "titleEn": "TOKUSON: Life Hacks! S6",
-      "url": "https://www.viu.tv/encore/tokuson-life-hacks-s6",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608190205584.jpg",
-      "episodeNum": 13,
-      "episodesCount": 4,
-      "totalEpisodeNo": 30,
-      "schedule": "逢星期六 7:30PM",
-      "synopsis": "每個人在生活中都需要小小生活技倆！邀請嘉賓一起做實驗，這些小實驗為我們帶來驚喜，而且亦是改變我們生活的小貼士！在這個節目裡，會教導你許多關於烹飪、清潔、儲物、打掃收拾的生活技巧，讓你簡單又輕鬆地完成家庭事務，令生活更加幸福。看完這個節目後，你的家務將會變得完全不同。",
-      "tags": [],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "",
-      "freshAt": "2026-11-27T16:00:00.000Z",
-      "freshDate": "2026-11-27",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
       "id": "S202609140206324",
       "programmeId": "S202609140206324",
       "slug": "jonny-jetboy",
@@ -660,6 +660,176 @@
       "isDub": true
     },
     {
+      "id": "S202407150180884",
+      "programmeId": "S202407150180884",
+      "slug": "news",
+      "title": "新聞報道",
+      "titleEn": "News",
+      "url": "https://www.viu.tv/encore/news",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202407/zh_tw/original_horizontal/s202407150180884.jpg",
+      "episodeNum": null,
+      "episodesCount": 2,
+      "totalEpisodeNo": null,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "新聞",
+        "時事"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202603130201124",
+      "programmeId": "S202603130201124",
+      "slug": "after-school-playtime",
+      "title": "放學玩啲咩",
+      "titleEn": "After School Playtime",
+      "url": "https://www.viu.tv/encore/after-school-playtime",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202603/zh_tw/original_horizontal/s202603130201124.jpg",
+      "episodeNum": 39,
+      "episodesCount": 39,
+      "totalEpisodeNo": 52,
+      "schedule": "逢星期日 5:30PM",
+      "synopsis": "放學玩啲咩？顧名思義就是指放學後進行的各種學習與體驗，例如運動、藝術、才藝發展或個人興趣探索，朋友仔放學後希望到外面更專業的場地、跟更資深的導師學習，接觸校園裡沒有的器材與課程，真正專注磨練自己的興趣與專長，吸收更多元的知識、技能與人生經驗。其實香港好多同學都身懷絕技、他們之所以出色，正是因為願意利用放學後的時間，在外堅持練習、不斷進步，把興趣變成自己的優勢。",
+      "tags": [
+        "放學",
+        "興趣",
+        "練習",
+        "學習"
+      ],
+      "genres": [
+        "兒童"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "兒童"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202608070205245",
+      "programmeId": "S202608070205245",
+      "slug": "sound-and-vision-s9",
+      "title": "聲畫合拍 9",
+      "titleEn": "Sound and Vision S9",
+      "url": "https://www.viu.tv/encore/sound-and-vision-s9",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608070205245.jpg",
+      "episodeNum": 18,
+      "episodesCount": 18,
+      "totalEpisodeNo": 29,
+      "schedule": "逢星期日 11:30AM",
+      "synopsis": "",
+      "tags": [
+        "微電影",
+        "電影",
+        "拍攝",
+        "音樂",
+        "創作",
+        "作品",
+        "聲畫合拍 9"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610220207605",
+      "programmeId": "S202610220207605",
+      "slug": "silver-start-up",
+      "title": "銀色下半場",
+      "titleEn": "Silver Start-up",
+      "url": "https://www.viu.tv/encore/silver-start-up",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207605.jpg",
+      "episodeNum": 7,
+      "episodesCount": 7,
+      "totalEpisodeNo": 26,
+      "schedule": "逢星期日 8:30AM",
+      "synopsis": "當生命步入下半場，你選擇安靜退場，還是優雅轉身？在香港，長壽已是常態，但如何「活得好」才是真正的課題。本節目邀請「退而不休」的長者分享心路歷程。他們用行動證明，滿頭銀髮下藏著的是無窮的智慧與未熄的火種。從職場退下，他們在不同的領域重新定義「自我價值」——或是傳承手工藝，或是投身義工服務，或是挑戰自我極限。《銀色下半場》帶你走進這些銀髮族的日常，感受那份「老而不廢」的堅毅。我們希望鼓勵每一位觀眾：年齡只是生理時鐘，心態才是人生的指南針。 讓我們一起探尋，如何在漫長的歲月中，優雅地燃燒第二遍。",
+      "tags": [
+        "長者",
+        "知識",
+        "生活",
+        "退休",
+        "運動",
+        "銀色下半場"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S201604010025024",
+      "programmeId": "S201604010025024",
+      "slug": "now-forum",
+      "title": "大鳴大放",
+      "titleEn": "Now Forum",
+      "url": "https://www.viu.tv/encore/now-forum",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025024.jpg",
+      "episodeNum": 1033,
+      "episodesCount": 26,
+      "totalEpisodeNo": 1006,
+      "schedule": "",
+      "synopsis": "識英雄重英雄，請來各界重磅名人，拋出論點，言無不盡，深入討論時事，跨越維港神州，宏觀全世界。",
+      "tags": [
+        "時事",
+        "社會政治",
+        "民生",
+        "議題",
+        "訪談",
+        "本地政治"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202607160204464",
       "programmeId": "S202607160204464",
       "slug": "mini-maker",
@@ -744,6 +914,97 @@
       "isDub": false
     },
     {
+      "id": "S202609030206049",
+      "programmeId": "S202609030206049",
+      "slug": "love-island-usa-s6",
+      "title": "求愛島 - 美國篇",
+      "titleEn": "Love Island USA S6",
+      "url": "https://www.viu.tv/encore/love-island-usa-s6",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206049.jpg",
+      "episodeNum": 7,
+      "episodesCount": 4,
+      "totalEpisodeNo": 40,
+      "schedule": "逢星期六 10:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610130207346",
+      "programmeId": "S202610130207346",
+      "slug": "like-my-parents",
+      "title": "與父母「同行」",
+      "titleEn": "Like My Parents",
+      "url": "https://www.viu.tv/encore/like-my-parents",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610130207346.jpg",
+      "episodeNum": 7,
+      "episodesCount": 7,
+      "totalEpisodeNo": 10,
+      "schedule": "逢星期六 8:00PM",
+      "synopsis": "有⼀群年輕人，童年的超級英雄不是 Marvel，而是父母的背影。他們選擇走上父母的路，不是因為這條路好行，而是因為這條路「好型」。本節目講述 10 個「粉絲追星」的故事： 這些子女因為崇拜父母而決定長大後也要穿上同⼀套制服，考取同⼀個牌照；亦有人嘗試父母道路後才發現有更適合自己發展的方向、崗位，在這個非家族生意的殘酷職場中，憑實力成為偶像的「同行」，發展出自己的人生。",
+      "tags": [
+        "父母",
+        "子女",
+        "年青人",
+        "崇拜",
+        "偶像",
+        "與父母「同行」"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202609160206446",
+      "programmeId": "S202609160206446",
+      "slug": "hells-kitchen-s23",
+      "title": "地獄廚房",
+      "titleEn": "Hell's Kitchen S23",
+      "url": "https://www.viu.tv/encore/hells-kitchen-s23",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206446.jpg",
+      "episodeNum": 12,
+      "episodesCount": 9,
+      "totalEpisodeNo": 16,
+      "schedule": "逢星期五至六 9:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202610210207564",
       "programmeId": "S202610210207564",
       "slug": "the-prisoner-of-beauty",
@@ -809,6 +1070,30 @@
       "isDub": false
     },
     {
+      "id": "S202610220207587",
+      "programmeId": "S202610220207587",
+      "slug": "mayday-s25",
+      "title": "空中浩劫",
+      "titleEn": "Mayday S25",
+      "url": "https://www.viu.tv/encore/mayday-s25",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207587.jpg",
+      "episodeNum": 3,
+      "episodesCount": null,
+      "totalEpisodeNo": null,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [],
+      "genres": [],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202611110208265",
       "programmeId": "S202611110208265",
       "slug": "loves-ambition",
@@ -838,6 +1123,62 @@
       "requiredLogin": false,
       "topics": [
         "劇集"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610220207590",
+      "programmeId": "S202610220207590",
+      "slug": "food-trail-south-africa-s3",
+      "title": "南非味覺之路",
+      "titleEn": "Food Trail: South Africa S3",
+      "url": "https://www.viu.tv/encore/food-trail-south-africa-s3",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207590.jpg",
+      "episodeNum": 2,
+      "episodesCount": 2,
+      "totalEpisodeNo": 10,
+      "schedule": "逢星期六 7:30PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "飲食"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202611100208224",
+      "programmeId": "S202611100208224",
+      "slug": "the-monkey-king",
+      "title": "西遊記之大鬧天宮",
+      "titleEn": "The Monkey King",
+      "url": "https://www.viu.tv/encore/the-monkey-king",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611100208224.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "電影"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "嘉頓新年禮盒系列 呈獻",
+      "freshAt": "2026-12-04T16:00:00.000Z",
+      "freshDate": "2026-12-04",
+      "requiredLogin": false,
+      "topics": [
+        "電影"
       ],
       "source": "programmes",
       "isDub": false
@@ -1047,37 +1388,6 @@
       "isDub": false
     },
     {
-      "id": "S202407150180884",
-      "programmeId": "S202407150180884",
-      "slug": "news",
-      "title": "新聞報道",
-      "titleEn": "News",
-      "url": "https://www.viu.tv/encore/news",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202407/zh_tw/original_horizontal/s202407150180884.jpg",
-      "episodeNum": null,
-      "episodesCount": 3,
-      "totalEpisodeNo": null,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [
-        "新聞",
-        "時事"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-03T16:00:00.000Z",
-      "freshDate": "2026-12-03",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202408130181824",
       "programmeId": "S202408130181824",
       "slug": "green-finder",
@@ -1252,34 +1562,6 @@
       "episodesCount": 3,
       "totalEpisodeNo": 14,
       "schedule": "逢星期五 8:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-03T16:00:00.000Z",
-      "freshDate": "2026-12-03",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609160206446",
-      "programmeId": "S202609160206446",
-      "slug": "hells-kitchen-s23",
-      "title": "地獄廚房",
-      "titleEn": "Hell's Kitchen S23",
-      "url": "https://www.viu.tv/encore/hells-kitchen-s23",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206446.jpg",
-      "episodeNum": 11,
-      "episodesCount": 8,
-      "totalEpisodeNo": 16,
-      "schedule": "逢星期五至六 9:00PM",
       "synopsis": "",
       "tags": [],
       "genres": [
@@ -2294,41 +2576,6 @@
       "isDub": false
     },
     {
-      "id": "S201604010025024",
-      "programmeId": "S201604010025024",
-      "slug": "now-forum",
-      "title": "大鳴大放",
-      "titleEn": "Now Forum",
-      "url": "https://www.viu.tv/encore/now-forum",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025024.jpg",
-      "episodeNum": 1032,
-      "episodesCount": 26,
-      "totalEpisodeNo": 1006,
-      "schedule": "",
-      "synopsis": "識英雄重英雄，請來各界重磅名人，拋出論點，言無不盡，深入討論時事，跨越維港神州，宏觀全世界。",
-      "tags": [
-        "時事",
-        "社會政治",
-        "民生",
-        "議題",
-        "訪談",
-        "本地政治"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S201604010025164",
       "programmeId": "S201604010025164",
       "slug": "now-report",
@@ -2435,75 +2682,6 @@
       "isDub": false
     },
     {
-      "id": "S202603130201124",
-      "programmeId": "S202603130201124",
-      "slug": "after-school-playtime",
-      "title": "放學玩啲咩",
-      "titleEn": "After School Playtime",
-      "url": "https://www.viu.tv/encore/after-school-playtime",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202603/zh_tw/original_horizontal/s202603130201124.jpg",
-      "episodeNum": 38,
-      "episodesCount": 38,
-      "totalEpisodeNo": 52,
-      "schedule": "逢星期日 5:30PM",
-      "synopsis": "放學玩啲咩？顧名思義就是指放學後進行的各種學習與體驗，例如運動、藝術、才藝發展或個人興趣探索，朋友仔放學後希望到外面更專業的場地、跟更資深的導師學習，接觸校園裡沒有的器材與課程，真正專注磨練自己的興趣與專長，吸收更多元的知識、技能與人生經驗。其實香港好多同學都身懷絕技、他們之所以出色，正是因為願意利用放學後的時間，在外堅持練習、不斷進步，把興趣變成自己的優勢。",
-      "tags": [
-        "放學",
-        "興趣",
-        "練習",
-        "學習"
-      ],
-      "genres": [
-        "兒童"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "兒童"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202608070205245",
-      "programmeId": "S202608070205245",
-      "slug": "sound-and-vision-s9",
-      "title": "聲畫合拍 9",
-      "titleEn": "Sound and Vision S9",
-      "url": "https://www.viu.tv/encore/sound-and-vision-s9",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608070205245.jpg",
-      "episodeNum": 17,
-      "episodesCount": 17,
-      "totalEpisodeNo": 29,
-      "schedule": "逢星期日 11:30AM",
-      "synopsis": "",
-      "tags": [
-        "微電影",
-        "電影",
-        "拍攝",
-        "音樂",
-        "創作",
-        "作品",
-        "聲畫合拍 9"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202609070206105",
       "programmeId": "S202609070206105",
       "slug": "holidays-for-the-animals",
@@ -2564,41 +2742,6 @@
       "requiredLogin": false,
       "topics": [
         "旅遊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610220207605",
-      "programmeId": "S202610220207605",
-      "slug": "silver-start-up",
-      "title": "銀色下半場",
-      "titleEn": "Silver Start-up",
-      "url": "https://www.viu.tv/encore/silver-start-up",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207605.jpg",
-      "episodeNum": 6,
-      "episodesCount": 6,
-      "totalEpisodeNo": 26,
-      "schedule": "逢星期日 8:30AM",
-      "synopsis": "當生命步入下半場，你選擇安靜退場，還是優雅轉身？在香港，長壽已是常態，但如何「活得好」才是真正的課題。本節目邀請「退而不休」的長者分享心路歷程。他們用行動證明，滿頭銀髮下藏著的是無窮的智慧與未熄的火種。從職場退下，他們在不同的領域重新定義「自我價值」——或是傳承手工藝，或是投身義工服務，或是挑戰自我極限。《銀色下半場》帶你走進這些銀髮族的日常，感受那份「老而不廢」的堅毅。我們希望鼓勵每一位觀眾：年齡只是生理時鐘，心態才是人生的指南針。 讓我們一起探尋，如何在漫長的歲月中，優雅地燃燒第二遍。",
-      "tags": [
-        "長者",
-        "知識",
-        "生活",
-        "退休",
-        "運動",
-        "銀色下半場"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
       ],
       "source": "programmes",
       "isDub": false
@@ -2691,69 +2834,6 @@
       "isDub": false
     },
     {
-      "id": "S202609030206049",
-      "programmeId": "S202609030206049",
-      "slug": "love-island-usa-s6",
-      "title": "求愛島 - 美國篇",
-      "titleEn": "Love Island USA S6",
-      "url": "https://www.viu.tv/encore/love-island-usa-s6",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206049.jpg",
-      "episodeNum": 6,
-      "episodesCount": 4,
-      "totalEpisodeNo": 40,
-      "schedule": "逢星期六 10:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-11-27T16:00:00.000Z",
-      "freshDate": "2026-11-27",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610130207346",
-      "programmeId": "S202610130207346",
-      "slug": "like-my-parents",
-      "title": "與父母「同行」",
-      "titleEn": "Like My Parents",
-      "url": "https://www.viu.tv/encore/like-my-parents",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610130207346.jpg",
-      "episodeNum": 6,
-      "episodesCount": 6,
-      "totalEpisodeNo": 10,
-      "schedule": "逢星期六 8:00PM",
-      "synopsis": "有⼀群年輕人，童年的超級英雄不是 Marvel，而是父母的背影。他們選擇走上父母的路，不是因為這條路好行，而是因為這條路「好型」。本節目講述 10 個「粉絲追星」的故事： 這些子女因為崇拜父母而決定長大後也要穿上同⼀套制服，考取同⼀個牌照；亦有人嘗試父母道路後才發現有更適合自己發展的方向、崗位，在這個非家族生意的殘酷職場中，憑實力成為偶像的「同行」，發展出自己的人生。",
-      "tags": [
-        "父母",
-        "子女",
-        "年青人",
-        "崇拜",
-        "偶像",
-        "與父母「同行」"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-27T16:00:00.000Z",
-      "freshDate": "2026-11-27",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202611090208146",
       "programmeId": "S202611090208146",
       "slug": "mlp-asia-2026",
@@ -2841,86 +2921,6 @@
       "requiredLogin": false,
       "topics": [
         "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202105060129384",
-      "programmeId": "S202105060129384",
-      "slug": "confession-of-pain",
-      "title": "傷城",
-      "titleEn": "Confession of Pain",
-      "url": "https://www.viu.tv/encore/confession-of-pain",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202105/zh_tw/original_horizontal/s202105060129384.jpg",
-      "episodeNum": 1,
-      "episodesCount": 1,
-      "totalEpisodeNo": 1,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "電影"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-20T16:00:00.000Z",
-      "freshDate": "2026-11-20",
-      "requiredLogin": true,
-      "topics": [
-        "電影"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610220207587",
-      "programmeId": "S202610220207587",
-      "slug": "mayday-s25",
-      "title": "空中浩劫",
-      "titleEn": "Mayday S25",
-      "url": "https://www.viu.tv/encore/mayday-s25",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207587.jpg",
-      "episodeNum": 2,
-      "episodesCount": null,
-      "totalEpisodeNo": null,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [],
-      "genres": [],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-11-20T16:00:00.000Z",
-      "freshDate": "2026-11-20",
-      "requiredLogin": false,
-      "topics": [],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610220207590",
-      "programmeId": "S202610220207590",
-      "slug": "food-trail-south-africa-s3",
-      "title": "南非味覺之路",
-      "titleEn": "Food Trail: South Africa S3",
-      "url": "https://www.viu.tv/encore/food-trail-south-africa-s3",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207590.jpg",
-      "episodeNum": 1,
-      "episodesCount": 1,
-      "totalEpisodeNo": 10,
-      "schedule": "逢星期六 7:30PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-11-20T16:00:00.000Z",
-      "freshDate": "2026-11-20",
-      "requiredLogin": false,
-      "topics": [
-        "飲食"
       ],
       "source": "programmes",
       "isDub": false
@@ -3303,43 +3303,6 @@
       "sponsor": "",
       "freshAt": "2026-10-22T16:00:00.000Z",
       "freshDate": "2026-10-22",
-      "requiredLogin": true,
-      "topics": [
-        "劇集"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609160206409",
-      "programmeId": "S202609160206409",
-      "slug": "hell-barrister",
-      "title": "地獄大狀",
-      "titleEn": "Hell Barrister",
-      "url": "https://www.viu.tv/encore/hell-barrister",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206409.jpg",
-      "episodeNum": 14,
-      "episodesCount": 14,
-      "totalEpisodeNo": 14,
-      "schedule": "逢星期一至五 9:30PM",
-      "synopsis": "仇人多過親人的大狀邱蔭蔭突然被襲暈倒，醒來時發現自己已在陰間之中。閰羅王宣佈她做事太陰騭，折壽四十年，以三十歲之齡香消玉殞！罪孽甚重的她被拉去地獄受刑之際，居然遇上已死富翁石松向閰王買起蔭蔭，讓她重返陽間當其律師，確保其遺產依照遺願分配！ 死過翻生的蔭蔭化身「地獄大狀」，除了被鬼上身外，還不斷穿梭陰陽兩界，以死者角度見證爭產的光怪陸離，親歷活人把死人激到「從棺材彈起」的荒謬情景，到底遺產的意義，是祝福，或是詛咒？ 除了要幫鬼打官司外，蔭蔭亦要找出殺她的兇手，努力化解以前累積的孽障，以換取留在陽間更多時間。向來嗜財如命，與人關係疏離，把所有感情都變成交易的蔭蔭，經歷各種追悔莫及的生死相隔後，也想重新好好做人，好好戀愛，可惜發現自己已時間無多…",
-      "tags": [
-        "港劇",
-        "劇集",
-        "劇情片",
-        "科幻",
-        "撞鬼",
-        "地獄大狀",
-        "律師",
-        "打官司"
-      ],
-      "genres": [
-        "劇集"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "安信兄弟為你 呈獻",
-      "freshAt": "2026-10-21T16:00:00.000Z",
-      "freshDate": "2026-10-21",
       "requiredLogin": true,
       "topics": [
         "劇集"
