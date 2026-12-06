@@ -3,9 +3,9 @@ name: Scrape LIHKG Keywords
 on:
   schedule:
     # 每天 03:00 UTC = 香港時間 11:00 AM
-    - cron: '0 3 * * *'
+    - cron: '0 2 * * *'
     # 每天 20:00 UTC = 香港時間凌晨 4:00（美股收盤後；EST 冬令時間 4:00 PM 收盤為 21:00 UTC / 05:00 HKT）
-    - cron: '0 20 * * *'
+    - cron: '0 7 * * *'
   workflow_dispatch: # 可手動觸發測試
 
 permissions:
