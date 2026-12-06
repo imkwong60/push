@@ -260,8 +260,10 @@ try {
   // 標記本次已跑（無論有無新帖，都算完成一次排程）
   await markLastRun(supabase);
 
-  // 4. 推播
-  if (fresh.length > MASS_NEW_LIMIT) {
+  // 4. 推播（沒有新帖就不推）
+  if (fresh.length === 0) {
+    console.log('沒有新帖，跳過推播');
+  } else if (fresh.length > MASS_NEW_LIMIT) {
     console.log(`一次新增 ${fresh.length} 帖,視為重建基準,不推播`);
   } else if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && supabase) {
     webpush.setVapidDetails(
@@ -279,22 +281,14 @@ try {
     } else if (!rows?.length) {
       console.log('Supabase push_sub 沒有任何訂閱');
     } else {
-      const payload = JSON.stringify(
-        fresh.length
-          ? {
-              title: `PanTV 新增 ${fresh.length} 帖`,
-              body:
-                fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
-                (fresh.length > 4 ? '\n…' : ''),
-              url: fresh[0].url,
-              icon: './icons/icon-192.png',
-            }
-          : {
-              title: 'PanTV 沒有新片',
-              body: '目前沒有新帖',
-              icon: './icons/icon-192.png',
-            }
-      );
+      const payload = JSON.stringify({
+        title: `PanTV 新增 ${fresh.length} 帖`,
+        body:
+          fresh.slice(0, 4).map((i) => `[${i.section}] ${i.title}`).join('\n') +
+          (fresh.length > 4 ? '\n…' : ''),
+        url: fresh[0].url,
+        icon: './icons/icon-192.png',
+      });
 
       for (const row of rows) {
         const sub = {
@@ -303,16 +297,14 @@ try {
         };
         try {
           await webpush.sendNotification(sub, payload);
-          console.log(fresh.length ? '已推播' : '已推播（沒有新片）', row.endpoint.slice(0, 40) + '…');
+          console.log('已推播', row.endpoint.slice(0, 40) + '…');
         } catch (e) {
           console.error('推播失敗', e.statusCode, e.body || e.message);
         }
       }
     }
-  } else if (fresh.length) {
-    console.log('有新帖,但未設定推播參數（需要 VAPID_* + SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY）');
   } else {
-    console.log('沒有新帖,且未設定推播參數');
+    console.log('有新帖,但未設定推播參數（需要 VAPID_* + SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY）');
   }
 } catch (e) {
   fs.writeFileSync('debug/diag.json', JSON.stringify(diag, null, 2));
