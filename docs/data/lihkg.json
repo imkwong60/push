@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T22:24:17.931Z",
+  "updatedAt": "2026-12-06T16:08:04.674Z",
   "watches": [
     {
       "id": 1,
@@ -20,12 +20,6 @@
       "enabled": true
     },
     {
-      "id": 8,
-      "keyword": "小鳳姐",
-      "min_replies": 0,
-      "enabled": true
-    },
-    {
       "id": 9,
       "keyword": "機票",
       "min_replies": 0,
@@ -40,6 +34,24 @@
     {
       "id": 11,
       "keyword": "樓市",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 12,
+      "keyword": "死左",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 13,
+      "keyword": "Netflix",
+      "min_replies": 0,
+      "enabled": true
+    },
+    {
+      "id": 14,
+      "keyword": "Disney+",
       "min_replies": 0,
       "enabled": true
     }
