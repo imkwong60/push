@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T09:55:36.307Z",
+  "updatedAt": "2026-12-07T11:00:26.936Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,13 +10,268 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 14,
-    "7-11": 4,
     "自助餐優惠": 1,
-    "街頭推廣-新界": 2,
-    "開倉情報": 2
+    "7-11": 4,
+    "優惠券": 15,
+    "OK": 2,
+    "開倉情報": 2,
+    "街頭推廣-新界": 2
   },
   "items": [
+    {
+      "id": "toppotasia-20261210",
+      "title": "一鼎台式火鍋免費請食邊爐｜$0免加一任食 附最新人流管制及派籌位置安排",
+      "url": "https://www.jetsotoday.com/toppotasia-20261210/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-toppotasia.jpg",
+      "date": "Mon, 07 Dec 2026 09:27:52 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-unico-20261208",
+      "title": "7仔預購新品｜雷電街機／PAC-MAN遊戲機！獨家幪面超人配件及滑鼠",
+      "url": "https://www.jetsotoday.com/7-eleven-unico-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261126-UNICO.jpg",
+      "date": "Mon, 07 Dec 2026 09:11:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "vita-cold-brew-20270331",
+      "title": "免費下載維他®冷泡無糖茶 便利店減$2現金折扣優惠券",
+      "url": "https://www.jetsotoday.com/vita-cold-brew-20270331/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/07/20260729-vitasoy.jpg",
+      "date": "Mon, 07 Dec 2026 08:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-dec-20261231",
+      "title": "百佳易賞錢12月優惠｜免費拎$27門市電子券！網購92折、免運費及優惠碼",
+      "url": "https://www.jetsotoday.com/parknshop-dec-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-PARKnSHOP.jpeg",
+      "date": "Mon, 07 Dec 2026 07:52:08 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "red-cross-captain-blood-2026",
+      "title": "【紅十字會捐血優惠】第二次捐血送 Captain BLOOD 收納袋！",
+      "url": "https://www.jetsotoday.com/red-cross-captain-blood-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/10/20261030-Captain-BLOOD.jpeg",
+      "date": "Mon, 07 Dec 2026 07:26:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "sabon-cityplaza-20261208",
+      "title": "SABON太古城中心新店開幕｜新客戶免費送潤手霜！護理2件88折！",
+      "url": "https://www.jetsotoday.com/sabon-cityplaza-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-sabon.jpg",
+      "date": "Mon, 07 Dec 2026 06:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-wed-20261208",
+      "title": "百佳快閃星期三｜留言拎券買任何產品$1換購玉泉特調汽水！",
+      "url": "https://www.jetsotoday.com/parknshop-wed-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261202-parknshophk.jpg",
+      "date": "Mon, 07 Dec 2026 05:56:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-onigiri-20261209",
+      "title": "7-Eleven 激安推介優惠｜指定7-SELECT飯糰優惠價 $12 件",
+      "url": "https://www.jetsotoday.com/7-eleven-onigiri-20261209/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-7-Eleven-rice.jpg",
+      "date": "Mon, 07 Dec 2026 05:42:10 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "kfc-deal-20261216",
+      "title": "KFC聖誕派對套餐85折｜早鳥人均低至$62！自取減$60兼送$500券",
+      "url": "https://www.jetsotoday.com/kfc-deal-20261216/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261126-KFC.jpg",
+      "date": "Mon, 07 Dec 2026 05:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "watsons-20261205",
+      "title": "屈臣氏全場無門檻88折 任何消費送$100優惠券",
+      "url": "https://www.jetsotoday.com/watsons-20261205/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261202-watsonshongkong.jpg",
+      "date": "Mon, 07 Dec 2026 05:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "eight-half-mall-202612",
+      "title": "荃灣8咪半免費派雪糕｜12月指定日子免費換雪糕換領券",
+      "url": "https://www.jetsotoday.com/eight-half-mall-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261202-eightandahalf.jpg",
+      "date": "Mon, 07 Dec 2026 04:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "yuu-moji-202612",
+      "title": "免費賺5,000 yuu積分｜生成專屬yuu-moji頭像 3步即時袋積分換獎賞！",
+      "url": "https://www.jetsotoday.com/yuu-moji-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-yuu.jpg",
+      "date": "Mon, 07 Dec 2026 04:42:44 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "ihksports-alex-20270131",
+      "title": "方力申港澳慈善游 2026｜AlipayHK捐滿$200送$200+優惠券！贏親筆簽名紀念品",
+      "url": "https://www.jetsotoday.com/ihksports-alex-20270131/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261121-InspiringHK-Sports-Foundation.jpg",
+      "date": "Mon, 07 Dec 2026 03:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-hotdog-20270112",
+      "title": "7仔食檔$15套餐優惠｜經典熱狗配冰涼汽水只要$15！附指定分店連結",
+      "url": "https://www.jetsotoday.com/7-eleven-hotdog-20270112/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261121-7-eleven-hot-dog.jpg",
+      "date": "Mon, 07 Dec 2026 02:41:01 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "super-super-deal-202612",
+      "title": "一粥麵 12月至抵Deal超值優惠 指定美食 $32包熱飲",
+      "url": "https://www.jetsotoday.com/super-super-deal-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261202-super.jpeg",
+      "date": "Mon, 07 Dec 2026 02:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-medi-2026",
+      "title": "Threads熱話 &#124; OK便利店貼心服務 買藥免費送水",
+      "url": "https://www.jetsotoday.com/circle-k-medi-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/02/20260225-Circle-K-Hong-Kong-gwp.jpg",
+      "date": "Mon, 07 Dec 2026 01:41:02 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-vita-20261211",
+      "title": "7-Eleven 優惠買任何7-SELECT麵包送維他無糖或0糖氣泡檸檬茶",
+      "url": "https://www.jetsotoday.com/7-eleven-vita-20261211/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-7-Eleven-Hong-Kong.jpg",
+      "date": "Mon, 07 Dec 2026 00:21:24 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fwd-max-2026",
+      "title": "FWD MAX 完成任務 送 OK便利店電子現金券",
+      "url": "https://www.jetsotoday.com/fwd-max-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2023/07/20230701-FWD.jpg",
+      "date": "Sun, 06 Dec 2026 22:56:03 +0000",
+      "topics": [
+        "OK",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "sogo-camicissima-20261229",
+      "title": "SOGO免費送價值$199羊毛襪｜Camicissima完成任務免費換領！",
+      "url": "https://www.jetsotoday.com/sogo-camicissima-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261126-Camicissima.jpg",
+      "date": "Sun, 06 Dec 2026 21:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "empf-2026",
+      "title": "「積金易」流動註冊車走勻港九新界18區 免費派發紀念品",
+      "url": "https://www.jetsotoday.com/empf-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2025/10/20251014-empf.jpg",
+      "date": "Sun, 06 Dec 2026 15:56:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "ripple-rs-202612",
+      "title": "瑞一寶免費派4D旅行裝｜12月指定日子全港多個港鐵站經頭條日報派發",
+      "url": "https://www.jetsotoday.com/ripple-rs-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-Ripple.jpg",
+      "date": "Sun, 06 Dec 2026 14:26:01 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "kkday-singapore-202611",
+      "title": "KKday x 新加坡旅遊局換購活動｜$1換新加坡旅遊局禮品套裝",
+      "url": "https://www.jetsotoday.com/kkday-singapore-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261120-Singapore-Travel.jpg",
+      "date": "Sun, 06 Dec 2026 13:26:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "payme-haagen-dazs-20261208",
+      "title": "PayMe x Häagen-Dazs優惠！單球雪糕買一送一！",
+      "url": "https://www.jetsotoday.com/payme-haagen-dazs-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-payme.jpg",
+      "date": "Sun, 06 Dec 2026 13:11:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "zakura-beauty-lip-202612",
       "title": "Zakura Beauty 冬至快問快答｜送Beauty Latte 保濕潤唇膏",
