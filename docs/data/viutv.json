@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-06T11:26:29.244Z",
-  "totalProgrammes": 1055,
+  "updatedAt": "2026-12-07T12:43:53.096Z",
+  "totalProgrammes": 1056,
   "dubProgrammes": 113,
   "freshDays": 45,
   "topics": [
@@ -10,14 +10,14 @@
     "新一集"
   ],
   "genreStats": {
-    "新聞": 13,
+    "綜藝": 193,
+    "新聞": 12,
+    "旅遊": 110,
     "飲食": 55,
-    "兒童": 27,
-    "生活資訊": 131,
     "動漫": 3,
-    "旅遊": 109,
-    "綜藝": 192,
+    "兒童": 27,
     "劇集": 140,
+    "生活資訊": 131,
     "體育": 24,
     "其他": 3,
     "電影": 6,
@@ -28,6 +28,210 @@
     "5週年": 1
   },
   "items": [
+    {
+      "id": "S202610090207204",
+      "programmeId": "S202610090207204",
+      "slug": "spy-family-season-3",
+      "title": "SPY×FAMILY間諜家家酒 第三季",
+      "titleEn": "SPY×FAMILY Season 3",
+      "url": "https://www.viu.tv/encore/spy-family-season-3",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610090207204.jpg",
+      "episodeNum": 46,
+      "episodesCount": 3,
+      "totalEpisodeNo": null,
+      "schedule": "",
+      "synopsis": "每一個人，都有不能展現給任何人看的一面──這是個世界各國都在檯面下進行激烈情報戰的時代。東國與西國，兩國之間已持續冷戰了十多年。隸屬於西國情報局對東課〈WISE〉的幹練間諜〈黃昏〉，被指派一項極機密任務，奉命接近威脅東西和平的危險人物，要刺探出東國國家統一黨黨魁──唐納文‧戴斯蒙德的戰爭計畫。其任務名為──行動代號〈梟〉。任務內容是：「在一週內組好家庭，並潛入戴斯蒙德兒子所就讀的名校。」於是〈黃昏〉扮起精神科醫生──洛伊德‧佛傑，開始組織家庭。然而，他找到的女兒‧安妮亞是會讀心的超能力者，妻子‧約兒則是位暗殺者！由於利害一致，三人便互相隱瞞真實身分，並展開共同生活。世界的和平，就這樣被託付給狀況百出的臨時家庭──",
+      "tags": [
+        "日本",
+        "動漫",
+        "日本動漫"
+      ],
+      "genres": [
+        "動漫"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "動漫"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202610160207485",
+      "programmeId": "S202610160207485",
+      "slug": "dino-ranch-s3",
+      "title": "恐龍大牧場",
+      "titleEn": "Dino Ranch S3",
+      "url": "https://www.viu.tv/encore/dino-ranch-s3",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610160207485.jpg",
+      "episodeNum": 21,
+      "episodesCount": 4,
+      "totalEpisodeNo": 26,
+      "schedule": "逢星期一至三 4:30PM",
+      "synopsis": "",
+      "tags": [
+        "兒童",
+        "卡通片"
+      ],
+      "genres": [
+        "兒童"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "兒童"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202611050208064",
+      "programmeId": "S202611050208064",
+      "slug": "boonie-squad-3",
+      "title": "熊熊幫幫團 3",
+      "titleEn": "Boonie Squad 3",
+      "url": "https://www.viu.tv/encore/boonie-squad-3",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611050208064.jpg",
+      "episodeNum": 13,
+      "episodesCount": 7,
+      "totalEpisodeNo": 13,
+      "schedule": "逢星期一至三 5:00PM",
+      "synopsis": "",
+      "tags": [
+        "兒童",
+        "卡通片"
+      ],
+      "genres": [
+        "兒童"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "兒童"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202611090208186",
+      "programmeId": "S202611090208186",
+      "slug": "for-eagle-brothers",
+      "title": "拜託老鷹5兄弟!",
+      "titleEn": "For Eagle Brothers",
+      "url": "https://www.viu.tv/encore/for-eagle-brothers",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611090208186.jpg",
+      "episodeNum": 17,
+      "episodesCount": 17,
+      "totalEpisodeNo": 156,
+      "schedule": "逢星期一至五 6:30PM",
+      "synopsis": "劇集講述傳承三代、釀造傳統酒的釀酒廠「老鷹釀酒坊」中，個性十足的五兄弟，和才結婚十天就成為寡婦兼一家之主的大嫂之間，有著他們獨特配方的家庭故事 。",
+      "tags": [
+        "韓國",
+        "韓劇",
+        "劇集",
+        "家庭",
+        "喜劇"
+      ],
+      "genres": [
+        "劇集"
+      ],
+      "originalLanguage": "Korean",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "劇集"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S201908220091104",
+      "programmeId": "S201908220091104",
+      "slug": "crayon-shinchan",
+      "title": "蠟筆小新",
+      "titleEn": "Crayon Shinchan",
+      "url": "https://www.viu.tv/encore/crayon-shinchan",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201908/zh_tw/original_horizontal/s201908220091104.jpg",
+      "episodeNum": 279,
+      "episodesCount": 5,
+      "totalEpisodeNo": 286,
+      "schedule": "",
+      "synopsis": "臼井儀人漫畫作品。五歲小孩野原新之助（小新）百厭趣怪，個性誇張自戀，是最令人頭痛的小朋友。小新與父親廣志、母親美冴、妹妹小葵住在埼玉縣的春日部市，最愛領著「雙葉幼稚園」的朋友你搞冒險，在日常生活中製造無數瘋狂趣事。",
+      "tags": [
+        "動漫",
+        "日本動漫",
+        "卡通片"
+      ],
+      "genres": [
+        "動漫"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "動漫"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202009170114644",
+      "programmeId": "S202009170114644",
+      "slug": "people-watching-variety-program-monitoring",
+      "title": "人類觀察學",
+      "titleEn": "People Watching Variety Program: Monitoring",
+      "url": "https://www.viu.tv/encore/people-watching-variety-program-monitoring",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202009/zh_tw/original_horizontal/s202009170114644.jpg",
+      "episodeNum": 79,
+      "episodesCount": 2,
+      "totalEpisodeNo": 85,
+      "schedule": "",
+      "synopsis": "“如果我是XX，你會怎麼做？”《人類觀察學》是一個有關率直反應概念題材的節目，它採訪了大街上的素人以及名人，並利用隱藏攝像頭捕捉被觀察者的反應。例如，如果一個受歡迎的名人打扮成普通的店員會怎樣呢？或者當一個略為微醉的丈夫決定問妻子是否愛他時，會發生什麼事情？她的反應會是什麼？她又會否作出回應？在這個節目裡，人們的坦率反應屢屢超乎想像。",
+      "tags": [
+        "日常生活",
+        "人性",
+        "價值觀",
+        "反應",
+        "實驗",
+        "實驗電視",
+        "小實驗",
+        "街頭實驗",
+        "日本"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
     {
       "id": "S202509180195790",
       "programmeId": "S202509180195790",
@@ -190,41 +394,6 @@
       "isDub": true
     },
     {
-      "id": "S202611090208186",
-      "programmeId": "S202611090208186",
-      "slug": "for-eagle-brothers",
-      "title": "拜託老鷹5兄弟!",
-      "titleEn": "For Eagle Brothers",
-      "url": "https://www.viu.tv/encore/for-eagle-brothers",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611090208186.jpg",
-      "episodeNum": 16,
-      "episodesCount": 16,
-      "totalEpisodeNo": 156,
-      "schedule": "逢星期一至五 6:30PM",
-      "synopsis": "劇集講述傳承三代、釀造傳統酒的釀酒廠「老鷹釀酒坊」中，個性十足的五兄弟，和才結婚十天就成為寡婦兼一家之主的大嫂之間，有著他們獨特配方的家庭故事 。",
-      "tags": [
-        "韓國",
-        "韓劇",
-        "劇集",
-        "家庭",
-        "喜劇"
-      ],
-      "genres": [
-        "劇集"
-      ],
-      "originalLanguage": "Korean",
-      "sponsor": "",
-      "freshAt": "2026-12-03T16:00:00.000Z",
-      "freshDate": "2026-12-03",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "劇集"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
       "id": "S202611100208244",
       "programmeId": "S202611100208244",
       "slug": "namib",
@@ -289,175 +458,6 @@
       "topics": [
         "粵語配音",
         "兒童"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202610160207485",
-      "programmeId": "S202610160207485",
-      "slug": "dino-ranch-s3",
-      "title": "恐龍大牧場",
-      "titleEn": "Dino Ranch S3",
-      "url": "https://www.viu.tv/encore/dino-ranch-s3",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610160207485.jpg",
-      "episodeNum": 20,
-      "episodesCount": 4,
-      "totalEpisodeNo": 26,
-      "schedule": "逢星期一至三 4:30PM",
-      "synopsis": "",
-      "tags": [
-        "兒童",
-        "卡通片"
-      ],
-      "genres": [
-        "兒童"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-01T16:00:00.000Z",
-      "freshDate": "2026-12-01",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "兒童"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202611050208064",
-      "programmeId": "S202611050208064",
-      "slug": "boonie-squad-3",
-      "title": "熊熊幫幫團 3",
-      "titleEn": "Boonie Squad 3",
-      "url": "https://www.viu.tv/encore/boonie-squad-3",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611050208064.jpg",
-      "episodeNum": 12,
-      "episodesCount": 7,
-      "totalEpisodeNo": 13,
-      "schedule": "逢星期一至三 5:00PM",
-      "synopsis": "",
-      "tags": [
-        "兒童",
-        "卡通片"
-      ],
-      "genres": [
-        "兒童"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-01T16:00:00.000Z",
-      "freshDate": "2026-12-01",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "兒童"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202610090207204",
-      "programmeId": "S202610090207204",
-      "slug": "spy-family-season-3",
-      "title": "SPY×FAMILY間諜家家酒 第三季",
-      "titleEn": "SPY×FAMILY Season 3",
-      "url": "https://www.viu.tv/encore/spy-family-season-3",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610090207204.jpg",
-      "episodeNum": 45,
-      "episodesCount": 3,
-      "totalEpisodeNo": null,
-      "schedule": "",
-      "synopsis": "每一個人，都有不能展現給任何人看的一面──這是個世界各國都在檯面下進行激烈情報戰的時代。東國與西國，兩國之間已持續冷戰了十多年。隸屬於西國情報局對東課〈WISE〉的幹練間諜〈黃昏〉，被指派一項極機密任務，奉命接近威脅東西和平的危險人物，要刺探出東國國家統一黨黨魁──唐納文‧戴斯蒙德的戰爭計畫。其任務名為──行動代號〈梟〉。任務內容是：「在一週內組好家庭，並潛入戴斯蒙德兒子所就讀的名校。」於是〈黃昏〉扮起精神科醫生──洛伊德‧佛傑，開始組織家庭。然而，他找到的女兒‧安妮亞是會讀心的超能力者，妻子‧約兒則是位暗殺者！由於利害一致，三人便互相隱瞞真實身分，並展開共同生活。世界的和平，就這樣被託付給狀況百出的臨時家庭──",
-      "tags": [
-        "日本",
-        "動漫",
-        "日本動漫"
-      ],
-      "genres": [
-        "動漫"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "",
-      "freshAt": "2026-11-29T16:00:00.000Z",
-      "freshDate": "2026-11-29",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "動漫"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S201908220091104",
-      "programmeId": "S201908220091104",
-      "slug": "crayon-shinchan",
-      "title": "蠟筆小新",
-      "titleEn": "Crayon Shinchan",
-      "url": "https://www.viu.tv/encore/crayon-shinchan",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201908/zh_tw/original_horizontal/s201908220091104.jpg",
-      "episodeNum": 278,
-      "episodesCount": 5,
-      "totalEpisodeNo": 286,
-      "schedule": "",
-      "synopsis": "臼井儀人漫畫作品。五歲小孩野原新之助（小新）百厭趣怪，個性誇張自戀，是最令人頭痛的小朋友。小新與父親廣志、母親美冴、妹妹小葵住在埼玉縣的春日部市，最愛領著「雙葉幼稚園」的朋友你搞冒險，在日常生活中製造無數瘋狂趣事。",
-      "tags": [
-        "動漫",
-        "日本動漫",
-        "卡通片"
-      ],
-      "genres": [
-        "動漫"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "動漫"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202009170114644",
-      "programmeId": "S202009170114644",
-      "slug": "people-watching-variety-program-monitoring",
-      "title": "人類觀察學",
-      "titleEn": "People Watching Variety Program: Monitoring",
-      "url": "https://www.viu.tv/encore/people-watching-variety-program-monitoring",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202009/zh_tw/original_horizontal/s202009170114644.jpg",
-      "episodeNum": 78,
-      "episodesCount": 1,
-      "totalEpisodeNo": 85,
-      "schedule": "",
-      "synopsis": "“如果我是XX，你會怎麼做？”《人類觀察學》是一個有關率直反應概念題材的節目，它採訪了大街上的素人以及名人，並利用隱藏攝像頭捕捉被觀察者的反應。例如，如果一個受歡迎的名人打扮成普通的店員會怎樣呢？或者當一個略為微醉的丈夫決定問妻子是否愛他時，會發生什麼事情？她的反應會是什麼？她又會否作出回應？在這個節目裡，人們的坦率反應屢屢超乎想像。",
-      "tags": [
-        "日常生活",
-        "人性",
-        "價值觀",
-        "反應",
-        "實驗",
-        "實驗電視",
-        "小實驗",
-        "街頭實驗",
-        "日本"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "綜藝"
       ],
       "source": "programmes",
       "isDub": true
@@ -660,6 +660,81 @@
       "isDub": true
     },
     {
+      "id": "S202005220108165",
+      "programmeId": "S202005220108165",
+      "slug": "chill-club-song-promotion",
+      "title": "CHILL CLUB 推介",
+      "titleEn": "CHILL CLUB Song Promotion",
+      "url": "https://www.viu.tv/encore/chill-club-song-promotion",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202005/zh_tw/original_horizontal/s202005220108165.jpg",
+      "episodeNum": 1694,
+      "episodesCount": 1694,
+      "totalEpisodeNo": 1780,
+      "schedule": "",
+      "synopsis": "CHILL CLUB 為你帶來本地流行音樂，細聽港的歌聲。",
+      "tags": [
+        "本土音樂",
+        "流行音樂",
+        "唱歌",
+        "創作歌手",
+        "廣東歌",
+        "好歌",
+        "情歌",
+        "播歌",
+        "新歌",
+        "新晉歌手",
+        "新舊歌手",
+        "歌喉",
+        "歌手",
+        "歌曲",
+        "歌迷",
+        "派歌",
+        "自創歌曲",
+        "音樂"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "FWD 富衛保險呈獻",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202405020178464",
+      "programmeId": "S202405020178464",
+      "slug": "invest-smarter",
+      "title": "智富通",
+      "titleEn": "Invest Smarter",
+      "url": "https://www.viu.tv/encore/invest-smarter",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202405/zh_tw/original_horizontal/s202405020178464.jpg",
+      "episodeNum": 639,
+      "episodesCount": 6,
+      "totalEpisodeNo": null,
+      "schedule": "逢星期一至五 11:00AM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202407150180884",
       "programmeId": "S202407150180884",
       "slug": "news",
@@ -681,11 +756,278 @@
       ],
       "originalLanguage": "Cantonese",
       "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202506250193047",
+      "programmeId": "S202506250193047",
+      "slug": "lets-travel-around-the-world",
+      "title": "730 玩返轉",
+      "titleEn": "Let's travel around the world",
+      "url": "https://www.viu.tv/encore/lets-travel-around-the-world",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202506/zh_tw/original_horizontal/s202506250193047.jpg",
+      "episodeNum": 358,
+      "episodesCount": 684,
+      "totalEpisodeNo": 386,
+      "schedule": "逢星期一至五 7:30PM",
+      "synopsis": "《730玩返轉》每晚為你帶來世界各地最新、最實用的旅遊情報，更有當地特色文化體驗、旅遊優惠資訊、以及旅遊達人的獨家分享。節目更與各地旅遊 KOL合作，希望為熱愛旅遊的香港人激發旅遊靈感，一起展開下一段未知的旅程啦！",
+      "tags": [
+        "旅遊",
+        "旅行",
+        "文化",
+        "文化體驗",
+        "旅遊資訊",
+        "旅遊達人",
+        "KOL",
+        "景點",
+        "730 玩返轉"
+      ],
+      "genres": [
+        "旅遊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "1010 呈獻",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "旅遊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202609160206444",
+      "programmeId": "S202609160206444",
+      "slug": "prue-leiths-cotswold-kitchen-s3",
+      "title": "科茲窩星級廚房",
+      "titleEn": "Prue Leith's Cotswold Kitchen S3",
+      "url": "https://www.viu.tv/encore/prue-leiths-cotswold-kitchen-s3",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206444.jpg",
+      "episodeNum": 16,
+      "episodesCount": 5,
+      "totalEpisodeNo": 30,
+      "schedule": "逢星期一至二 7:30PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "飲食"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610300207944",
+      "programmeId": "S202610300207944",
+      "slug": "words-of-gold-spotlight-on-hong-kong-tech",
+      "title": "一語千金 - 港好創科",
+      "titleEn": "Words of Gold - Spotlight on Hong Kong Tech",
+      "url": "https://www.viu.tv/encore/words-of-gold-spotlight-on-hong-kong-tech",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610300207944.jpg",
+      "episodeNum": 36,
+      "episodesCount": 6,
+      "totalEpisodeNo": null,
+      "schedule": "逢星期一 5:30PM",
+      "synopsis": "科技・轉變時代；創新・領導未來!《信報財經新聞》聯乘《Now TV》製作跨媒體節目《一語千金-港好創科》，信報總編輯鄧傳鏘、主持余穎恒，每星期請嚟創科界領軍人物，出謀獻策 為香港貢獻力量，嘉賓真知灼見，一語值千金。",
+      "tags": [
+        "新聞",
+        "訪問",
+        "訪談"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612020208852",
+      "programmeId": "S202612020208852",
+      "slug": "break-time",
+      "title": "Break Time",
+      "titleEn": "Break Time",
+      "url": "https://www.viu.tv/encore/break-time",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208852.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 25,
+      "schedule": "逢星期一至五 10:00AM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-06T16:00:00.000Z",
+      "freshDate": "2026-12-06",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S201604010025024",
+      "programmeId": "S201604010025024",
+      "slug": "now-forum",
+      "title": "大鳴大放",
+      "titleEn": "Now Forum",
+      "url": "https://www.viu.tv/encore/now-forum",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025024.jpg",
+      "episodeNum": 1034,
+      "episodesCount": 26,
+      "totalEpisodeNo": 1006,
+      "schedule": "",
+      "synopsis": "識英雄重英雄，請來各界重磅名人，拋出論點，言無不盡，深入討論時事，跨越維港神州，宏觀全世界。",
+      "tags": [
+        "時事",
+        "社會政治",
+        "民生",
+        "議題",
+        "訪談",
+        "本地政治"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
       "freshAt": "2026-12-05T16:00:00.000Z",
       "freshDate": "2026-12-05",
       "requiredLogin": false,
       "topics": [
         "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S201604010025164",
+      "programmeId": "S201604010025164",
+      "slug": "now-report",
+      "title": "經緯線",
+      "titleEn": "now Report",
+      "url": "https://www.viu.tv/encore/now-report",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025164.jpg",
+      "episodeNum": 533,
+      "episodesCount": 12,
+      "totalEpisodeNo": 602,
+      "schedule": "",
+      "synopsis": "《經緯線》由民生、政治、經濟、以至國際焦點，以求真和不偏不倚態度，記錄一個個人物故事，深入剖析各個社會議題，為社會把脈。",
+      "tags": [
+        "社會政治",
+        "民生",
+        "本地政治",
+        "議題"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S201910180095064",
+      "programmeId": "S201910180095064",
+      "slug": "chill-club",
+      "title": "CHILL CLUB",
+      "titleEn": "CHILL CLUB",
+      "url": "https://www.viu.tv/encore/chill-club",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201910/zh_tw/original_horizontal/s201910180095064.jpg",
+      "episodeNum": 334,
+      "episodesCount": 361,
+      "totalEpisodeNo": 347,
+      "schedule": "逢星期日 10:30PM",
+      "synopsis": "不同年代也會誕生著不同的流行曲。開心時，你會聽著某些流行曲；悲傷時，你會聽著某些流行曲，這些流行曲總伴隨著你我長成。《Chill Club》透過主持駱振偉，聯同每集不同嘉賓，唱出不同年代的流行曲，重塑各個觀眾對那些流行曲的情懷及回憶。而且，每一集都會有「新歌推介」，令觀眾也可得知現時最新的流行曲。",
+      "tags": [
+        "音樂",
+        "唱歌",
+        "音樂表演",
+        "流行曲",
+        "懷舊",
+        "隱世歌手",
+        "新歌"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": null,
+      "sponsor": "FWD 富衛保險呈獻",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202306130166084",
+      "programmeId": "S202306130166084",
+      "slug": "wish-you-good-health",
+      "title": "我想身體健康",
+      "titleEn": "Wish you good health",
+      "url": "https://www.viu.tv/encore/wish-you-good-health",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202306/zh_tw/original_horizontal/s202306130166084.jpg",
+      "episodeNum": 149,
+      "episodesCount": 149,
+      "totalEpisodeNo": 154,
+      "schedule": "",
+      "synopsis": "一次頭痛、流鼻水、咳嗽，看似是小病，其實可能屬於某一種嚴重疾病的失兆！大家應好好認識不同病症，以防患於未然，或及時對症下藥！本節目將搜羅各醫科常見的都市病，或奇難雜症，或觀眾難於啟齒的身體問題。每集針對一疾病主題，從不同角度，解答病症知識，破除醫學迷思！當中並邀請中西醫學家分享專業意見，一同挑戰並突破醫學界限！",
+      "tags": [
+        "健康",
+        "疾病",
+        "知識",
+        "醫生",
+        "營養師",
+        "治療師",
+        "健身教練",
+        "都市病"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "DrGo One Wellness 呈獻",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
       ],
       "source": "programmes",
       "isDub": false
@@ -760,6 +1102,43 @@
       "isDub": false
     },
     {
+      "id": "S202609070206105",
+      "programmeId": "S202609070206105",
+      "slug": "holidays-for-the-animals",
+      "title": "毛國界義工假期",
+      "titleEn": "Holidays For The Animals",
+      "url": "https://www.viu.tv/encore/holidays-for-the-animals",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206105.jpg",
+      "episodeNum": 12,
+      "episodesCount": 12,
+      "totalEpisodeNo": 12,
+      "schedule": "逢星期日 8:00PM",
+      "synopsis": "動物義工相信不少人聽過，但到外地幫忙動物，又是否如大家想像中一樣？相比為青年人而設的工作假期，要去一個動物義工假期更加艱辛。水電供應可能並不是一定guaranteed，嚴酷天氣也未必個個能夠習慣。除此之外， 捱更抵夜拯救傷病動物，似乎都是不容易的考驗。 作為愛動物之人， Hailey和Yoyo 又是否捱得過？節目中透過她們親身體驗，由經驗豐富的義工分享指引，通過與動物一同生活，都市人與野生動物的距離，其實可以更近。",
+      "tags": [
+        "動物",
+        "野生動物",
+        "義工",
+        "動物保護",
+        "動物義工",
+        "愛護動物",
+        "照顧動物",
+        "毛國界義工假期"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202610220207605",
       "programmeId": "S202610220207605",
       "slug": "silver-start-up",
@@ -795,36 +1174,57 @@
       "isDub": false
     },
     {
-      "id": "S201604010025024",
-      "programmeId": "S201604010025024",
-      "slug": "now-forum",
-      "title": "大鳴大放",
-      "titleEn": "Now Forum",
-      "url": "https://www.viu.tv/encore/now-forum",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025024.jpg",
-      "episodeNum": 1033,
-      "episodesCount": 26,
-      "totalEpisodeNo": 1006,
-      "schedule": "",
-      "synopsis": "識英雄重英雄，請來各界重磅名人，拋出論點，言無不盡，深入討論時事，跨越維港神州，宏觀全世界。",
-      "tags": [
-        "時事",
-        "社會政治",
-        "民生",
-        "議題",
-        "訪談",
-        "本地政治"
-      ],
+      "id": "S202610150207428",
+      "programmeId": "S202610150207428",
+      "slug": "a-new-zealand-food-story-s4",
+      "title": "尋味新西蘭",
+      "titleEn": "A New Zealand Food Story S4",
+      "url": "https://www.viu.tv/encore/a-new-zealand-food-story-s4",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610150207428.jpg",
+      "episodeNum": 5,
+      "episodesCount": 3,
+      "totalEpisodeNo": 7,
+      "schedule": "逢星期日 7:30PM",
+      "synopsis": "",
+      "tags": [],
       "genres": [
-        "新聞"
+        "飲食"
       ],
-      "originalLanguage": "Cantonese",
+      "originalLanguage": "English",
       "sponsor": "",
-      "freshAt": "2026-12-04T16:00:00.000Z",
-      "freshDate": "2026-12-04",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
       "requiredLogin": false,
       "topics": [
-        "新聞"
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202611130208346",
+      "programmeId": "S202611130208346",
+      "slug": "michael-portillos-long-weekends",
+      "title": "週末快閃歐遊",
+      "titleEn": "Michael Portillo's Long Weekends",
+      "url": "https://www.viu.tv/encore/michael-portillos-long-weekends",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611130208346.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 18,
+      "schedule": "逢星期日 8:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "旅遊"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-05T16:00:00.000Z",
+      "freshDate": "2026-12-05",
+      "requiredLogin": false,
+      "topics": [
+        "旅遊"
       ],
       "source": "programmes",
       "isDub": false
@@ -1252,53 +1652,6 @@
       "isDub": false
     },
     {
-      "id": "S202005220108165",
-      "programmeId": "S202005220108165",
-      "slug": "chill-club-song-promotion",
-      "title": "CHILL CLUB 推介",
-      "titleEn": "CHILL CLUB Song Promotion",
-      "url": "https://www.viu.tv/encore/chill-club-song-promotion",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202005/zh_tw/original_horizontal/s202005220108165.jpg",
-      "episodeNum": 1693,
-      "episodesCount": 1693,
-      "totalEpisodeNo": 1780,
-      "schedule": "",
-      "synopsis": "CHILL CLUB 為你帶來本地流行音樂，細聽港的歌聲。",
-      "tags": [
-        "本土音樂",
-        "流行音樂",
-        "唱歌",
-        "創作歌手",
-        "廣東歌",
-        "好歌",
-        "情歌",
-        "播歌",
-        "新歌",
-        "新晉歌手",
-        "新舊歌手",
-        "歌喉",
-        "歌手",
-        "歌曲",
-        "歌迷",
-        "派歌",
-        "自創歌曲",
-        "音樂"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "FWD 富衛保險呈獻",
-      "freshAt": "2026-12-03T16:00:00.000Z",
-      "freshDate": "2026-12-03",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202010250117265",
       "programmeId": "S202010250117265",
       "slug": "3-mins-enews",
@@ -1360,34 +1713,6 @@
       "isDub": false
     },
     {
-      "id": "S202405020178464",
-      "programmeId": "S202405020178464",
-      "slug": "invest-smarter",
-      "title": "智富通",
-      "titleEn": "Invest Smarter",
-      "url": "https://www.viu.tv/encore/invest-smarter",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202405/zh_tw/original_horizontal/s202405020178464.jpg",
-      "episodeNum": 638,
-      "episodesCount": 6,
-      "totalEpisodeNo": null,
-      "schedule": "逢星期一至五 11:00AM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-03T16:00:00.000Z",
-      "freshDate": "2026-12-03",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202408130181824",
       "programmeId": "S202408130181824",
       "slug": "green-finder",
@@ -1416,44 +1741,6 @@
       "requiredLogin": false,
       "topics": [
         "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202506250193047",
-      "programmeId": "S202506250193047",
-      "slug": "lets-travel-around-the-world",
-      "title": "730 玩返轉",
-      "titleEn": "Let's travel around the world",
-      "url": "https://www.viu.tv/encore/lets-travel-around-the-world",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202506/zh_tw/original_horizontal/s202506250193047.jpg",
-      "episodeNum": 357,
-      "episodesCount": 683,
-      "totalEpisodeNo": 386,
-      "schedule": "逢星期一至五 7:30PM",
-      "synopsis": "《730玩返轉》每晚為你帶來世界各地最新、最實用的旅遊情報，更有當地特色文化體驗、旅遊優惠資訊、以及旅遊達人的獨家分享。節目更與各地旅遊 KOL合作，希望為熱愛旅遊的香港人激發旅遊靈感，一起展開下一段未知的旅程啦！",
-      "tags": [
-        "旅遊",
-        "旅行",
-        "文化",
-        "文化體驗",
-        "旅遊資訊",
-        "旅遊達人",
-        "KOL",
-        "景點",
-        "730 玩返轉"
-      ],
-      "genres": [
-        "旅遊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "1010 呈獻",
-      "freshAt": "2026-12-03T16:00:00.000Z",
-      "freshDate": "2026-12-03",
-      "requiredLogin": false,
-      "topics": [
-        "旅遊"
       ],
       "source": "programmes",
       "isDub": false
@@ -2340,34 +2627,6 @@
       "isDub": false
     },
     {
-      "id": "S202609160206444",
-      "programmeId": "S202609160206444",
-      "slug": "prue-leiths-cotswold-kitchen-s3",
-      "title": "科茲窩星級廚房",
-      "titleEn": "Prue Leith's Cotswold Kitchen S3",
-      "url": "https://www.viu.tv/encore/prue-leiths-cotswold-kitchen-s3",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206444.jpg",
-      "episodeNum": 15,
-      "episodesCount": 5,
-      "totalEpisodeNo": 30,
-      "schedule": "逢星期一至二 7:30PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-11-30T16:00:00.000Z",
-      "freshDate": "2026-11-30",
-      "requiredLogin": false,
-      "topics": [
-        "飲食"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202609240206745",
       "programmeId": "S202609240206745",
       "slug": "the-summit-uk",
@@ -2488,38 +2747,6 @@
       "isDub": false
     },
     {
-      "id": "S202610300207944",
-      "programmeId": "S202610300207944",
-      "slug": "words-of-gold-spotlight-on-hong-kong-tech",
-      "title": "一語千金 - 港好創科",
-      "titleEn": "Words of Gold - Spotlight on Hong Kong Tech",
-      "url": "https://www.viu.tv/encore/words-of-gold-spotlight-on-hong-kong-tech",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610300207944.jpg",
-      "episodeNum": 35,
-      "episodesCount": 5,
-      "totalEpisodeNo": null,
-      "schedule": "逢星期一 5:30PM",
-      "synopsis": "科技・轉變時代；創新・領導未來!《信報財經新聞》聯乘《Now TV》製作跨媒體節目《一語千金-港好創科》，信報總編輯鄧傳鏘、主持余穎恒，每星期請嚟創科界領軍人物，出謀獻策 為香港貢獻力量，嘉賓真知灼見，一語值千金。",
-      "tags": [
-        "新聞",
-        "訪問",
-        "訪談"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-29T16:00:00.000Z",
-      "freshDate": "2026-11-29",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202610230207645",
       "programmeId": "S202610230207645",
       "slug": "manhunt-chasing-the-fox",
@@ -2568,149 +2795,6 @@
       "sponsor": "",
       "freshAt": "2026-11-29T16:00:00.000Z",
       "freshDate": "2026-11-29",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S201604010025164",
-      "programmeId": "S201604010025164",
-      "slug": "now-report",
-      "title": "經緯線",
-      "titleEn": "now Report",
-      "url": "https://www.viu.tv/encore/now-report",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025164.jpg",
-      "episodeNum": 532,
-      "episodesCount": 12,
-      "totalEpisodeNo": 602,
-      "schedule": "",
-      "synopsis": "《經緯線》由民生、政治、經濟、以至國際焦點，以求真和不偏不倚態度，記錄一個個人物故事，深入剖析各個社會議題，為社會把脈。",
-      "tags": [
-        "社會政治",
-        "民生",
-        "本地政治",
-        "議題"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S201910180095064",
-      "programmeId": "S201910180095064",
-      "slug": "chill-club",
-      "title": "CHILL CLUB",
-      "titleEn": "CHILL CLUB",
-      "url": "https://www.viu.tv/encore/chill-club",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201910/zh_tw/original_horizontal/s201910180095064.jpg",
-      "episodeNum": 333,
-      "episodesCount": 360,
-      "totalEpisodeNo": 347,
-      "schedule": "逢星期日 10:30PM",
-      "synopsis": "不同年代也會誕生著不同的流行曲。開心時，你會聽著某些流行曲；悲傷時，你會聽著某些流行曲，這些流行曲總伴隨著你我長成。《Chill Club》透過主持駱振偉，聯同每集不同嘉賓，唱出不同年代的流行曲，重塑各個觀眾對那些流行曲的情懷及回憶。而且，每一集都會有「新歌推介」，令觀眾也可得知現時最新的流行曲。",
-      "tags": [
-        "音樂",
-        "唱歌",
-        "音樂表演",
-        "流行曲",
-        "懷舊",
-        "隱世歌手",
-        "新歌"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": null,
-      "sponsor": "FWD 富衛保險呈獻",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202306130166084",
-      "programmeId": "S202306130166084",
-      "slug": "wish-you-good-health",
-      "title": "我想身體健康",
-      "titleEn": "Wish you good health",
-      "url": "https://www.viu.tv/encore/wish-you-good-health",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202306/zh_tw/original_horizontal/s202306130166084.jpg",
-      "episodeNum": 148,
-      "episodesCount": 148,
-      "totalEpisodeNo": 154,
-      "schedule": "",
-      "synopsis": "一次頭痛、流鼻水、咳嗽，看似是小病，其實可能屬於某一種嚴重疾病的失兆！大家應好好認識不同病症，以防患於未然，或及時對症下藥！本節目將搜羅各醫科常見的都市病，或奇難雜症，或觀眾難於啟齒的身體問題。每集針對一疾病主題，從不同角度，解答病症知識，破除醫學迷思！當中並邀請中西醫學家分享專業意見，一同挑戰並突破醫學界限！",
-      "tags": [
-        "健康",
-        "疾病",
-        "知識",
-        "醫生",
-        "營養師",
-        "治療師",
-        "健身教練",
-        "都市病"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "DrGo One Wellness 呈獻",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609070206105",
-      "programmeId": "S202609070206105",
-      "slug": "holidays-for-the-animals",
-      "title": "毛國界義工假期",
-      "titleEn": "Holidays For The Animals",
-      "url": "https://www.viu.tv/encore/holidays-for-the-animals",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206105.jpg",
-      "episodeNum": 11,
-      "episodesCount": 11,
-      "totalEpisodeNo": 12,
-      "schedule": "逢星期日 8:00PM",
-      "synopsis": "動物義工相信不少人聽過，但到外地幫忙動物，又是否如大家想像中一樣？相比為青年人而設的工作假期，要去一個動物義工假期更加艱辛。水電供應可能並不是一定guaranteed，嚴酷天氣也未必個個能夠習慣。除此之外， 捱更抵夜拯救傷病動物，似乎都是不容易的考驗。 作為愛動物之人， Hailey和Yoyo 又是否捱得過？節目中透過她們親身體驗，由經驗豐富的義工分享指引，通過與動物一同生活，都市人與野生動物的距離，其實可以更近。",
-      "tags": [
-        "動物",
-        "野生動物",
-        "義工",
-        "動物保護",
-        "動物義工",
-        "愛護動物",
-        "照顧動物",
-        "毛國界義工假期"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
       "requiredLogin": false,
       "topics": [
         "綜藝"
@@ -2770,34 +2854,6 @@
       "requiredLogin": false,
       "topics": [
         "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610150207428",
-      "programmeId": "S202610150207428",
-      "slug": "a-new-zealand-food-story-s4",
-      "title": "尋味新西蘭",
-      "titleEn": "A New Zealand Food Story S4",
-      "url": "https://www.viu.tv/encore/a-new-zealand-food-story-s4",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610150207428.jpg",
-      "episodeNum": 4,
-      "episodesCount": 3,
-      "totalEpisodeNo": 7,
-      "schedule": "逢星期日 7:30PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": false,
-      "topics": [
-        "飲食"
       ],
       "source": "programmes",
       "isDub": false
@@ -3272,40 +3328,6 @@
       "requiredLogin": true,
       "topics": [
         "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609070206108",
-      "programmeId": "S202609070206108",
-      "slug": "kill-my-sins",
-      "title": "掌心",
-      "titleEn": "Kill My Sins",
-      "url": "https://www.viu.tv/encore/kill-my-sins",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206108.jpg",
-      "episodeNum": 30,
-      "episodesCount": 30,
-      "totalEpisodeNo": 30,
-      "schedule": "逢星期二至六 5:00AM",
-      "synopsis": "講述了大唐嗣聖年間，僥倖活下來的顧清改名葉平安回到京城，建立「心病醫館」，以自身性命為餌佈局復仇之棋，展開一場長達18年的復仇之旅的故事。",
-      "tags": [
-        "劇集",
-        "古裝",
-        "愛情",
-        "政治",
-        "中港台"
-      ],
-      "genres": [
-        "劇集"
-      ],
-      "originalLanguage": "Mandarin",
-      "sponsor": "",
-      "freshAt": "2026-10-22T16:00:00.000Z",
-      "freshDate": "2026-10-22",
-      "requiredLogin": true,
-      "topics": [
-        "劇集"
       ],
       "source": "programmes",
       "isDub": false
