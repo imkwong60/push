@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T10:51:50.422Z",
+  "updatedAt": "2026-12-07T20:29:25.061Z",
   "watches": [
     {
       "id": 1,
@@ -58,12 +58,27 @@
   ],
   "items": [
     {
+      "id": "4189272",
+      "title": "傻鳩行人冷雨夜亂過馬路，比黑警撞死左！",
+      "url": "https://lihkg.com/thread/4189272/page/1",
+      "replies": 5,
+      "likes": 5,
+      "dislikes": 5,
+      "nickname": "爺青結",
+      "createdAt": "2026-12-07T16:42:56.000Z",
+      "keyword": "死左",
+      "watchIds": [
+        "12"
+      ],
+      "firstSeen": "2026-12-07T20:29:25.053Z"
+    },
+    {
       "id": "4188983",
       "title": "突發 speed黎左中國香港直播",
       "url": "https://lihkg.com/thread/4188983/page/1",
-      "replies": 91,
-      "likes": 15,
-      "dislikes": 73,
+      "replies": 127,
+      "likes": 22,
+      "dislikes": 154,
       "nickname": "有殼的小龜頭",
       "createdAt": "2026-12-07T03:34:27.000Z",
       "keyword": "突發",
