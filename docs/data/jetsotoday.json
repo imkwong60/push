@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T11:00:26.936Z",
+  "updatedAt": "2026-12-08T12:50:16.584Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,268 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "自助餐優惠": 1,
-    "7-11": 4,
-    "優惠券": 15,
     "OK": 2,
-    "開倉情報": 2,
-    "街頭推廣-新界": 2
+    "優惠券": 11,
+    "生日優惠": 3,
+    "街頭推廣-新界": 4,
+    "開倉情報": 3,
+    "7-11": 3
   },
   "items": [
+    {
+      "id": "circle-k-wechat-pay-20270430",
+      "title": "OK便利店 WeChat Pay 優惠獎賞總值高達$30（30/4/2027）",
+      "url": "https://www.jetsotoday.com/circle-k-wechat-pay-20270430/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/05/20260501-WeChat-Pay-HK.jpg",
+      "date": "Tue, 08 Dec 2026 12:11:02 +0000",
+      "topics": [
+        "OK",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "759-store-app-20261231",
+      "title": "【759阿信屋 App】積分換好禮加碼優惠！850分起換零食",
+      "url": "https://www.jetsotoday.com/759-store-app-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261104-759.jpg",
+      "date": "Tue, 08 Dec 2026 11:41:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "la-famille-birthday-2026",
+      "title": "La Famille 免費送生日蛋糕 指定生日日期壽星免費食",
+      "url": "https://www.jetsotoday.com/la-famille-birthday-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/01/20260101-La-Famille-KV.jpg",
+      "date": "Tue, 08 Dec 2026 09:56:01 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "pico_cafe_pasta-20261210",
+      "title": "大埔手工意粉店 Pizza優惠｜PICO CAFE 限時快閃3日$20 Pizza！",
+      "url": "https://www.jetsotoday.com/pico_cafe_pasta-20261210/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-pico_cafe_pasta.jpeg",
+      "date": "Tue, 08 Dec 2026 09:41:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mannings-wed-20261209",
+      "title": "Mannings 萬寧「開心星期三」買任何3件產品滿$188即送Mickey Mouse款多用途手提籃",
+      "url": "https://www.jetsotoday.com/mannings-wed-20261209/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261208-mannings.jpg",
+      "date": "Tue, 08 Dec 2026 09:29:00 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "v-city-green-tea-20261231",
+      "title": "屯門V city優惠｜綠茶餐廳午市多人同行送飲品及麵包誘惑！消費再賺$20券",
+      "url": "https://www.jetsotoday.com/v-city-green-tea-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261117-V-city-green-tea.jpeg",
+      "date": "Tue, 08 Dec 2026 06:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "giordano-outlet-202612",
+      "title": "GIORDANO Outlet開幕低至3折｜精選貨品低至3折、獨家送環保袋",
+      "url": "https://www.jetsotoday.com/giordano-outlet-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261208-GIORDANO-Outlet.jpg",
+      "date": "Tue, 08 Dec 2026 06:49:15 +0000",
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-gelato-20261208",
+      "title": "7仔雪糕優惠｜Dreyer&#039;s、7PREMIUM 急凍水果著數優惠",
+      "url": "https://www.jetsotoday.com/7-eleven-gelato-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-7-eleven-gelato-1.jpg",
+      "date": "Tue, 08 Dec 2026 06:41:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "matsukiyo-fw-202612",
+      "title": "松本清又一城新店開幕｜新會員免費送禮物！全店9折 + $1換購物袋！",
+      "url": "https://www.jetsotoday.com/matsukiyo-fw-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-matsukiyo.jpg",
+      "date": "Tue, 08 Dec 2026 05:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "foodpanda-yuu-202601",
+      "title": "foodpanda 賺高達3倍yuu積分 直接兌換foodpanda優惠券",
+      "url": "https://www.jetsotoday.com/foodpanda-yuu-202601/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/01/20260126-foodpanda.jpeg",
+      "date": "Tue, 08 Dec 2026 05:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-garden-20270331",
+      "title": "【嘉頓xCircle K優惠卡】掃碼即享麵包蛋糕折扣！無限次任用！",
+      "url": "https://www.jetsotoday.com/circle-k-garden-20270331/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/10/20261003-circle-k-garden.jpeg",
+      "date": "Tue, 08 Dec 2026 04:11:02 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "siu-ning-bo-202612",
+      "title": "小寧波湯圓免費試食2026｜全港6區街頭巡禮！免費食九大粒裝湯圓再送精美禮品！",
+      "url": "https://www.jetsotoday.com/siu-ning-bo-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-siu-ningbo.jpg",
+      "date": "Tue, 08 Dec 2026 03:41:01 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "opal-202612",
+      "title": "Opal澳寶免費派沐浴露｜12月指定日子港鐵站出口追蹤IG/FB即送",
+      "url": "https://www.jetsotoday.com/opal-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-opal.jpg",
+      "date": "Tue, 08 Dec 2026 03:11:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mcdonalds-pokemon-202612",
+      "title": "麥當勞Pokémon貼紙免費送｜App買指定餐送1張！",
+      "url": "https://www.jetsotoday.com/mcdonalds-pokemon-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261208-mcdonaldshongkong-pokemon.jpg",
+      "date": "Tue, 08 Dec 2026 02:47:57 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "cafe-de-coral-eatcdc-20261214",
+      "title": "大家樂eatCDC 12.12優惠｜12.8起餐券低至65折！$98二人火鍋及盆菜回贈",
+      "url": "https://www.jetsotoday.com/cafe-de-coral-eatcdc-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261208-CafedeCoralfastfood.jpeg",
+      "date": "Tue, 08 Dec 2026 02:16:04 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "pyeong-chang-bday-2026",
+      "title": "韓燒平昌BBQ生日優惠 壽星生日月份惠顧6折再送牛肉蛋糕",
+      "url": "https://www.jetsotoday.com/pyeong-chang-bday-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/01/20260131-pyeongchangmk.jpg",
+      "date": "Tue, 08 Dec 2026 01:41:02 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-mars-20261215",
+      "title": "7-Eleven 優惠買任何瑪氏品牌產品滿$40送磁吸彩色自拍鏡",
+      "url": "https://www.jetsotoday.com/7-eleven-mars-20261215/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-mars.jpg",
+      "date": "Tue, 08 Dec 2026 00:26:01 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "aia-hc-20270103",
+      "title": "【海港城聖誕打卡2026】AIA「A仔聖誕花園」送$150券及限量版 A-boy 毛絨公仔",
+      "url": "https://www.jetsotoday.com/aia-hc-20270103/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-AIA.jpeg",
+      "date": "Mon, 07 Dec 2026 23:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "adidas-running-202611",
+      "title": "adidas「巔速號」全港巡迴｜免費試跑鞋ADIZERO！完成打卡任務送指定小禮物",
+      "url": "https://www.jetsotoday.com/adidas-running-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261101-adidas-scaled.jpg",
+      "date": "Mon, 07 Dec 2026 23:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "blue-cross-20261231",
+      "title": "藍十字57周年大抽獎｜投保輸入優惠碼贏迪士尼酒店套票",
+      "url": "https://www.jetsotoday.com/blue-cross-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261122-blue-cross.jpg",
+      "date": "Mon, 07 Dec 2026 22:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-vita-20261229",
+      "title": "7-Eleven 優惠｜買維他檸檬茶、菊花茶或氣泡茶飲品滿$35送VLT印花中筒襪",
+      "url": "https://www.jetsotoday.com/7-eleven-vita-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-7-eleven-vita.jpg",
+      "date": "Mon, 07 Dec 2026 22:41:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "the-matcha-tokyo-bday-2026",
+      "title": "抹茶專門店THE MATCHA TOKYO 會員生日禮遇免費換領抹茶軟雪糕",
+      "url": "https://www.jetsotoday.com/the-matcha-tokyo-bday-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/06/20260601-THE-MATCHA-TOKYO.jpg",
+      "date": "Mon, 07 Dec 2026 21:11:02 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "ivdc-calendar-202611",
+      "title": "【免費派2027招財貓掛曆】屯門IVDC免費送大掛曆！完成3步即拎！",
+      "url": "https://www.jetsotoday.com/ivdc-calendar-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261127-ivdctm.jpg",
+      "date": "Mon, 07 Dec 2026 20:11:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
     {
       "id": "toppotasia-20261210",
       "title": "一鼎台式火鍋免費請食邊爐｜$0免加一任食 附最新人流管制及派籌位置安排",
