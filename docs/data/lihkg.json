@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T20:29:25.061Z",
+  "updatedAt": "2026-12-08T12:42:39.461Z",
   "watches": [
     {
       "id": 1,
@@ -57,6 +57,21 @@
     }
   ],
   "items": [
+    {
+      "id": "4189447",
+      "title": "突發 將軍澳隧道有巴士起飛",
+      "url": "https://lihkg.com/thread/4189447/page/1",
+      "replies": 181,
+      "likes": 105,
+      "dislikes": 8,
+      "nickname": "金波羅大波羅",
+      "createdAt": "2026-12-08T06:49:27.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-08T12:42:39.453Z"
+    },
     {
       "id": "4189272",
       "title": "傻鳩行人冷雨夜亂過馬路，比黑警撞死左！",
