@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:42:39.461Z",
+  "updatedAt": "2026-12-08T19:17:36.557Z",
   "watches": [
     {
       "id": 1,
@@ -58,12 +58,27 @@
   ],
   "items": [
     {
+      "id": "4189595",
+      "title": "突發 林明禎大派軍糧",
+      "url": "https://lihkg.com/thread/4189595/page/1",
+      "replies": 110,
+      "likes": 214,
+      "dislikes": 86,
+      "nickname": "騰完再改",
+      "createdAt": "2026-12-08T12:47:41.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-08T19:17:36.551Z"
+    },
+    {
       "id": "4189447",
       "title": "突發 將軍澳隧道有巴士起飛",
       "url": "https://lihkg.com/thread/4189447/page/1",
-      "replies": 181,
-      "likes": 105,
-      "dislikes": 8,
+      "replies": 190,
+      "likes": 149,
+      "dislikes": 10,
       "nickname": "金波羅大波羅",
       "createdAt": "2026-12-08T06:49:27.000Z",
       "keyword": "突發",
