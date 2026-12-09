@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:50:16.584Z",
+  "updatedAt": "2026-12-09T14:17:50.159Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,202 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "OK": 2,
-    "優惠券": 11,
+    "優惠券": 12,
+    "7-11": 8,
     "生日優惠": 3,
-    "街頭推廣-新界": 4,
-    "開倉情報": 3,
-    "7-11": 3
+    "街頭推廣-新界": 2,
+    "OK": 1,
+    "開倉情報": 2
   },
   "items": [
+    {
+      "id": "7-eleven-7cafe-20261211",
+      "title": "7-Eleven 優惠 App「到店自取」落單7CAFÉ $11 熱鮮奶咖啡",
+      "url": "https://www.jetsotoday.com/7-eleven-7cafe-20261211/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261209-7-cafe.jpg",
+      "date": "Wed, 09 Dec 2026 09:51:40 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-calbee-20261222",
+      "title": "7-Eleven 優惠購買任何香港卡樂B產品滿$38即送卡樂B燒烤味蝦條",
+      "url": "https://www.jetsotoday.com/7-eleven-calbee-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261209-7-Eleven-calbee.jpg",
+      "date": "Wed, 09 Dec 2026 08:52:23 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-dim-sum-20261210",
+      "title": "7仔食檔燒賣魚蛋優惠｜12月10日下午2點後$11 10粒！用App落單免費送茶",
+      "url": "https://www.jetsotoday.com/7-eleven-dim-sum-20261210/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261209-7-eleven-01.jpg",
+      "date": "Wed, 09 Dec 2026 07:21:09 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-select-x-baileys-202611",
+      "title": "7-Eleven新品｜7-SELECT x Baileys百利甜酒5款甜品烘焙$15起",
+      "url": "https://www.jetsotoday.com/7-select-x-baileys-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261118-7-SELECT-x-Baileys.jpg",
+      "date": "Wed, 09 Dec 2026 05:56:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "chez-choux-bday-2026",
+      "title": "生日優惠 &#124; 免費換領 CHEZ CHOUX 西樹泡芙 特濃吉士泡芙",
+      "url": "https://www.jetsotoday.com/chez-choux-bday-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/04/20260421-CHEZ-CHOUX.jpg",
+      "date": "Wed, 09 Dec 2026 05:11:02 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mtr-water-dispenser-2026",
+      "title": "港鐵 26 個車站設免費飲水機！自備水樽隨時免費補水（附飲水機位置）",
+      "url": "https://www.jetsotoday.com/mtr-water-dispenser-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/06/20260628-mtr-water.jpg",
+      "date": "Wed, 09 Dec 2026 04:26:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "dove-self-foam-20261231",
+      "title": "免費下載Dove 綿密沐浴泡泡系列$10 電子優惠券",
+      "url": "https://www.jetsotoday.com/dove-self-foam-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/03/20260325-dove.jpg",
+      "date": "Wed, 09 Dec 2026 03:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "jcb-x-circle-k-20261231",
+      "title": "JCB x Circle K 2026全年購物優惠 消費滿 $30 即減 $10",
+      "url": "https://www.jetsotoday.com/jcb-x-circle-k-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/01/20260101-JCB-Hong-Kong.jpg",
+      "date": "Wed, 09 Dec 2026 02:56:01 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "recycling-bottle-2026",
+      "title": "膠樽流動回收車 &#124; 回收膠樽儲積分換取食肆或超市現金券",
+      "url": "https://www.jetsotoday.com/recycling-bottle-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/03/20260330-ECFriends.jpg",
+      "date": "Wed, 09 Dec 2026 02:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "the-green-earth-202605",
+      "title": "綠惜地球成功爭取綠綠賞保留換領實體禮品",
+      "url": "https://www.jetsotoday.com/the-green-earth-202605/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/05/20260528-greenearthhk.jpg",
+      "date": "Wed, 09 Dec 2026 00:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "lego-xmas-20261220",
+      "title": "LEGO®聖誕活動｜寫信畀聖誕樂仔必收親筆回信 送聖誕老人組件及折扣券！",
+      "url": "https://www.jetsotoday.com/lego-xmas-20261220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261118-lego-FB.jpg",
+      "date": "Tue, 08 Dec 2026 23:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "ocean-park-panda-stickers-202608",
+      "title": "免費下載香港海洋公園熊貓生日限定 Panda Friends Stickers",
+      "url": "https://www.jetsotoday.com/ocean-park-panda-stickers-202608/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/08/20260809-hkoceanpark.jpg",
+      "date": "Tue, 08 Dec 2026 22:11:03 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "yoshinoya-20261214",
+      "title": "吉野家會員任何消費即送「滿$50減$10」電子優惠券",
+      "url": "https://www.jetsotoday.com/yoshinoya-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261208-yoshinoya.jpeg",
+      "date": "Tue, 08 Dec 2026 21:37:10 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-7cafe-202611",
+      "title": "7-Eleven 優惠7CAFÉ星期一買一送一｜期間限定無添加糖榛子鮮奶咖啡！",
+      "url": "https://www.jetsotoday.com/7-eleven-7cafe-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261123-7-cafe.jpg",
+      "date": "Tue, 08 Dec 2026 21:26:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "apivita-shatin-20261220",
+      "title": "APIVITA聖誕限定快閃沙田新城市廣場｜免費換領護膚體驗裝",
+      "url": "https://www.jetsotoday.com/apivita-shatin-20261220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261209-Apivitahongkong.jpg",
+      "date": "Tue, 08 Dec 2026 21:17:10 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "759-stamp-20261231",
+      "title": "759 阿信屋 12月買麵包 ‧ 儲印花 免費換領綾鷹綠茶或Asahi十六茶麥茶",
+      "url": "https://www.jetsotoday.com/759-stamp-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-759.jpg",
+      "date": "Tue, 08 Dec 2026 19:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "outback-steakhouse-bday-20261231",
+      "title": "Outback 12月生日優惠｜開App即免費領$88電子優惠券及外賣到會套餐8折券",
+      "url": "https://www.jetsotoday.com/outback-steakhouse-bday-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-Outback-Steakhouse.jpg",
+      "date": "Tue, 08 Dec 2026 19:26:02 +0000",
+      "topics": [
+        "優惠券",
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
     {
       "id": "circle-k-wechat-pay-20270430",
       "title": "OK便利店 WeChat Pay 優惠獎賞總值高達$30（30/4/2027）",
