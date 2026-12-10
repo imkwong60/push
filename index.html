@@ -507,7 +507,10 @@ function pathsOf(html){const out=new Set();if(!html||html.indexOf('<img')<0)retu
  while((m=re.exec(html))){const tag=m[0];let p=(tag.match(/data-path="([^"]+)"/)||[])[1];
   if(!p){const s=(tag.match(/\ssrc="([^"]+)"/)||[])[1];if(s)p=pathFromSrc(s.replace(/&amp;/g,'&'))}
   if(p)out.add(p)}return out}
-const allRefs=()=>{const s=new Set();S.notes.forEach(n=>pathsOf(n.content).forEach(p=>s.add(p)));return s};
+const allRefs=()=>{const s=new Set();S.notes.forEach(n=>pathsOf(n.content).forEach(p=>s.add(p)));
+ /* trash 內待復原嘅筆記：圖片視為仍被引用，避免 15 秒內復原變碎圖 */
+ if(trash&&trash.n)pathsOf(trash.n.content||'').forEach(p=>s.add(p));
+ return s};
 /* 編輯器內容 → 存檔用 HTML：把備援時臨時換上的 blob: 還原成原本網址 */
 function cleanHtml(){if(!ed.querySelector('img[data-orig]'))return ed.innerHTML;const c=ed.cloneNode(true);
  c.querySelectorAll('img[data-orig]').forEach(i=>{i.setAttribute('src',i.getAttribute('data-orig'));i.removeAttribute('data-orig')});return c.innerHTML}
@@ -531,9 +534,13 @@ let delWarned=false;
 async function processPending(){const c=initSb();if(!c||!online||!pendingDel.length)return;
  const now=Date.now(),due=pendingDel.filter(x=>now-x.t>=15000);if(!due.length)return;
  saveCur();if(isDirty())return; /* 還有未同步的修改就先不刪，避免另一台裝置仍引用 */
- const ref=allRefs();
+ let ref=allRefs();
  pendingDel=pendingDel.filter(x=>!(due.includes(x)&&ref.has(x.p))); /* 仍被引用（例如復原、複製貼上）→ 取消刪除 */
- const del=due.filter(x=>!ref.has(x.p)).map(x=>x.p);
+ let del=due.filter(x=>!ref.has(x.p)).map(x=>x.p);
+ if(!del.length){saveMeta();return}
+ /* 刪前再查一次（復原／同步可能剛發生），避免 race 令 Storage 圖被刪 */
+ ref=allRefs();
+ del=del.filter(p=>!ref.has(p));
  if(!del.length){saveMeta();return}
  try{const{data,error}=await c.storage.from(PHOTO_BUCKET).remove(del);if(error)throw error;
   const gone=new Set((data||[]).map(o=>o.name)),failed=del.filter(p=>!gone.has(p));
@@ -743,7 +750,12 @@ async function delNote(id){id=id||S.activeNoteId;if(!await dialog({title:'確認
  queueDel([...pathsOf(trash.n.content)]);
  if(!S.notes.length)newNote(false);else if(S.activeNoteId===id)S.activeNoteId=S.notes[0].id;
  render();load();persist();if(MOBILE())document.body.className='mode-list';
- toast('已刪除筆記',{label:'復原',fn:()=>{if(!trash)return;S.notes.splice(Math.min(trash.i,S.notes.length),0,trash.n);S.activeNoteId=trash.n.id;pendingNoteDel=(pendingNoteDel||[]).filter(x=>x!==trash.n.id);trash=null;render();load();persist();toast('已復原筆記')}})}
+ toast('已刪除筆記',{label:'復原',fn:()=>{if(!trash)return;
+  const protect=pathsOf(trash.n.content||'');
+  S.notes.splice(Math.min(trash.i,S.notes.length),0,trash.n);S.activeNoteId=trash.n.id;
+  pendingNoteDel=(pendingNoteDel||[]).filter(x=>x!==trash.n.id);
+  if(protect.size)pendingDel=pendingDel.filter(x=>!protect.has(x.p));
+  trash=null;render();load();persist();toast('已復原筆記')}})}
 async function clearNote(){if(!ed.textContent.trim()&&!ed.querySelector('img')){toast('目前筆記已是空白');return}
  if(!await dialog({title:'清空內容',msg:'確定要清空目前筆記的全部內容？',ok:'清空',danger:1}))return;
  lastClear=cleanHtml();ed.innerHTML='';onInput();toast('已清空內容',{label:'復原',fn:()=>{ed.innerHTML=lastClear;onInput();toast('已復原內容')}})}
@@ -1314,7 +1326,10 @@ function boot2(){theme();if(typeof window.applyToolbarOrder==='function')window.
 /* ================= OCR ================= */
 (function(){
  const API='https://receipt-ocr-api-933913059638.asia-southeast1.run.app';
- const CFG='np_ocr_cfg',EPS=['','/ocr','/api/ocr','/predict'],MODES=['file','image','json'];
+ /* 已知端點優先（避免每次都靠 /openapi.json 探測；CORS／冷啟動容易失敗） */
+ const CFG='np_ocr_cfg';
+ const PREFERRED=[['/ocr','file'],['/ocr','image'],['/api/ocr','file'],['/predict','file'],['','file'],['/ocr','json:image']];
+ const EPS=['/ocr','/api/ocr','/predict',''],MODES=['file','image','json'];
  const cam=$('ocrCam'),pick=$('ocrPick');let busy=false;
 
  function loadingToast(msg){const el=document.createElement('div');el.className='toast glass';
@@ -1348,8 +1363,10 @@ function boot2(){theme();if(typeof window.applyToolbarOrder==='function')window.
  async function callApi(blob){
   let cfg=null;try{cfg=JSON.parse(localStorage.getItem(CFG))}catch(e){}
   const combos=[],seen=new Set(),add=(ep,m)=>{const k=ep+'|'+m;if(!seen.has(k)){seen.add(k);combos.push([ep,m])}};
-  if(cfg)add(cfg.ep,cfg.mode);
-  (await discover()).forEach(c=>add(c[0],c[1]));
+  if(cfg&&cfg.ep!==undefined&&cfg.mode)add(cfg.ep,cfg.mode);
+  PREFERRED.forEach(c=>add(c[0],c[1]));
+  /* discover 只做短超時後備，失敗就跳過，唔阻主流程 */
+  try{const disc=await Promise.race([discover(),new Promise(r=>setTimeout(()=>r([]),2500))]);(disc||[]).forEach(c=>add(c[0],c[1]))}catch(e){}
   EPS.forEach(ep=>MODES.forEach(m=>add(ep,m)));
   let last='',all404=true;
   for(const[ep,mode]of combos){
