@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T22:00:59.595Z",
+  "updatedAt": "2026-12-10T16:16:00.636Z",
   "watches": [
     {
       "id": 1,
@@ -57,6 +57,21 @@
     }
   ],
   "items": [
+    {
+      "id": "4190420",
+      "title": "突發！ishowspeed估計明天到香港！！",
+      "url": "https://lihkg.com/thread/4190420/page/1",
+      "replies": 63,
+      "likes": 2,
+      "dislikes": 83,
+      "nickname": "有殼的小龜頭",
+      "createdAt": "2026-12-10T12:13:44.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-10T16:16:00.631Z"
+    },
     {
       "id": "4189595",
       "title": "突發 林明禎大派軍糧",
