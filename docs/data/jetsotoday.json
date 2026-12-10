@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:17:50.159Z",
+  "updatedAt": "2026-12-10T16:23:51.108Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,35 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 12,
-    "7-11": 8,
-    "生日優惠": 3,
+    "優惠券": 11,
+    "7-11": 4,
     "街頭推廣-新界": 2,
-    "OK": 1,
+    "OK": 2,
     "開倉情報": 2
   },
   "items": [
+    {
+      "id": "7-eleven-gelato-20261215",
+      "title": "7-Eleven 雪糕優惠｜各款雀巢甜筒平均$7.6 件、日本宮田雪糕筒平均$14.6 件",
+      "url": "https://www.jetsotoday.com/7-eleven-gelato-20261215/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261210-7-eleven-02.jpg",
+      "date": "Thu, 10 Dec 2026 14:11:42 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-cup-noodle-20261229",
+      "title": "7-Eleven 超抵著數優惠｜買任何杯麵+$5換購可樂雪碧汽水！",
+      "url": "https://www.jetsotoday.com/7-eleven-cup-noodle-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-7-eleven-cup-noodle.jpg",
+      "date": "Thu, 10 Dec 2026 05:56:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
     {
       "id": "7-eleven-7cafe-20261211",
       "title": "7-Eleven 優惠 App「到店自取」落單7CAFÉ $11 熱鮮奶咖啡",
