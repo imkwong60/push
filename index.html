@@ -375,7 +375,7 @@ const DB={db:null,
  set(k,v){return new Promise((ok,no)=>{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})}};
 
 let S={notes:[],folders:[],activeFolderId:'all',activeNoteId:null,theme:'dark',isWordWrap:true,toolbarOrder:null,toolbarTs:0,emailTpls:null,emailTplTs:0};
-let online=navigator.onLine,sb=null,lastCloud=null,syncing=false,cloudT,saveT,autoT,selImg=null,savedRange=null,dragId=null,findRange=null,lastClear=null,trash=null,syncedSig=null,pendingDel=[],needPull=false,delT=null,loadedHtml='',loadedTitle='';
+let online=navigator.onLine,sb=null,lastCloud=null,syncing=false,cloudT,saveT,autoT,selImg=null,savedRange=null,dragId=null,findRange=null,lastClear=null,trash=null,syncedSig=null,pendingDel=[],pendingNoteDel=[],needPull=false,delT=null,loadedHtml='',loadedTitle='';
 const ed=$('editor'),titleEl=$('noteTitle'),status=t=>{
  $('saveStatus').textContent=t;
  const hs=$('headerStatusText');if(hs)hs.textContent=t;
@@ -399,8 +399,9 @@ function initSb(){
 /* ---------- 同步核心（v3）：以 updated_at 為準，雲端較新就採用雲端，舊本地不會覆蓋 ---------- */
 const tms=x=>x?(new Date(x).getTime()||0):0;
 const sigOf=()=>{try{return JSON.stringify([S.notes,S.folders])+(S.toolbarOrder?'|'+S.toolbarTs+JSON.stringify(S.toolbarOrder):'')+(S.emailTpls?'|e'+S.emailTplTs+JSON.stringify(S.emailTpls):'')}catch(e){return 'x'+Date.now()}};
-const isDirty=()=>syncedSig!==null&&sigOf()!==syncedSig;
-async function saveMeta(){try{await DB.set('meta',{base:lastCloud,sig:syncedSig,pend:pendingDel})}catch(e){}}
+/* syncedSig===null：尚未成功對過雲端，視為有待上傳（避免首次/失敗後永遠不 push） */
+const isDirty=()=>syncedSig===null||sigOf()!==syncedSig;
+async function saveMeta(){try{await DB.set('meta',{base:lastCloud,sig:syncedSig,pend:pendingDel,pendNotes:pendingNoteDel})}catch(e){}}
 
 async function pull(){const c=initSb();if(!c)return null;try{const{data,error}=await c.from('notepad_data').select('data,updated_at').eq('id',ROW_ID).maybeSingle();
  if(error){console.warn('pull error',error);status('雲端讀取失敗');return null}
@@ -411,12 +412,21 @@ async function pull(){const c=initSb();if(!c)return null;try{const{data,error}=a
 function reconcile(r){
  const cloud=r.data||{},dirty=isDirty(),cT=tms(r.updated_at),lm=n=>n&&n.lastSaved?tms(n.lastSaved):0;
  let notes,folders,retained=false;
- if(!dirty){notes=cloud.notes||[];folders=cloud.folders||[]}
+ if(!dirty){
+  const delSet=new Set(pendingNoteDel||[]);
+  notes=(cloud.notes||[]).filter(n=>!delSet.has(n.id));
+  folders=cloud.folders||[];
+  /* 若過濾掉刪除項，表示本機刪除尚未反映到雲端 → 仍要 push */
+  if(delSet.size&&(cloud.notes||[]).some(n=>delSet.has(n.id)))retained=true;
+ }
  else{
-  const loc=new Map(S.notes.map(n=>[n.id,n])),seen=new Set();notes=[];
-  (cloud.notes||[]).forEach(cn=>{seen.add(cn.id);const ln=loc.get(cn.id);
+  const loc=new Map(S.notes.map(n=>[n.id,n])),seen=new Set(),delSet=new Set(pendingNoteDel||[]);notes=[];
+  (cloud.notes||[]).forEach(cn=>{
+   if(delSet.has(cn.id))return; /* 本機已刪、待上傳：不要讓雲端舊資料復活 */
+   seen.add(cn.id);const ln=loc.get(cn.id);
    if(ln&&lm(ln)>lm(cn)){notes.push(ln);retained=true}else notes.push(cn)});
-  S.notes.forEach(ln=>{if(!seen.has(ln.id)&&lm(ln)>cT){notes.push(ln);retained=true}});
+  /* 本機有、雲端冇：一律保留（唔再要求 lastSaved > 雲端時間，避免新筆記被丟） */
+  S.notes.forEach(ln=>{if(!seen.has(ln.id)&&!delSet.has(ln.id)){notes.push(ln);retained=true}});
   folders=(cloud.folders||[]).slice();const fs=new Set(folders.map(f=>f.id));
   S.folders.forEach(f=>{if(!fs.has(f.id)){folders.push(f);retained=true}});
  }
@@ -467,7 +477,10 @@ async function push(){const c=initSb();if(!c||!online||syncing)return;syncing=tr
     if(res.error&&res.error.code==='23505')continue;
    }
    if(res.error)throw res.error;
-   if(res.data&&res.data.length){lastCloud=res.data[0].updated_at;syncedSig=sig;saveMeta();ok=true;status('已儲存至雲端');break}
+   if(res.data&&res.data.length){
+    lastCloud=res.data[0].updated_at;syncedSig=sig;
+    pendingNoteDel=[]; /* 已成功把「不含已刪筆記」的狀態寫上雲端 */
+    saveMeta();ok=true;status('已儲存至雲端');break}
    /* 0 筆被更新 = 雲端已有更新版本 → 採用/合併雲端後再試 */
    const r=await pull();if(!r)break;applyCloud(r);status('偵測到雲端較新，已合併');
    if(!isDirty()){ok=true;break}
@@ -547,7 +560,7 @@ async function sweepOrphans(){const c=initSb();if(!c||!online)return toast('需�
  if(!await dialog({title:'清理孤兒圖片',msg:'Storage 共 '+files.length+' 張，其中 '+orphans.length+' 張沒有被任何筆記引用。\n如果有以前消失的圖片想找回，請先到 Supabase Storage 下載備份。\n確定要刪除這些圖片嗎？',ok:'刪除',danger:1}))return;
  let n=0;for(let i=0;i<orphans.length;i+=100){const part=orphans.slice(i,i+100),{data,error}=await c.storage.from(PHOTO_BUCKET).remove(part);if(error){console.warn(error);break}n+=(data||[]).length}
  toast(n===orphans.length?'已刪除 '+n+' 張孤兒圖片':'只刪除了 '+n+'/'+orphans.length+' 張，請確認 anon DELETE policy')}
-addEventListener('online',()=>{online=true;document.body.classList.remove('is-offline');push();status('已恢復連線')});
+addEventListener('online',()=>{online=true;document.body.classList.remove('is-offline');status('已恢復連線');(async()=>{try{await syncFromCloud()}catch(e){}try{await push()}catch(e){}processPending()})()});
 addEventListener('offline',()=>{online=false;document.body.classList.add('is-offline');status('離線（僅本機）')});
 if(!navigator.onLine)document.body.classList.add('is-offline');
 
@@ -725,10 +738,12 @@ async function moveNote(id){const n=S.notes.find(x=>x.id===(id||S.activeNoteId))
  const v=await dialog({title:'移至資料夾',msg:'「'+(n.title||'無標題')+'」',choices:[{label:'未分類',value:'__none'},...S.folders.map(f=>({label:f.name,value:f.id}))]});
  if(v===null)return;n.folderId=v==='__none'?null:v;render();persist();toast('已移動筆記')}
 async function delNote(id){id=id||S.activeNoteId;if(!await dialog({title:'確認刪除',msg:'您確定要刪除這篇筆記嗎？\n刪除後短時間內可以復原。',ok:'確認刪除',danger:1}))return;
- const i=S.notes.findIndex(n=>n.id===id);if(i<0)return;trash={n:S.notes[i],i};S.notes.splice(i,1);queueDel([...pathsOf(trash.n.content)]);
+ const i=S.notes.findIndex(n=>n.id===id);if(i<0)return;trash={n:S.notes[i],i};S.notes.splice(i,1);
+ if(trash.n&&trash.n.id&&!pendingNoteDel.includes(trash.n.id))pendingNoteDel.push(trash.n.id);
+ queueDel([...pathsOf(trash.n.content)]);
  if(!S.notes.length)newNote(false);else if(S.activeNoteId===id)S.activeNoteId=S.notes[0].id;
  render();load();persist();if(MOBILE())document.body.className='mode-list';
- toast('已刪除筆記',{label:'復原',fn:()=>{if(!trash)return;S.notes.splice(Math.min(trash.i,S.notes.length),0,trash.n);S.activeNoteId=trash.n.id;trash=null;render();load();persist();toast('已復原筆記')}})}
+ toast('已刪除筆記',{label:'復原',fn:()=>{if(!trash)return;S.notes.splice(Math.min(trash.i,S.notes.length),0,trash.n);S.activeNoteId=trash.n.id;pendingNoteDel=(pendingNoteDel||[]).filter(x=>x!==trash.n.id);trash=null;render();load();persist();toast('已復原筆記')}})}
 async function clearNote(){if(!ed.textContent.trim()&&!ed.querySelector('img')){toast('目前筆記已是空白');return}
  if(!await dialog({title:'清空內容',msg:'確定要清空目前筆記的全部內容？',ok:'清空',danger:1}))return;
  lastClear=cleanHtml();ed.innerHTML='';onInput();toast('已清空內容',{label:'復原',fn:()=>{ed.innerHTML=lastClear;onInput();toast('已復原內容')}})}
@@ -799,11 +814,15 @@ async function addLink(){const s=getSelection();if(s.rangeCount)savedRange=s.get
  ed.focus();if(savedRange){s.removeAllRanges();s.addRange(savedRange)}exec('createLink',/^https?:\/\//i.test(u.trim())?u.trim():'https://'+u.trim())}
 ed.addEventListener('paste',e=>{const cd=e.clipboardData;for(const it of cd.items)if(it.type.startsWith('image')){e.preventDefault();insertImg(it.getAsFile());return}
  e.preventDefault();const html=cd.getData('text/html'),text=cd.getData('text');
- if(html){const d=document.createElement('div');d.innerHTML=html;d.querySelectorAll('script,style,meta,link,iframe,object,noscript').forEach(x=>x.remove());
-  const keep=new Set(['style','color','face','size','href','target','src','alt','bgcolor','align','checked','type','class']),okp=['color','background','background-color','font-size','font-weight','font-style','font-family','text-decoration','text-align','line-height','letter-spacing'];
-  d.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(a=>{const n=a.name.toLowerCase();if(n.startsWith('on')||!keep.has(n))el.removeAttribute(a.name)});
-   if(el.hasAttribute('style')){const s=el.getAttribute('style').split(';').map(x=>x.trim()).filter(x=>x&&okp.includes(x.split(':')[0].trim().toLowerCase())).join('; ');s?el.setAttribute('style',s):el.removeAttribute('style')}
+ if(html){const d=document.createElement('div');d.innerHTML=html;d.querySelectorAll('script,style,meta,link,iframe,object,noscript,xml').forEach(x=>x.remove());
+  /* 唔保留 class（Word/網頁 class 只會令筆記變肥）；font 稍後拆掉 */
+  const keep=new Set(['style','href','target','src','alt','checked','type']),okp=['color','background','background-color','font-size','font-weight','font-style','text-decoration','text-align'];
+  d.querySelectorAll('font').forEach(f=>{const s=document.createElement('span');const st=[];if(f.color)st.push('color:'+f.color);if(f.size)st.push('font-size:'+({1:'10px',2:'13px',3:'16px',4:'18px',5:'24px',6:'32px',7:'48px'}[f.size]||'16px'));if(st.length)s.setAttribute('style',st.join(';'));while(f.firstChild)s.appendChild(f.firstChild);f.replaceWith(s)});
+  d.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(a=>{const n=a.name.toLowerCase();if(n.startsWith('on')||n.startsWith('data-')||!keep.has(n))el.removeAttribute(a.name)});
+   if(el.hasAttribute('style')){const s=el.getAttribute('style').split(';').map(x=>x.trim()).filter(x=>{if(!x)return false;const k=x.split(':')[0].trim().toLowerCase();return okp.includes(k)}).join('; ');s?el.setAttribute('style',s):el.removeAttribute('style')}
    if(el.tagName==='A'){el.target='_blank';el.rel='noopener noreferrer'}});
+  /* 清掉冇屬性嘅空 span（Word 常見） */
+  d.querySelectorAll('span').forEach(sp=>{if(!sp.attributes.length){while(sp.firstChild)sp.parentNode.insertBefore(sp.firstChild,sp);sp.remove()}});
   const prot=[];d.querySelectorAll('pre,code').forEach((el,i)=>{prot.push(el.outerHTML);el.replaceWith(document.createComment('PB'+i))});
   /* 只有單一區塊（常見於複製一行）→ 拆掉外層，避免多一個換行 */
   while(d.childElementCount===1&&!d.textContent.replace(d.firstElementChild.textContent,'').trim()&&/^(DIV|P|BODY|SPAN)$/.test(d.firstElementChild.tagName)&&!d.firstElementChild.querySelector('input')){const c=d.firstElementChild;if(c.tagName==='SPAN'&&c.attributes.length)break;d.innerHTML=c.innerHTML}
@@ -1226,7 +1245,7 @@ function boot2(){theme();if(typeof window.applyToolbarOrder==='function')window.
   if(window.PRELOADED_STATE){const sp=window.PRELOADED_STATE.__stamp;if(await DB.get('stamp')!==sp){st=window.PRELOADED_STATE;await DB.set('state',st);await DB.set('stamp',sp)}}
   if(!st){try{const old=localStorage.getItem('notepad_data_v1');if(old){st=JSON.parse(old);await DB.set('state',st);toast('已將舊資料遷移至 IndexedDB')}}catch(e){}}
   apply(st);
-  try{const m=await DB.get('meta');if(m){lastCloud=m.base||null;syncedSig=(typeof m.sig==='string')?m.sig:null;pendingDel=m.pend||[]}}catch(e){}
+  try{const m=await DB.get('meta');if(m){lastCloud=m.base||null;syncedSig=(typeof m.sig==='string')?m.sig:null;pendingDel=m.pend||[];pendingNoteDel=Array.isArray(m.pendNotes)?m.pendNotes:[]}}catch(e){}
   try{const t=localStorage.getItem('np_theme');if(t)S.theme=t}catch(e){}
  }catch(e){console.error(e);toast('IndexedDB 無法使用')}
  boot2();status('載入中…');
@@ -1403,8 +1422,8 @@ function boot2(){theme();if(typeof window.applyToolbarOrder==='function')window.
 /* ================= 寄送電郵（EmailJS REST API，免登入、不需 SDK） ================= */
 (function(){
  const CFG={
-  primary:{id:'primary',label:'主電郵',service:'service_d9vspu1'},
-  secondary:{id:'secondary',label:'副電郵',service:'service_bpu32zp'},
+  primary:{id:'primary',label:'主要',service:'service_d9vspu1'},
+  secondary:{id:'secondary',label:'副通道',service:'service_bpu32zp'},
   template:'template_sb572pq',key:'uWIpVaBRjMqSKLEXZ',
   url:'https://api.emailjs.com/api/v1.0/email/send',maxBytes:48000
  };
