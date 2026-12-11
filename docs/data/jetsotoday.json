@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:23:51.108Z",
+  "updatedAt": "2026-12-11T17:40:40.770Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,13 +10,135 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 11,
-    "7-11": 4,
-    "街頭推廣-新界": 2,
+    "優惠券": 12,
+    "開倉情報": 5,
+    "街頭推廣-新界": 1,
     "OK": 2,
-    "開倉情報": 2
+    "生日優惠": 1,
+    "7-11": 1
   },
   "items": [
+    {
+      "id": "watsons-mb188-20261212",
+      "title": "屈臣氏雙12狂歡｜網店額外88折優惠、滿額優惠層層疊",
+      "url": "https://www.jetsotoday.com/watsons-mb188-20261212/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-watsons-mb188.jpg",
+      "date": "Fri, 11 Dec 2026 14:32:44 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-redeem-20261222",
+      "title": "百佳門市單一消費滿$100即送2張$15票尾優惠券",
+      "url": "https://www.jetsotoday.com/parknshop-redeem-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-PARKnSHOP.jpeg",
+      "date": "Fri, 11 Dec 2026 09:34:55 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "premierfood-app-202612",
+      "title": "尚品APP會員招募 首次下載APP即送小食",
+      "url": "https://www.jetsotoday.com/premierfood-app-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-premierfoodhk.jpg",
+      "date": "Fri, 11 Dec 2026 08:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-chupa-chups-202612",
+      "title": "OK便利店優惠｜Disney Winnie the Pooh 100周年限定 × Chupa Chups 珍寶珠棒棒糖花束",
+      "url": "https://www.jetsotoday.com/circle-k-chupa-chups-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-Disney-Winnie-the-Pooh.jpeg",
+      "date": "Fri, 11 Dec 2026 03:32:25 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "sugidama-birthday-20261231",
+      "title": "杉玉12月份壽星免費生日優惠｜堂食消費滿$70免費送生日驚喜甜品拼盤",
+      "url": "https://www.jetsotoday.com/sugidama-birthday-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-Sugidama.jpeg",
+      "date": "Fri, 11 Dec 2026 03:02:40 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-garden-20261231",
+      "title": "OK便利店優惠｜經典鐵盒包裝「嘉頓彩虹朱古力手指餅」",
+      "url": "https://www.jetsotoday.com/circle-k-garden-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261210-Circle-K-garden.jpeg",
+      "date": "Fri, 11 Dec 2026 02:53:03 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "harbour-city-bazaar-20261214",
+      "title": "尖沙咀海港城展銷集 LE CREUSET經典廚具特價及名牌服飾限時開倉優惠",
+      "url": "https://www.jetsotoday.com/harbour-city-bazaar-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-Harbour-City-Bazaar.jpg",
+      "date": "Fri, 11 Dec 2026 02:13:10 +0000",
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "cafe-de-coral-club-100-20261214",
+      "title": "大家樂聖誕美食限時優惠 Club 100會員訂購滿$500送$100電子優惠券",
+      "url": "https://www.jetsotoday.com/cafe-de-coral-club-100-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-Club-100.jpeg",
+      "date": "Fri, 11 Dec 2026 01:58:21 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fortune-malls-deal-20261227",
+      "title": "置富Malls聖誕著數｜778 Point+ 秒搶餐飲券、消費滿額送現金券",
+      "url": "https://www.jetsotoday.com/fortune-malls-deal-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-FortuneMalls.jpeg",
+      "date": "Fri, 11 Dec 2026 01:37:27 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "times-square-bazaar-20261214",
+      "title": "銅鑼灣時代廣場展銷集《名牌服飾特賣》低至1折 首次開倉清貨航空公司精品",
+      "url": "https://www.jetsotoday.com/times-square-bazaar-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-timessquarebazaar.jpeg",
+      "date": "Fri, 11 Dec 2026 00:20:18 +0000",
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "thermos-hung-hom-sale-20261213",
+      "title": "THERMOS紅磡專門店開倉｜保溫瓶、燜燒罐、手斟壺全部低至23折",
+      "url": "https://www.jetsotoday.com/thermos-hung-hom-sale-20261213/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261210-Thermos-300x375.jpeg",
+      "date": null,
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "warehouse"
+    },
     {
       "id": "7-eleven-gelato-20261215",
       "title": "7-Eleven 雪糕優惠｜各款雀巢甜筒平均$7.6 件、日本宮田雪糕筒平均$14.6 件",
