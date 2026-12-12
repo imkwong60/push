@@ -1,2999 +1,344 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <title>BlindBox Match | 交友盲盒 - 靈魂配對與聊天室</title>
-    <!-- PWA 設定與手機主畫面圖示支援 -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#8b5cf6">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="BlindBox">
-    <link rel="apple-touch-icon" href="./icon-192.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        html {
-            height: 100%;
-            -webkit-text-size-adjust: 100%;
-        }
-        body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background: radial-gradient(circle at top left, #fdf2f8, #f3e8ff, #e0e7ff);
-            min-height: 100vh;
-            min-height: 100dvh;
-            overscroll-behavior: none;
-            -webkit-overflow-scrolling: touch;
-            /* 避免 iOS 輸入時整頁被頂上去後亂跳 */
-            position: relative;
-        }
-        /* 防止 iOS Safari 在 focus 輸入框時自動放大（字級 < 16px 會觸發） */
-        input, select, textarea, button {
-            font-size: 16px !important;
-            touch-action: manipulation;
-        }
-        @media (min-width: 640px) {
-            input, select, textarea, button {
-                font-size: inherit !important;
-            }
-        }
-        /* 表單控件維持視覺比例，但實際字級足夠大避免 zoom */
-        .form-control-sm {
-            font-size: 16px !important;
-            line-height: 1.4;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-        }
-        /* 地雷區：input + label */
-        .chip-checkbox:checked + label {
-            background-color: #f3e8ff;
-            border-color: #8b5cf6;
-            color: #6d28d9;
-            font-weight: 600;
-        }
-        /* 可約時間／飲食喜好：label 包住 input + span */
-        label:has(> .chip-checkbox:checked) > span {
-            background-color: #f3e8ff !important;
-            border-color: #8b5cf6 !important;
-            color: #6d28d9 !important;
-            font-weight: 600;
-        }
-        /* 自訂聊天室捲軸 */
-        #chat-messages::-webkit-scrollbar {
-            width: 5px;
-        }
-        #chat-messages::-webkit-scrollbar-thumb {
-            background-color: #cbd5e1;
-            border-radius: 9999px;
-        }
-        /* 聊天室在手機用動態高度，減少鍵盤彈出時移位 */
-        #chatroom-view {
-            height: min(580px, calc(100dvh - 140px));
-        }
-        /* 安全區（瀏海 / 底部手勢條） */
-        .safe-pad {
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>粵語資源追蹤</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="粵語資源">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --fg: #14161a;
+    --mut: #6b7280;
+    --acc: #f5a300;
+    --acc2: #3b82f6;
+    --bd: #e5e7eb;
+    --ok: #16a34a;
+    --off: #9ca3af;
+    --danger: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #1a1d23;
+      --fg: #eceef1;
+      --mut: #9aa3b0;
+      --bd: #2a2e36;
+      --off: #6b7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    min-height: 100dvh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--bd);
+  }
+  h1 { font-size: 18px; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.02em; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button, select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--card);
+    color: var(--fg);
+    cursor: pointer;
+    font: inherit;
+  }
+  button.pri { background: var(--acc); border-color: var(--acc); color: #111; font-weight: 600; }
+  button.ghost { background: transparent; }
+  .meta { color: var(--mut); font-size: 12px; margin-top: 6px; }
+  main { padding: 16px; max-width: 960px; margin: 0 auto; }
+
+  /* Dashboard cards */
+  .dash { display: grid; gap: 14px; }
+  .scraper-card {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+  }
+  .scraper-card .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .scraper-card h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .badge.on { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+  .badge.off { background: color-mix(in srgb, var(--off) 22%, transparent); color: var(--off); }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--mut);
+  }
+  .stats strong { color: var(--fg); font-weight: 600; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--mut);
+  }
+  .toggle {
+    position: relative;
+    width: 44px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle span {
+    position: absolute; inset: 0;
+    background: var(--off);
+    border-radius: 999px;
+    transition: .2s;
+  }
+  .toggle span::before {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    left: 3px; top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: .2s;
+  }
+  .toggle input:checked + span { background: var(--ok); }
+  .toggle input:checked + span::before { transform: translateX(18px); }
+
+  /* Item list view */
+  .view-list { display: none; }
+  body.show-list .view-dash { display: none; }
+  body.show-list .view-list { display: block; }
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .list-header h2 { margin: 0; font-size: 16px; }
+  .search {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--card);
+    color: var(--fg);
+    font: inherit;
+    margin-bottom: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  a.item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  a.item .wrap { position: relative; background: var(--bd); }
+  a.item img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+  }
+  a.item .rank {
+    position: absolute; top: 6px; left: 6px;
+    background: rgba(0,0,0,.7); color: #fff;
+    border-radius: 6px; padding: 0 6px; font-size: 12px;
+  }
+  a.item .title {
+    display: block;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .empty {
+    text-align: center;
+    color: var(--mut);
+    padding: 48px 16px;
+  }
+
+  /* Dialog */
+  dialog {
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--fg);
+    max-width: 520px;
+    width: 92vw;
+    padding: 18px;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog h3 { margin: 0 0 8px; font-size: 16px; }
+  dialog p { margin: 0 0 12px; font-size: 13px; color: var(--mut); }
+  textarea {
+    width: 100%;
+    height: 140px;
+    font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+  .ios-tip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--acc2) 12%, transparent);
+    color: var(--fg);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .watch-panel {
+    border-top: 1px solid var(--bd);
+    padding-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .watch-title { font-size: 13px; font-weight: 600; color: var(--fg); }
+  .watch-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .watch-kw { font-weight: 600; flex: 1; min-width: 80px; }
+  .watch-price { color: var(--mut); font-size: 12px; }
+  .watch-cat {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--acc2) 14%, transparent);
+    color: var(--fg);
+  }
+  .watch-form select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    max-width: 140px;
+  }
+  .watch-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .watch-form input[type=text],
+  .watch-form input[type=number] {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  .watch-form input[type=text] { flex: 1; min-width: 120px; }
+  .watch-form input[type=number] { width: 96px; }
+  .price-tag {
+    display: block;
+    font-weight: 600;
+    color: var(--acc2);
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+</style>
 </head>
-<body class="flex items-center justify-center p-3 sm:p-6 text-slate-800 safe-pad">
+<body>
+<header>
+  <h1>📺 粵語資源追蹤</h1>
+  <div class="row">
+    <button id="push" class="pri">開啟通知</button>
+    <button id="reload">重新整理</button>
+  </div>
+  <div class="meta" id="meta">載入中…</div>
+</header>
 
-    <div class="w-full max-w-xl">
-        <!-- 品牌 Logo 區塊 -->
-        <div class="text-center mb-4">
-            <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-500 to-violet-600 text-white shadow-lg shadow-pink-500/30 mb-1.5">
-                <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </div>
-            <h1 class="text-xl sm:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-violet-600">
-                BlindBox Match
-            </h1>
-            <p class="text-xs text-slate-500 mt-0.5">AI 靈魂契合度分析 · 拆開你的專屬緣分盲盒</p>
-            <button type="button" id="pwa-install-btn" onclick="installPWA()"
-                class="hidden mt-2 mx-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-violet-700 border border-violet-200 text-xs font-semibold shadow-sm transition-all">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>安裝 BlindBox 到手機桌面</span>
-            </button>
-        </div>
+<main>
+  <!-- Dashboard -->
+  <section class="view-dash">
+    <div class="dash" id="dash"></div>
+    <p class="meta" style="margin-top:16px">
+      開關與頻率寫入 Supabase <code>scraper_config</code>；Actions 每小時檢查，依 enabled / freq / last_run_at 決定是否真正爬取。
+    </p>
+  </section>
 
-        <!-- 訊息提示框 -->
-        <div id="toast-box" class="hidden mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium flex items-start gap-2.5 transition-all duration-300 shadow-sm">
-            <i id="toast-icon" data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
-            <span id="toast-message" class="leading-relaxed"></span>
-        </div>
-
-        <!-- ==================== 1. 未登入：註冊 / 登入主卡片 ==================== -->
-        <div id="auth-card" class="glass-card rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/60">
-            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100/80 rounded-xl mb-6">
-                <button type="button" id="tab-register" onclick="switchTab('register')" class="py-2 text-sm font-semibold rounded-lg bg-white text-violet-600 shadow-sm transition-all">
-                    加入盲盒 (註冊)
-                </button>
-                <button type="button" id="tab-login" onclick="switchTab('login')" class="py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all">
-                    會員登入
-                </button>
-            </div>
-
-            <!-- 4 步驟註冊表單 -->
-            <form id="register-form" novalidate>
-                <div class="mb-5">
-                    <div class="flex justify-between text-[11px] sm:text-xs font-semibold text-slate-500 mb-2">
-                        <span id="step-label-1" class="text-violet-600">1. 帳號取向</span>
-                        <span id="step-label-2">2. 地區與可約時間</span>
-                        <span id="step-label-3">3. 靈魂三觀</span>
-                        <span id="step-label-4">4. 認證（可略過）</span>
-                    </div>
-                    <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="bg-gradient-to-r from-pink-500 to-violet-600 h-full w-1/4 transition-all duration-300"></div>
-                    </div>
-                </div>
-
-                <!-- 【步驟 1：帳號、性別、性取向、年齡】 -->
-                <div id="step-1" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">電子郵件 Email *</label>
-                            <input type="email" id="reg-email" required placeholder="your@email.com"
-                                class="w-full px-3.5 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">設定密碼 * (至少6位)</label>
-                            <input type="password" id="reg-password" required minlength="6" placeholder="••••••••"
-                                class="w-full px-3.5 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">你的暱稱 *</label>
-                            <input type="text" id="reg-nickname" required placeholder="例如：阿軒 / Chloe"
-                                class="w-full px-3.5 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">出生年份 *</label>
-                            <select id="reg-birth-year" required
-                                class="w-full px-3 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">你的性別 *</label>
-                            <select id="reg-gender" required
-                                class="w-full px-3 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                                <option value="" disabled selected>請選擇</option>
-                                <option value="男">男 🙋🏻‍♂️</option>
-                                <option value="女">女 🙋🏻‍♀️</option>
-                                <option value="非二元性別">非二元性別 🌈</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">性取向 *</label>
-                            <select id="reg-orientation" required
-                                class="w-full px-3 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                                <option value="異性戀" selected>異性戀</option>
-                            </select>
-                            <p class="text-[10px] text-slate-400 mt-1">暫時只開放異性戀配對</p>
-                        </div>
-                    </div>
-                    <input type="text" id="reg-orientation-other" placeholder="請輸入你的性取向..."
-                        class="hidden w-full px-3.5 py-2 bg-violet-50/70 border border-violet-200 rounded-xl text-sm focus:outline-none">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">你想認識什麼性別？ *</label>
-                            <select id="reg-looking-for" required
-                                class="w-full px-3 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                                <option value="女">女生</option>
-                                <option value="男">男生</option>
-                            </select>
-                            <p class="text-[10px] text-slate-400 mt-1">會跟你的性別自動預設為相反</p>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">期望對象年齡範圍 *</label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" id="reg-age-min" min="18" max="80" value="20" required
-                                    class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-sm text-center">
-                                <span class="text-slate-400 text-xs">至</span>
-                                <input type="number" id="reg-age-max" min="18" max="80" value="35" required
-                                    class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-sm text-center">
-                                <span class="text-slate-500 text-xs shrink-0">歲</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="nextStep(2)"
-                        class="w-full py-3 px-4 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-4">
-                        <span>下一步：地區與聯絡偏好</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <!-- 【步驟 2：居住地區、交友目的、MBTI、私密社交聯絡方式】 -->
-                <div id="step-2" class="space-y-4 hidden">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">居住地區 *</label>
-                            <select id="reg-district" required onchange="toggleOtherInput('reg-district', 'reg-district-other')"
-                                class="w-full px-3 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                                <option value="" disabled selected>請選擇地區</option>
-                                <optgroup label="香港島">
-                                    <option value="中西區">中西區</option>
-                                    <option value="灣仔區">灣仔區</option>
-                                    <option value="東區">東區</option>
-                                    <option value="南區">南區</option>
-                                </optgroup>
-                                <optgroup label="九龍">
-                                    <option value="油尖旺區">油尖旺區</option>
-                                    <option value="深水埗區">深水埗區</option>
-                                    <option value="九龍城區">九龍城區</option>
-                                    <option value="黃大仙區">黃大仙區</option>
-                                    <option value="觀塘區">觀塘區</option>
-                                </optgroup>
-                                <optgroup label="新界及離島">
-                                    <option value="葵青區">葵青區</option>
-                                    <option value="荃灣區">荃灣區</option>
-                                    <option value="屯門區">屯門區</option>
-                                    <option value="元朗區">元朗區</option>
-                                    <option value="北區">北區</option>
-                                    <option value="大埔區">大埔區</option>
-                                    <option value="沙田區">沙田區</option>
-                                    <option value="西貢區 (含將軍澳)">西貢區 (含將軍澳)</option>
-                                    <option value="離島區 (東涌/長洲/南丫島等)">離島區 (東涌/長洲/南丫島等)</option>
-                                </optgroup>
-                                <option value="other">其他地區 / 海外 (自行輸入)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">MBTI 16型人格 *</label>
-                            <select id="reg-mbti" required
-                                class="w-full px-3 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                                <option value="" disabled selected>選擇你的 MBTI</option>
-                                <optgroup label="分析家 (NT)">
-                                    <option value="INTJ">INTJ 建築師</option>
-                                    <option value="INTP">INTP 邏輯學家</option>
-                                    <option value="ENTJ">ENTJ 指揮官</option>
-                                    <option value="ENTP">ENTP 辯論家</option>
-                                </optgroup>
-                                <optgroup label="外交家 (NF)">
-                                    <option value="INFJ">INFJ 提倡者</option>
-                                    <option value="INFP">INFP 調停者</option>
-                                    <option value="ENFJ">ENFJ 主人公</option>
-                                    <option value="ENFP">ENFP 競選者</option>
-                                </optgroup>
-                                <optgroup label="守護者 (SJ)">
-                                    <option value="ISTJ">ISTJ 物流師</option>
-                                    <option value="ISFJ">ISFJ 守衛者</option>
-                                    <option value="ESTJ">ESTJ 總經理</option>
-                                    <option value="ESFJ">ESFJ 執政官</option>
-                                </optgroup>
-                                <optgroup label="探險家 (SP)">
-                                    <option value="ISTP">ISTP 鑑賞家</option>
-                                    <option value="ISFP">ISFP 探險家</option>
-                                    <option value="ESTP">ESTP 企業家</option>
-                                    <option value="ESFP">ESFP 表演者</option>
-                                </optgroup>
-                                <option value="未測過 / 唔記得">🤷‍♂️ 未測過 / 唔記得</option>
-                            </select>
-                        </div>
-                    </div>
-                    <input type="text" id="reg-district-other" placeholder="請輸入你的居住地區..."
-                        class="hidden w-full px-3.5 py-2 bg-violet-50/70 border border-violet-200 rounded-xl text-sm focus:outline-none">
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">交友目的 * (AI 配對核心權重)</label>
-                        <select id="reg-purpose" required onchange="toggleOtherInput('reg-purpose', 'reg-purpose-other')"
-                            class="w-full px-3.5 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                            <option value="" disabled selected>你希望在盲盒遇見什麼關係？</option>
-                            <option value="尋找長期穩定交往（以結婚為前提）">💍 尋找長期穩定交往（以結婚為前提）</option>
-                            <option value="尋找飯友 / 散步友 / 運動夥伴">🍜 尋找飯友 / 散步友 / 運動夥伴</option>
-                            <option value="尋找傾訴心事的朋友（Soulmate）">🌙 尋找傾訴心事的朋友（Soulmate）</option>
-                            <option value="純粹得個吉 / 擴闊社交圈子">🎲 純粹得個吉 / 擴闊社交圈子</option>
-                            <option value="other">✏️ 其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="reg-purpose-other" placeholder="請描述你的交友目的..."
-                            class="hidden mt-2 w-full px-3.5 py-2 bg-violet-50/70 border border-violet-200 rounded-xl text-sm focus:outline-none">
-                    </div>
-
-                    <!-- 私密社交聯絡方式設定 (雙方同意才解鎖) -->
-                    <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                                <i data-lucide="shield-alert" class="w-4 h-4 text-violet-600"></i>
-                                <span>預留社交聯絡方式 *</span>
-                            </label>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 font-semibold">🔒 預設保密</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2">
-                            <select id="reg-contact-platform" required
-                                class="col-span-1 px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                                <option value="Instagram">Instagram</option>
-                                <option value="Telegram">Telegram</option>
-                                <option value="WhatsApp">WhatsApp</option>
-                                <option value="Signal">Signal</option>
-                            </select>
-                            <input type="text" id="reg-contact-handle" required placeholder="輸入 IG ID / TG / 電話..."
-                                class="col-span-2 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                        </div>
-                        <p class="text-[11px] text-slate-500 leading-relaxed">
-                            聯絡方式會保密。成功盲約並雙方確認後，系統先提供餐廳同時間；正式見面安排會再通知。
-                        </p>
-                    </div>
-
-                    <div class="bg-violet-50/80 border border-violet-200/80 rounded-2xl p-3.5 space-y-2">
-                        <label class="text-xs font-bold text-violet-900 flex items-center gap-1.5">
-                            <i data-lucide="calendar-clock" class="w-4 h-4"></i>
-                            <span>你可約的時間 *（可多選，配對核心條件）</span>
-                        </label>
-                        <p class="text-[11px] text-violet-700/80">系統只會配對時間有重疊的對象，並建議餐廳與時段。</p>
-                        <div id="reg-availability-chips" class="flex flex-wrap gap-2">
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="平日午膳"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">平日午膳</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="平日晚上"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">平日晚上</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="週五夜晚"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週五夜晚</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="週六下午"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週六下午</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="週六晚上"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週六晚上</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="週日brunch"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週日 brunch</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-avail-cb" value="週日晚上"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週日晚上</span></label>
-                        </div>
-                    </div>
-
-                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3.5 space-y-2">
-                        <label class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                            <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
-                            <span>飲食喜好 *（可多選，配對同餐廳參考）</span>
-                        </label>
-                        <p class="text-[11px] text-amber-800/80">系統會優先配對有共同喜好嘅對象，並建議對應類型餐廳。</p>
-                        <div id="reg-food-chips" class="flex flex-wrap gap-2">
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="港式茶記"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">港式茶記</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="Cafe"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">Cafe / 咖啡</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="日式"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">日式</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="韓式"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">韓式</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="西餐"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">西餐</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="火鍋"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">火鍋</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="粉麵米線"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">粉麵／米線</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="川湘菜"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">川湘菜</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="街頭小食"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">街頭小食</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="素食友善"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">素食友善</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox reg-food-cb" value="甜品"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">甜品</span></label>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-3 mt-4">
-                        <button type="button" onclick="prevStep(1)"
-                            class="w-1/3 py-3 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl transition-all text-sm">
-                            上一步
-                        </button>
-                        <button type="button" onclick="nextStep(3)"
-                            class="w-2/3 py-3 px-4 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
-                            <span>下一步：靈魂三觀與地雷</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 【步驟 3：愛情三觀快問快答 + 地雷區 + 盲盒紙條】 -->
-                <div id="step-3" class="space-y-4 hidden">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">1. 金錢觀：拍拖洗費應該點計？ *</label>
-                        <select id="reg-money" required onchange="toggleOtherInput('reg-money', 'reg-money-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                            <option value="絕對AA制，財政獨立最舒服">絕對 AA 制，財政獨立最舒服</option>
-                            <option value="輪流請客（你請食飯我請睇戲）">輪流請客（你請食飯我請睇戲）</option>
-                            <option value="男方或收入高者付多啲">男方或收入高者付多啲</option>
-                            <option value="建立共同拍拖基金">建立共同拍拖基金</option>
-                            <option value="other">其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="reg-money-other" placeholder="寫下你的拍拖金錢觀..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">2. 生活態度：放假最鍾意點過？ *</label>
-                        <select id="reg-lifestyle" required onchange="toggleOtherInput('reg-lifestyle', 'reg-lifestyle-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                            <option value="標準宅家派，鍾意留喺屋企煲劇打機抖下">標準宅家派，鍾意留喺屋企煲劇打機抖下</option>
-                            <option value="陽光戶外派，鍾意行山、露營、做運動">陽光戶外派，鍾意行山、露營、做運動</option>
-                            <option value="文青探索派，鍾意去 Cafe 打卡、睇展覽、逛市集">文青探索派，鍾意去 Cafe 打卡、睇展覽、逛市集</option>
-                            <option value="動靜皆宜，視乎心情同身邊個位係邊個">動靜皆宜，視乎心情同身邊個位係邊個</option>
-                            <option value="other">其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="reg-lifestyle-other" placeholder="寫下你的放假日常..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">3. 未來藍圖：對喺香港置業 / 移民有咩睇法？ *</label>
-                        <select id="reg-future" required onchange="toggleOtherInput('reg-future', 'reg-future-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                            <option value="打算留港發展，有計劃一齊努力置業">打算留港發展，有計劃一齊努力置業</option>
-                            <option value="留港生活，但覺得租樓更自由唔一定要買樓">留港生活，但覺得租樓更自由唔一定要買樓</option>
-                            <option value="有計劃將來移民去外國生活">有計劃將來移民去外國生活</option>
-                            <option value="隨遇而安，活在當下最緊要">隨遇而安，活在當下最緊要</option>
-                            <option value="other">其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="reg-future-other" placeholder="寫下你的未來規劃..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">4. 地雷區 (可多選)：絕對不能接受對方有咩行為？</label>
-                        <div class="flex flex-wrap gap-2">
-                            <div>
-                                <input type="checkbox" id="db-smoke" value="食煙/電子煙" class="hidden chip-checkbox reg-db-checkbox">
-                                <label for="db-smoke" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">🚬 食煙/電子煙</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="db-late" value="慣性遲到/無交帶" class="hidden chip-checkbox reg-db-checkbox">
-                                <label for="db-late" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">⏰ 慣性遲到</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="db-clingy" value="太黐身/無私人空間" class="hidden chip-checkbox reg-db-checkbox">
-                                <label for="db-clingy" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">⛓️ 太黐身</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="db-ghost" value="冷暴力/玩失蹤" class="hidden chip-checkbox reg-db-checkbox">
-                                <label for="db-ghost" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">👻 冷暴力/失蹤</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="db-politics" value="政治立場極端" class="hidden chip-checkbox reg-db-checkbox">
-                                <label for="db-politics" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">🗣️ 立場極端</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="db-rude" value="對服務員無禮貌" class="hidden chip-checkbox reg-db-checkbox">
-                                <label for="db-rude" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">😤 對侍應無禮</label>
-                            </div>
-                        </div>
-                        <input type="text" id="db-other-text" placeholder="其他地雷區 (選填，例如：唔鍾意小動物、沉迷賭博...)"
-                            class="mt-2 w-full px-3 py-1.5 bg-white/90 border border-slate-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">5. 盲盒紙條 (給有緣人的第一句話) *</label>
-                        <textarea id="reg-bio" rows="2" required maxlength="150" placeholder="寫下你的興趣、最近迷上的事物，或想對有緣人說的話..."
-                            class="w-full px-3.5 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50 resize-none"></textarea>
-                    </div>
-
-                    <div class="flex gap-3 mt-4">
-                        <button type="button" onclick="prevStep(2)"
-                            class="w-1/3 py-3 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl transition-all text-sm">
-                            上一步
-                        </button>
-                        <button type="button" onclick="nextStep(4)"
-                            class="w-2/3 py-3 px-4 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
-                            <span>下一步：真人活體認證</span>
-                            <i data-lucide="camera" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 【步驟 4：AI 活體自拍與真人姿勢認證】 -->
-                <div id="step-4" class="space-y-4 hidden">
-                    <div class="bg-violet-50/90 border border-violet-200 rounded-2xl p-4 text-center">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold mb-2">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                            <span>隨機防偽姿勢挑戰</span>
-                        </div>
-                        <p id="challenge-text" class="text-base sm:text-lg font-bold text-slate-800 my-1">
-                            ✌️ 請對鏡頭比出「勝利 V 字手勢」
-                        </p>
-                        <button type="button" onclick="generateNewChallenge()" class="text-xs text-violet-600 hover:text-violet-800 underline font-medium mt-1">
-                            換一個動作指令 🔄
-                        </button>
-                    </div>
-
-                    <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-violet-500/80 bg-slate-900 shadow-inner flex items-center justify-center">
-                        <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1] hidden"></video>
-                        <img id="selfie-preview" alt="自拍預覽" class="w-full h-full object-cover hidden">
-                        <div id="camera-placeholder" class="text-center p-4 text-slate-300">
-                            <i data-lucide="scan-face" class="w-12 h-12 mx-auto mb-2 text-violet-400"></i>
-                            <p class="text-xs leading-relaxed">僅支援即時鏡頭拍攝<br>嚴禁上傳舊相或網圖</p>
-                        </div>
-                    </div>
-
-                    <canvas id="selfie-canvas" class="hidden"></canvas>
-
-                    <div class="flex justify-center gap-3">
-                        <button type="button" id="start-cam-btn" onclick="startCamera()"
-                            class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold rounded-xl shadow flex items-center gap-2 transition-all">
-                            <i data-lucide="video" class="w-4 h-4"></i>
-                            <span>開啟前置鏡頭</span>
-                        </button>
-                        <button type="button" id="snap-btn" onclick="takeSelfie()"
-                            class="hidden px-6 py-2.5 bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-pink-500/30 flex items-center gap-2 transition-all">
-                            <i data-lucide="aperture" class="w-4 h-4"></i>
-                            <span>立即拍攝認證照</span>
-                        </button>
-                        <button type="button" id="retake-btn" onclick="retakeSelfie()"
-                            class="hidden px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl flex items-center gap-2 transition-all">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                            <span>重新拍攝</span>
-                        </button>
-                    </div>
-
-                    <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-3 flex items-start gap-2.5 text-[11px] sm:text-xs text-emerald-800">
-                        <i data-lucide="lock" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                        <p class="leading-relaxed">
-                            <strong>100% 盲盒私隱保護：</strong>此自拍<strong>絕對不會公開</strong>給任何會員觀看，僅供 AI 活體核實真人身份，審核完成後系統將自動加密銷毀原圖。
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col gap-2 mt-4">
-                        <div class="flex gap-3">
-                            <button type="button" onclick="prevStep(3)"
-                                class="w-1/3 py-3 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl transition-all text-sm">
-                                上一步
-                            </button>
-                            <button type="submit" id="reg-btn"
-                                class="w-2/3 py-3 px-4 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow-lg shadow-violet-500/30 transition-all flex items-center justify-center gap-2 text-sm">
-                                <span>完成並加入盲盒</span>
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <button type="button" id="reg-skip-selfie-btn"
-                            class="w-full py-2 text-xs text-slate-500 hover:text-violet-600 underline font-medium">
-                            暫時略過鏡頭認證（日後可用註冊費／真人認證升級）
-                        </button>
-                        <p class="text-[10px] text-slate-400 text-center">Demo 階段：鏡頭認證可選。正式版擬以註冊費完成真人驗證。</p>
-                    </div>
-                </div>
-            </form>
-
-            <!-- 登入表單 -->
-            <form id="login-form" class="space-y-4 hidden">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">電子郵件 Email</label>
-                    <input type="email" id="login-email" required placeholder="your@email.com"
-                        class="w-full px-4 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">密碼</label>
-                    <input type="password" id="login-password" required placeholder="••••••••"
-                        class="w-full px-4 py-2.5 bg-white/90 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                </div>
-                <button type="submit" id="login-btn"
-                    class="w-full py-3 px-4 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
-                    <span>登入進入盲盒大廳</span>
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                </button>
-            </form>
-        </div>
-
-        <!-- ==================== 2. 已登入：主控制台 (盲盒抽獎與聊天室 / 我的檔案) ==================== -->
-        <div id="dashboard-container" class="hidden space-y-4">
-            <!-- 頂部功能導覽列 -->
-            <div class="glass-card rounded-2xl p-1.5 grid grid-cols-2 gap-1.5 shadow-sm">
-                <button type="button" id="nav-box-btn" onclick="switchDashboardTab('box')"
-                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="gift" class="w-4 h-4"></i>
-                    <span>拆盲盒 & 盲約</span>
-                    <span id="match-count-badge" class="hidden px-1.5 py-0.5 text-[10px] bg-white/25 rounded-full">0</span>
-                </button>
-                <button type="button" id="nav-profile-btn" onclick="switchDashboardTab('profile')"
-                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-white/60 flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="user-circle" class="w-4 h-4"></i>
-                    <span>我的靈魂檔案</span>
-                </button>
-            </div>
-
-            <!-- 【分頁一：拆盲盒大廳 & 即時匿名聊天室】 -->
-            <div id="tab-box-panel" class="glass-card rounded-3xl p-5 sm:p-6 shadow-xl shadow-slate-200/60">
-                
-                <!-- 視圖 A：盲盒大廳（抽盲盒 + 配對列表） -->
-                <div id="box-lobby-view" class="space-y-5">
-                    <!-- 抽盲盒主視覺卡片 -->
-                    <div class="bg-gradient-to-br from-violet-600 via-purple-600 to-pink-500 rounded-2xl p-5 text-white text-center shadow-lg relative overflow-hidden">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-semibold mb-2">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            <span>AI 靈魂契合演算法已就緒</span>
-                        </div>
-                        <h2 class="text-lg sm:text-xl font-bold mb-1">拆開緣分盲盒 · 約出見面</h2>
-                        <p class="text-xs text-white/85 mb-2">配對條件：性別、年齡、可約時間重疊、共同飲食喜好（不重複對象）</p>
-                        <p id="draw-slot-hint" class="text-[11px] text-white/90 mb-4 font-medium">同時只得 1 個活躍盲盒 · 完成或結束後先可以再拆</p>
-                        <button type="button" id="draw-box-btn" onclick="drawBlindBox()"
-                            class="w-full sm:w-auto px-6 py-3 bg-white text-violet-700 hover:bg-violet-50 font-bold rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed">
-                            <i data-lucide="package-open" class="w-4 h-4 text-pink-500"></i>
-                            <span id="draw-box-btn-label">立即拆開一個緣分盲盒</span>
-                        </button>
-                    </div>
-
-                    <!-- 盲約提案列表（餐廳 + 時間 + 接受/拒絕） -->
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-                                <i data-lucide="utensils" class="w-4 h-4 text-pink-500"></i>
-                                <span>我的盲約提案</span>
-                            </h3>
-                            <button type="button" onclick="loadMyMatches()" class="text-xs text-violet-600 hover:underline flex items-center gap-1">
-                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                                <span>重新整理</span>
-                            </button>
-                        </div>
-                        <div id="matches-list" class="space-y-2.5">
-                            <!-- 動態載入配對卡片 -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 視圖 B：聊天室（保留 DOM 供日後啟用，目前流程不使用） -->
-                <div id="chatroom-view" class="hidden" aria-hidden="true" style="display:none !important">
-                    <!-- 聊天室頂部導覽與對方資訊 -->
-                    <div class="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-2.5 shrink-0 gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <button type="button" onclick="closeChatroom()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all shrink-0">
-                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                            </button>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span id="chat-partner-name" class="font-bold text-slate-800 text-sm sm:text-base">-</span>
-                                    <span id="chat-partner-mbti" class="text-[10px] px-2 py-0.5 rounded-md bg-violet-100 text-violet-700 font-bold">-</span>
-                                    <span id="chat-match-score" class="text-[10px] px-2 py-0.5 rounded-md bg-pink-100 text-pink-700 font-bold">契合度 -%</span>
-                                </div>
-                                <p id="chat-partner-meta" class="text-[11px] text-slate-500 mt-0.5 truncate">-</p>
-                            </div>
-                        </div>
-                        <button type="button" id="end-match-btn" onclick="endActiveMatch()"
-                            class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 text-[11px] font-semibold transition-all border border-transparent hover:border-red-200"
-                            title="結束此盲盒對話，騰出名額再拆新盲盒">
-                            結束對話
-                        </button>
-                    </div>
-
-                    <!-- 【核心功能】雙方同意一鍵交換社交聯絡方式橫幅 -->
-                    <div id="contact-exchange-banner" class="bg-gradient-to-r from-violet-50 to-pink-50 border border-violet-200/80 rounded-2xl p-3 mb-3 shrink-0">
-                        <!-- 狀態 1：尚未解鎖 (顯示同意按鈕與雙方狀態) -->
-                        <div id="exchange-pending-box" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                            <div class="text-xs">
-                                <div class="font-bold text-slate-800 flex items-center gap-1.5">
-                                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-violet-600"></i>
-                                    <span>交換社交聯絡方式 (IG / TG / WhatsApp)</span>
-                                </div>
-                                <p id="exchange-status-desc" class="text-[11px] text-slate-600 mt-0.5">
-                                    聊得投契？雙方同時按下同意後，系統將自動揭曉彼此的社交帳號！
-                                </p>
-                            </div>
-                            <button type="button" id="consent-exchange-btn" onclick="toggleContactConsent()"
-                                class="shrink-0 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5">
-                                <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
-                                <span id="consent-btn-text">我願意交換</span>
-                            </button>
-                        </div>
-
-                        <!-- 狀態 2：雙方已同意！揭曉對方的社交帳號 -->
-                        <div id="exchange-unlocked-box" class="hidden">
-                            <div class="flex items-center justify-between bg-white/90 border border-emerald-200 rounded-xl p-2.5">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                                        <i data-lucide="unlock" class="w-4 h-4"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[10px] font-bold text-emerald-600 block">🎉 雙方已同意交換！對方的聯絡方式：</span>
-                                        <span id="unlocked-partner-contact" class="text-xs sm:text-sm font-bold text-slate-800 select-all">-</span>
-                                    </div>
-                                </div>
-                                <button type="button" onclick="copyPartnerContact()"
-                                    class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-all flex items-center gap-1 shrink-0">
-                                    <i data-lucide="copy" class="w-3 h-3"></i>
-                                    <span>複製</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 聊天訊息滾動區 -->
-                    <div id="chat-messages" class="flex-1 overflow-y-auto space-y-2.5 p-2 bg-slate-50/70 rounded-2xl border border-slate-100 mb-2.5">
-                        <!-- 動態訊息泡泡 -->
-                    </div>
-
-                    <!-- AI 破冰話題快捷列 -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto pb-2 shrink-0">
-                        <span class="text-[10px] font-bold text-violet-600 shrink-0 flex items-center gap-1">
-                            <i data-lucide="sparkles" class="w-3 h-3"></i>AI 破冰：
-                        </span>
-                        <button type="button" onclick="useIcebreaker(this)" class="shrink-0 px-2.5 py-1 bg-white hover:bg-violet-50 border border-slate-200 rounded-full text-[11px] text-slate-600 transition-all">
-                            👋 哈囉！睇到我哋三觀好夾，平時放假最鍾意去邊？
-                        </button>
-                        <button type="button" onclick="useIcebreaker(this)" class="shrink-0 px-2.5 py-1 bg-white hover:bg-violet-50 border border-slate-200 rounded-full text-[11px] text-slate-600 transition-all">
-                            🍜 最近有無邊間餐廳好想試？
-                        </button>
-                    </div>
-
-                    <!-- 訊息輸入框 -->
-                    <form id="chat-send-form" class="flex gap-2 shrink-0">
-                        <input type="text" id="chat-input" required placeholder="輸入訊息開始匿名破冰..." autocomplete="off"
-                            class="flex-1 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50">
-                        <button type="submit" id="chat-send-btn"
-                            class="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow transition-all flex items-center justify-center">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- 【分頁二：我的靈魂盲盒檔案預覽與編輯】 -->
-            <div id="tab-profile-panel" class="glass-card rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/60 hidden">
-                <!-- 模式 A：檔案預覽檢視模式 -->
-                <div id="profile-view-mode">
-                    <div class="flex items-center justify-between mb-5">
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex flex-wrap items-center gap-2">
-                                <span>我的靈魂盲盒</span>
-                                <span id="prof-status-badge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">盲盒開啟中</span>
-                                <span id="prof-verify-badge" class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">⏳ 真人活體審核中</span>
-                            </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">AI 將根據以下檔案為你尋找最契合的靈魂</p>
-                        </div>
-                        <button type="button" onclick="enterEditMode()" class="px-3.5 py-2 bg-violet-100 hover:bg-violet-200 text-violet-700 font-semibold rounded-xl text-xs transition-all flex items-center gap-1.5 shrink-0">
-                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-                            <span>編輯資料</span>
-                        </button>
-                    </div>
-
-                    <div class="bg-white/90 rounded-2xl p-4 sm:p-5 space-y-3 border border-slate-100 mb-6 text-xs sm:text-sm">
-                        <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                            <div>
-                                <span id="prof-nickname" class="text-base font-bold text-violet-700">-</span>
-                                <span id="prof-age-gender" class="ml-2 text-slate-500 text-xs">-</span>
-                            </div>
-                            <span id="prof-mbti" class="px-2.5 py-1 bg-violet-100 text-violet-700 font-bold rounded-lg text-xs">-</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="bg-slate-50 p-2 rounded-lg">
-                                <span class="text-slate-400 block">居住地區</span>
-                                <span id="prof-district" class="font-semibold text-slate-700">-</span>
-                            </div>
-                            <div class="bg-slate-50 p-2 rounded-lg">
-                                <span class="text-slate-400 block">性取向 / 尋找對象</span>
-                                <span id="prof-orientation" class="font-semibold text-slate-700">-</span>
-                            </div>
-                        </div>
-
-                        <!-- 私密社交聯絡方式預覽 -->
-                        <div class="bg-violet-50/70 border border-violet-100 p-2.5 rounded-lg text-xs flex items-center justify-between">
-                            <div>
-                                <span class="text-violet-600 font-semibold block">🔒 預留社交聯絡方式 (僅雙方同意解鎖後可見)：</span>
-                                <span id="prof-contact" class="font-bold text-slate-800 mt-0.5 block">-</span>
-                            </div>
-                            <i data-lucide="lock" class="w-4 h-4 text-violet-400 shrink-0"></i>
-                        </div>
-
-                        <div class="bg-pink-50/60 p-2.5 rounded-lg text-xs">
-                            <span class="text-pink-500 font-semibold block mb-0.5">交友目的：</span>
-                            <span id="prof-purpose" class="text-slate-700 font-medium">-</span>
-                        </div>
-                        <div class="bg-violet-50/70 p-2.5 rounded-lg text-xs">
-                            <span class="text-violet-600 font-semibold block mb-0.5">可約時間：</span>
-                            <span id="prof-availability" class="text-slate-700 font-medium">-</span>
-                        </div>
-                        <div class="bg-amber-50/70 p-2.5 rounded-lg text-xs">
-                            <span class="text-amber-700 font-semibold block mb-0.5">飲食喜好：</span>
-                            <span id="prof-food" class="text-slate-700 font-medium">-</span>
-                        </div>
-
-                        <div class="space-y-1.5 text-xs pt-1">
-                            <p><span class="text-slate-400">💰 金錢觀：</span><span id="prof-money" class="text-slate-700">-</span></p>
-                            <p><span class="text-slate-400">🌿 生活態度：</span><span id="prof-lifestyle" class="text-slate-700">-</span></p>
-                            <p><span class="text-slate-400">🏡 未來藍圖：</span><span id="prof-future" class="text-slate-700">-</span></p>
-                        </div>
-
-                        <div class="pt-1">
-                            <span class="text-slate-400 text-xs block mb-1">💣 地雷區：</span>
-                            <div id="prof-dealbreakers" class="flex flex-wrap gap-1.5"></div>
-                        </div>
-
-                        <div class="pt-2 border-t border-slate-100">
-                            <span class="text-slate-400 text-xs block mb-1">💌 盲盒紙條：</span>
-                            <p id="prof-bio" class="text-slate-700 bg-slate-50 p-2.5 rounded-lg text-xs leading-relaxed">-</p>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-sm transition-all">
-                        登出並返回
-                    </button>
-                </div>
-
-                <!-- 模式 B：編輯個人資料表單模式 -->
-                <form id="profile-edit-form" class="hidden space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200/70 pb-3">
-                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i data-lucide="sliders" class="w-5 h-5 text-violet-600"></i>
-                            <span>編輯靈魂盲盒檔案</span>
-                        </h3>
-                        <button type="button" onclick="cancelEditMode()" class="text-xs text-slate-500 hover:text-slate-700 font-medium px-2 py-1">
-                            取消返回
-                        </button>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-violet-50/80 border border-violet-100 p-3 rounded-xl">
-                        <div>
-                            <span class="text-xs font-bold text-violet-900 block">投入交友盲盒池</span>
-                            <span class="text-[11px] text-violet-600">開啟後，系統才會將你推薦給其他契合對象</span>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="edit-in-box" class="sr-only peer" checked>
-                            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-violet-600"></div>
-                        </label>
-                    </div>
-
-                    <!-- 編輯私密社交聯絡方式 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-                        <label class="block text-xs font-bold text-slate-700">🔒 私密社交聯絡方式 (雙方同意解鎖後才顯示) *</label>
-                        <div class="grid grid-cols-3 gap-2">
-                            <select id="edit-contact-platform" required
-                                class="col-span-1 px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none">
-                                <option value="Instagram">Instagram</option>
-                                <option value="Telegram">Telegram</option>
-                                <option value="WhatsApp">WhatsApp</option>
-                                <option value="Signal">Signal</option>
-                            </select>
-                            <input type="text" id="edit-contact-handle" required placeholder="輸入 IG ID / TG / 電話..."
-                                class="col-span-2 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">你的暱稱 *</label>
-                            <input type="text" id="edit-nickname" required
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">出生年份 *</label>
-                            <select id="edit-birth-year" required
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">你的性別 *</label>
-                            <select id="edit-gender" required
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                                <option value="男">男 🙋🏻‍♂️</option>
-                                <option value="女">女 🙋🏻‍♀️</option>
-                                <option value="非二元性別">非二元性別 🌈</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">性取向 *</label>
-                            <select id="edit-orientation" required
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                                <option value="異性戀" selected>異性戀</option>
-                            </select>
-                        </div>
-                    </div>
-                    <input type="text" id="edit-orientation-other" placeholder="請輸入你的性取向..."
-                        class="hidden w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">你想認識什麼性別？ *</label>
-                            <select id="edit-looking-for" required
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                                <option value="女">女生</option>
-                                <option value="男">男生</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">期望對象年齡範圍 *</label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" id="edit-age-min" min="18" max="80" required
-                                    class="w-full px-2 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm text-center">
-                                <span class="text-slate-400 text-xs">至</span>
-                                <input type="number" id="edit-age-max" min="18" max="80" required
-                                    class="w-full px-2 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm text-center">
-                                <span class="text-slate-500 text-xs shrink-0">歲</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">居住地區 *</label>
-                        <select id="edit-district" required onchange="toggleOtherInput('edit-district', 'edit-district-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                            <optgroup label="香港島">
-                                <option value="中西區">中西區</option>
-                                <option value="灣仔區">灣仔區</option>
-                                <option value="東區">東區</option>
-                                <option value="南區">南區</option>
-                            </optgroup>
-                            <optgroup label="九龍">
-                                <option value="油尖旺區">油尖旺區</option>
-                                <option value="深水埗區">深水埗區</option>
-                                <option value="九龍城區">九龍城區</option>
-                                <option value="黃大仙區">黃大仙區</option>
-                                <option value="觀塘區">觀塘區</option>
-                            </optgroup>
-                            <optgroup label="新界及離島">
-                                <option value="葵青區">葵青區</option>
-                                <option value="荃灣區">荃灣區</option>
-                                <option value="屯門區">屯門區</option>
-                                <option value="元朗區">元朗區</option>
-                                <option value="北區">北區</option>
-                                <option value="大埔區">大埔區</option>
-                                <option value="沙田區">沙田區</option>
-                                <option value="西貢區 (含將軍澳)">西貢區 (含將軍澳)</option>
-                                <option value="離島區 (東涌/長洲/南丫島等)">離島區 (東涌/長洲/南丫島等)</option>
-                            </optgroup>
-                            <option value="other">其他地區 / 海外 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="edit-district-other" placeholder="請輸入你的居住地區..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">交友目的 *</label>
-                            <select id="edit-purpose" required onchange="toggleOtherInput('edit-purpose', 'edit-purpose-other')"
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                                <option value="尋找長期穩定交往（以結婚為前提）">💍 尋找長期穩定交往（以結婚為前提）</option>
-                                <option value="尋找飯友 / 散步友 / 運動夥伴">🍜 尋找飯友 / 散步友 / 運動夥伴</option>
-                                <option value="尋找傾訴心事的朋友（Soulmate）">🌙 尋找傾訴心事的朋友（Soulmate）</option>
-                                <option value="純粹得個吉 / 擴闊社交圈子">🎲 純粹得個吉 / 擴闊社交圈子</option>
-                                <option value="other">✏️ 其他 (自行輸入)</option>
-                            </select>
-                            <input type="text" id="edit-purpose-other" placeholder="請描述你的交友目的..."
-                                class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">MBTI 16型人格 *</label>
-                            <select id="edit-mbti" required
-                                class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                                <optgroup label="分析家 (NT)">
-                                    <option value="INTJ">INTJ 建築師</option>
-                                    <option value="INTP">INTP 邏輯學家</option>
-                                    <option value="ENTJ">ENTJ 指揮官</option>
-                                    <option value="ENTP">ENTP 辯論家</option>
-                                </optgroup>
-                                <optgroup label="外交家 (NF)">
-                                    <option value="INFJ">INFJ 提倡者</option>
-                                    <option value="INFP">INFP 調停者</option>
-                                    <option value="ENFJ">ENFJ 主人公</option>
-                                    <option value="ENFP">ENFP 競選者</option>
-                                </optgroup>
-                                <optgroup label="守護者 (SJ)">
-                                    <option value="ISTJ">ISTJ 物流師</option>
-                                    <option value="ISFJ">ISFJ 守衛者</option>
-                                    <option value="ESTJ">ESTJ 總經理</option>
-                                    <option value="ESFJ">ESFJ 執政官</option>
-                                </optgroup>
-                                <optgroup label="探險家 (SP)">
-                                    <option value="ISTP">ISTP 鑑賞家</option>
-                                    <option value="ISFP">ISFP 探險家</option>
-                                    <option value="ESTP">ESTP 企業家</option>
-                                    <option value="ESFP">ESFP 表演者</option>
-                                </optgroup>
-                                <option value="未測過 / 唔記得">🤷‍♂️ 未測過 / 唔記得</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">金錢觀 *</label>
-                        <select id="edit-money" required onchange="toggleOtherInput('edit-money', 'edit-money-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                            <option value="絕對AA制，財政獨立最舒服">絕對 AA 制，財政獨立最舒服</option>
-                            <option value="輪流請客（你請食飯我請睇戲）">輪流請客（你請食飯我請睇戲）</option>
-                            <option value="男方或收入高者付多啲">男方或收入高者付多啲</option>
-                            <option value="建立共同拍拖基金">建立共同拍拖基金</option>
-                            <option value="other">其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="edit-money-other" placeholder="寫下你的拍拖金錢觀..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">生活態度 *</label>
-                        <select id="edit-lifestyle" required onchange="toggleOtherInput('edit-lifestyle', 'edit-lifestyle-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                            <option value="標準宅家派，鍾意留喺屋企煲劇打機抖下">標準宅家派，鍾意留喺屋企煲劇打機抖下</option>
-                            <option value="陽光戶外派，鍾意行山、露營、做運動">陽光戶外派，鍾意行山、露營、做運動</option>
-                            <option value="文青探索派，鍾意去 Cafe 打卡、睇展覽、逛市集">文青探索派，鍾意去 Cafe 打卡、睇展覽、逛市集</option>
-                            <option value="動靜皆宜，視乎心情同身邊個位係邊個">動靜皆宜，視乎心情同身邊個位係邊個</option>
-                            <option value="other">其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="edit-lifestyle-other" placeholder="寫下你的放假日常..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">未來藍圖 *</label>
-                        <select id="edit-future" required onchange="toggleOtherInput('edit-future', 'edit-future-other')"
-                            class="w-full px-3 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none">
-                            <option value="打算留港發展，有計劃一齊努力置業">打算留港發展，有計劃一齊努力置業</option>
-                            <option value="留港生活，但覺得租樓更自由唔一定要買樓">留港生活，但覺得租樓更自由唔一定要買樓</option>
-                            <option value="有計劃將來移民去外國生活">有計劃將來移民去外國生活</option>
-                            <option value="隨遇而安，活在當下最緊要">隨遇而安，活在當下最緊要</option>
-                            <option value="other">其他 (自行輸入)</option>
-                        </select>
-                        <input type="text" id="edit-future-other" placeholder="寫下你的未來規劃..."
-                            class="hidden mt-1.5 w-full px-3 py-1.5 bg-violet-50/70 border border-violet-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">地雷區 (可多選)</label>
-                        <div class="flex flex-wrap gap-2">
-                            <div>
-                                <input type="checkbox" id="edit-db-smoke" value="食煙/電子煙" class="hidden chip-checkbox edit-db-checkbox">
-                                <label for="edit-db-smoke" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">🚬 食煙/電子煙</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="edit-db-late" value="慣性遲到/無交帶" class="hidden chip-checkbox edit-db-checkbox">
-                                <label for="edit-db-late" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">⏰ 慣性遲到</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="edit-db-clingy" value="太黐身/無私人空間" class="hidden chip-checkbox edit-db-checkbox">
-                                <label for="edit-db-clingy" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">⛓️ 太黐身</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="edit-db-ghost" value="冷暴力/玩失蹤" class="hidden chip-checkbox edit-db-checkbox">
-                                <label for="edit-db-ghost" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">👻 冷暴力/失蹤</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="edit-db-politics" value="政治立場極端" class="hidden chip-checkbox edit-db-checkbox">
-                                <label for="edit-db-politics" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">🗣️ 立場極端</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="edit-db-rude" value="對服務員無禮貌" class="hidden chip-checkbox edit-db-checkbox">
-                                <label for="edit-db-rude" class="cursor-pointer inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">😤 對侍應無禮</label>
-                            </div>
-                        </div>
-                        <input type="text" id="edit-db-other-text" placeholder="其他自訂地雷區 (多個可用逗號分隔)"
-                            class="mt-2 w-full px-3 py-1.5 bg-white/90 border border-slate-200 rounded-xl text-xs focus:outline-none">
-                    </div>
-
-                    <div>
-                        <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
-                            <label class="block text-xs font-semibold text-slate-600">可約時間 *（配對用）</label>
-                            <div class="flex gap-2 text-[11px]">
-                                <button type="button" onclick="setAllChips('.edit-avail-cb', true)" class="text-violet-700 font-semibold hover:underline">全選</button>
-                                <button type="button" onclick="setAllChips('.edit-avail-cb', false)" class="text-slate-500 font-semibold hover:underline">全不選</button>
-                            </div>
-                        </div>
-                        <div id="edit-availability-chips" class="flex flex-wrap gap-2">
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="平日午膳"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">平日午膳</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="平日晚上"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">平日晚上</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="週五夜晚"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週五夜晚</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="週六下午"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週六下午</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="週六晚上"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週六晚上</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="週日brunch"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週日 brunch</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-avail-cb" value="週日晚上"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">週日晚上</span></label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
-                            <label class="block text-xs font-semibold text-slate-600">飲食喜好 *（可多選）</label>
-                            <div class="flex gap-2 text-[11px]">
-                                <button type="button" onclick="setAllChips('.edit-food-cb', true)" class="text-amber-800 font-semibold hover:underline">全選</button>
-                                <button type="button" onclick="setAllChips('.edit-food-cb', false)" class="text-slate-500 font-semibold hover:underline">全不選</button>
-                            </div>
-                        </div>
-                        <div id="edit-food-chips" class="flex flex-wrap gap-2">
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="港式茶記"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">港式茶記</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="Cafe"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">Cafe / 咖啡</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="日式"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">日式</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="韓式"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">韓式</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="西餐"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">西餐</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="火鍋"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">火鍋</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="粉麵米線"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">粉麵／米線</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="川湘菜"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">川湘菜</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="街頭小食"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">街頭小食</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="素食友善"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">素食友善</span></label>
-                            <label class="cursor-pointer"><input type="checkbox" class="hidden chip-checkbox edit-food-cb" value="甜品"><span class="inline-block px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs text-slate-600 transition-all">甜品</span></label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">盲盒紙條 *</label>
-                        <textarea id="edit-bio" rows="2" required maxlength="150"
-                            class="w-full px-3.5 py-2 bg-white/90 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-                    </div>
-
-                    <div class="flex gap-3 pt-2">
-                        <button type="button" onclick="cancelEditMode()"
-                            class="w-1/3 py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-sm transition-all">
-                            取消
-                        </button>
-                        <button type="submit" id="save-profile-btn"
-                            class="w-2/3 py-2.5 px-4 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
-                            <i data-lucide="save" class="w-4 h-4"></i>
-                            <span>儲存更新</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+  <!-- List view -->
+  <section class="view-list">
+    <div class="list-header">
+      <h2 id="list-title">列表</h2>
+      <button id="back" class="ghost">← 返回</button>
     </div>
-
-    <script>
-        if (window.lucide) lucide.createIcons();
-
-        // 全域狀態變數
-        let currentUserProfile = null;
-        let myMatchesList = [];
-        let activeMatch = null;
-        let realtimeChannel = null;
-        let contactFetchToken = 0;  // 防止快速開關聊天室時 contact UI 競態
-
-        // 同時最多可持有的活躍盲盒配對數（防止無限洗牌）
-        const MAX_ACTIVE_MATCHES = 1;  // 同時只得 1 個活躍盲盒
-
-        // 公開檔案欄位：永遠唔攞 contact_handle / contact_platform / selfie_path 等敏感資料
-        // （對方聯絡方式只可以透過 RPC get_unlocked_contact 在雙方同意後取得）
-        const PUBLIC_PROFILE_COLS = [
-            'id', 'nickname', 'gender', 'birth_year', 'district', 'mbti',
-            'dating_purpose', 'looking_for', 'sexual_orientation',
-            'money_view', 'lifestyle_view', 'future_view',
-            'dealbreakers', 'bio', 'is_in_box', 'verification_status',
-            'availability', 'food_preferences'
-        ].join(',');
-
-        // 自己讀自己檔案時可以用較完整欄位（仍排除 selfie_path）
-        const OWN_PROFILE_COLS = PUBLIC_PROFILE_COLS + ',contact_platform,contact_handle,preferred_age_min,preferred_age_max';
-
-        function collectAvailability(prefix) {
-            const cls = prefix === 'edit' ? '.edit-avail-cb' : '.reg-avail-cb';
-            return Array.from(document.querySelectorAll(cls + ':checked')).map(cb => cb.value);
-        }
-
-        function setAvailabilityCheckboxes(prefix, values) {
-            const cls = prefix === 'edit' ? '.edit-avail-cb' : '.reg-avail-cb';
-            const set = new Set(values || []);
-            document.querySelectorAll(cls).forEach(cb => { cb.checked = set.has(cb.value); });
-        }
-
-        function collectFoodPrefs(prefix) {
-            const cls = prefix === 'edit' ? '.edit-food-cb' : '.reg-food-cb';
-            return Array.from(document.querySelectorAll(cls + ':checked')).map(cb => cb.value);
-        }
-
-        function setFoodPrefCheckboxes(prefix, values) {
-            const cls = prefix === 'edit' ? '.edit-food-cb' : '.reg-food-cb';
-            const set = new Set(values || []);
-            document.querySelectorAll(cls).forEach(cb => { cb.checked = set.has(cb.value); });
-        }
-
-        function setAllChips(selector, checked) {
-            document.querySelectorAll(selector).forEach(cb => { cb.checked = !!checked; });
-        }
-
-        /** 註冊：性別 → 預設想識相反性別；出生年 → 期望年齡 = 自己歲 −10 ~ 自己歲 */
-        function onRegGenderOrYearChange() {
-            const gender = document.getElementById('reg-gender')?.value;
-            const looking = document.getElementById('reg-looking-for');
-            if (looking && gender === '男') looking.value = '女';
-            else if (looking && gender === '女') looking.value = '男';
-
-            const by = parseInt(document.getElementById('reg-birth-year')?.value, 10);
-            if (Number.isFinite(by)) {
-                const age = new Date().getFullYear() - by;
-                const amin = document.getElementById('reg-age-min');
-                const amax = document.getElementById('reg-age-max');
-                if (amin && amax) {
-                    amin.value = Math.max(18, age - 10);
-                    amax.value = Math.min(80, Math.max(18, age));
-                }
-            }
-        }
-
-        function overlapSlots(a, b) {
-            const sa = new Set(a || []);
-            return (b || []).filter(x => sa.has(x));
-        }
-
-        /** 時段優先級：夜晚優先，冇先用中午／下午 */
-        function preferEveningSlots(slots) {
-            const list = slots || [];
-            const evening = list.filter(s => /晚|夜/.test(s));
-            if (evening.length) return evening;
-            return list;
-        }
-
-        function pickPreferredMeetingSlot(overlap) {
-            const preferred = preferEveningSlots(overlap);
-            // 在 preferred 內再按固定優先序
-            const order = ['平日晚上','週五夜晚','週六晚上','週日晚上','週六下午','週日brunch','平日午膳'];
-            for (const o of order) {
-                if (preferred.includes(o)) return o;
-            }
-            return preferred[0] || overlap[0];
-        }
-
-
-        /** 可約時段 → 建議見面鐘點（雙方可清楚知道幾點） */
-        const SLOT_CLOCK_MAP = {
-            '平日午膳': { clock: '12:30 pm', zh: '中午 12:30' },
-            '平日晚上': { clock: '7:00 pm', zh: '晚上 7:00' },
-            '週五夜晚': { clock: '8:00 pm', zh: '晚上 8:00' },
-            '週六下午': { clock: '3:00 pm', zh: '下午 3:00' },
-            '週六晚上': { clock: '7:00 pm', zh: '晚上 7:00' },
-            '週日brunch': { clock: '11:30 am', zh: '上午 11:30' },
-            '週日晚上': { clock: '7:00 pm', zh: '晚上 7:00' }
-        };
-
-        /** 例如：平日晚上 →「平日晚上 · 晚上 7:00 (7:00 pm)」 */
-        function formatMeetingLabel(slot) {
-            if (!slot) return '待定';
-            const m = SLOT_CLOCK_MAP[slot];
-            if (!m) return slot;
-            return `${slot} · ${m.zh}（${m.clock}）`;
-        }
-
-        function clockForSlot(slot) {
-            const m = SLOT_CLOCK_MAP[slot];
-            return m ? m.clock : '';
-        }
-
-        /**
-         * 喺「抽盲盒日起計 3–7 日」內，揀一個合乎時段類型嘅日子。
-         * 回傳 { date: 'YYYY-MM-DD', display: '12月15日（星期一）', weekday: 1 }
-         */
-        function pickMeetingDate(slot) {
-            const today = new Date();
-            today.setHours(12, 0, 0, 0); // 避免 DST 邊界
-            const candidates = [];
-            for (let offset = 3; offset <= 7; offset++) {
-                const d = new Date(today);
-                d.setDate(today.getDate() + offset);
-                candidates.push(d);
-            }
-
-            // 0=日 ... 6=六
-            const want = {
-                '平日午膳': (w) => w >= 1 && w <= 5,
-                '平日晚上': (w) => w >= 1 && w <= 5,
-                '週五夜晚': (w) => w === 5,
-                '週六下午': (w) => w === 6,
-                '週六晚上': (w) => w === 6,
-                '週日brunch': (w) => w === 0,
-                '週日晚上': (w) => w === 0
-            };
-            const pred = want[slot] || (() => true);
-            const matched = candidates.filter(d => pred(d.getDay()));
-            const chosen = (matched.length ? matched : candidates)[0];
-
-            const y = chosen.getFullYear();
-            const m = String(chosen.getMonth() + 1).padStart(2, '0');
-            const day = String(chosen.getDate()).padStart(2, '0');
-            const weekNames = ['日', '一', '二', '三', '四', '五', '六'];
-            const display = `${chosen.getMonth() + 1}月${chosen.getDate()}日（星期${weekNames[chosen.getDay()]}）`;
-            return { date: `${y}-${m}-${day}`, display, weekday: chosen.getDay() };
-        }
-
-        function formatFullAppointment(slot, meetingDateDisplay) {
-            const timePart = formatMeetingLabel(slot);
-            if (meetingDateDisplay) return `${meetingDateDisplay} · ${timePart}`;
-            return timePart;
-        }
-
-
-        /** 從物件移除敏感聯絡欄位，避免殘留喺記憶體 / DevTools */
-        function stripSensitiveContact(profile) {
-            if (!profile || typeof profile !== 'object') return profile;
-            const { contact_handle, contact_platform, selfie_path, ...safe } = profile;
-            return safe;
-        }
-
-        /**
-         * 雙方同意後先向 DB 攞對方聯絡方式（RPC）。
-         * 若尚未部署 RPC，會顯示提示而唔會用前端記憶體入面嘅 contact。
-         */
-        async function fetchUnlockedContact(matchId) {
-            if (!matchId) return null;
-
-            // Demo：contact 只存在 demo_contact，唔混入 partner 公開欄位
-            if (activeMatch && activeMatch.is_demo) {
-                const dc = activeMatch.demo_contact || {};
-                if (dc.contact_handle) {
-                    return `${dc.contact_platform || 'Instagram'}：${dc.contact_handle}`;
-                }
-                return `${dc.contact_platform || 'Instagram'} (體驗對象未填寫)`;
-            }
-
-            try {
-                const { data, error } = await supabaseClient.rpc('get_unlocked_contact', {
-                    p_match_id: matchId
-                });
-                if (error) throw error;
-                if (!data) return null;
-                // RPC 可回傳 json { contact_platform, contact_handle } 或純文字
-                if (typeof data === 'string') return data;
-                if (data.contact_handle) {
-                    return `${data.contact_platform || '聯絡方式'}：${data.contact_handle}`;
-                }
-                if (data.error) {
-                    console.warn('get_unlocked_contact:', data.error);
-                    return null;
-                }
-                return null;
-            } catch (err) {
-                console.error('fetchUnlockedContact 失敗（請確認已部署 get_unlocked_contact RPC）:', err);
-                return null;
-            }
-        }
-
-
-        // WebCam 變數
-        let cameraStream = null;
-        let capturedSelfieBlob = null;
-        let currentChallenge = '';
-
-        const LIVENESS_CHALLENGES = [
-            '✌️ 請對鏡頭比出「勝利 V 字手勢」',
-            '✋ 請舉起右手掌心朝向鏡頭',
-            '👌 請用單手比出「OK 手勢」',
-            '🤙 請比出「打電話 6 手勢」貼近臉頰',
-            '👍 請對鏡頭比出「讚好大拇指」'
-        ];
-
-        function generateNewChallenge() {
-            const others = LIVENESS_CHALLENGES.filter(c => c !== currentChallenge);
-            currentChallenge = others[Math.floor(Math.random() * others.length)];
-            document.getElementById('challenge-text').textContent = currentChallenge;
-        }
-        generateNewChallenge();
-
-        async function startCamera() {
-            hideToast();
-            try {
-                cameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } },
-                    audio: false
-                });
-                const videoEl = document.getElementById('webcam-video');
-                videoEl.srcObject = cameraStream;
-                videoEl.classList.remove('hidden');
-                document.getElementById('camera-placeholder').classList.add('hidden');
-                document.getElementById('selfie-preview').classList.add('hidden');
-
-                document.getElementById('start-cam-btn').classList.add('hidden');
-                document.getElementById('retake-btn').classList.add('hidden');
-                document.getElementById('snap-btn').classList.remove('hidden');
-            } catch (err) {
-                console.error('鏡頭開啟失敗:', err);
-                showToast('無法開啟鏡頭！請確認瀏覽器已允許相機權限，或使用 HTTPS / localhost 環境開啟網頁。', 'error');
-            }
-        }
-
-        function stopCamera() {
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-            }
-        }
-
-        function takeSelfie() {
-            const videoEl = document.getElementById('webcam-video');
-            const canvasEl = document.getElementById('selfie-canvas');
-            const previewEl = document.getElementById('selfie-preview');
-
-            canvasEl.width = videoEl.videoWidth || 480;
-            canvasEl.height = videoEl.videoHeight || 480;
-            const ctx = canvasEl.getContext('2d');
-
-            ctx.translate(canvasEl.width, 0);
-            ctx.scale(-1, 1);
-            ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
-
-            canvasEl.toBlob((blob) => {
-                capturedSelfieBlob = blob;
-                previewEl.src = URL.createObjectURL(blob);
-                previewEl.classList.remove('hidden');
-                videoEl.classList.add('hidden');
-                stopCamera();
-
-                document.getElementById('snap-btn').classList.add('hidden');
-                document.getElementById('retake-btn').classList.remove('hidden');
-            }, 'image/jpeg', 0.85);
-        }
-
-        function retakeSelfie() {
-            capturedSelfieBlob = null;
-            generateNewChallenge();
-            startCamera();
-        }
-
-        // 初始化出生年份選單
-        const regYearSelect = document.getElementById('reg-birth-year');
-        const editYearSelect = document.getElementById('edit-birth-year');
-        const currentYear = new Date().getFullYear();
-        for (let y = currentYear - 18; y >= 1970; y--) {
-            const labelText = `${y} 年`;
-            regYearSelect.appendChild(new Option(labelText, y, y === 1998, y === 1998));
-            editYearSelect.appendChild(new Option(labelText, y));
-        }
-        // 預設年齡範圍跟預設出生年（1998）
-        if (typeof onRegGenderOrYearChange === 'function') onRegGenderOrYearChange();
-        else {
-            // 函式可能較後定義：延遲執行
-            setTimeout(() => { try { onRegGenderOrYearChange(); } catch(_){} }, 0);
-        }
-
-        // Supabase 連線設定
-        const SUPABASE_URL = 'https://qfgsznciihoaivydwewg.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmZ3N6bmNpaWhvYWl2eWR3ZXdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMTM2NTEsImV4cCI6MjExMjU4OTY1MX0.i_-XQzKH6Po1QfjTPNvcW4TMc17o_4Mao6ELpRj7wWg';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        function toggleOtherInput(selectId, inputId) {
-            const selectEl = document.getElementById(selectId);
-            const inputEl = document.getElementById(inputId);
-            if (selectEl.value === 'other') {
-                inputEl.classList.remove('hidden');
-                inputEl.required = true;
-                inputEl.focus();
-            } else {
-                inputEl.classList.add('hidden');
-                inputEl.required = false;
-                inputEl.value = '';
-            }
-        }
-
-        function getFinalValue(selectId, inputId) {
-            const val = document.getElementById(selectId).value;
-            if (val === 'other') {
-                return document.getElementById(inputId).value.trim() || '其他';
-            }
-            return val;
-        }
-
-        function nextStep(targetStep) {
-            hideToast();
-            const currentStepEl = document.getElementById(`step-${targetStep - 1}`);
-            const inputs = currentStepEl.querySelectorAll('input[required], select[required]');
-            for (let input of inputs) {
-                if (!input.checkValidity()) {
-                    input.reportValidity();
-                    return;
-                }
-            }
-            // 離開步驟 1 時驗證年齡範圍
-            if (targetStep === 2) {
-                const amin = parseInt(document.getElementById('reg-age-min').value, 10);
-                const amax = parseInt(document.getElementById('reg-age-max').value, 10);
-                if (Number.isFinite(amin) && Number.isFinite(amax) && amin > amax) {
-                    showToast('期望年齡範圍的最小值不能大於最大值！', 'error');
-                    return;
-                }
-            }
-            if (targetStep === 3) {
-                if (collectAvailability('reg').length === 0) {
-                    showToast('請至少選擇一個可約時間，系統先可以按時間配對。', 'error');
-                    return;
-                }
-                if (collectFoodPrefs('reg').length === 0) {
-                    showToast('請至少選擇一種飲食喜好。', 'error');
-                    return;
-                }
-            }
-            updateStepUI(targetStep);
-        }
-
-        function prevStep(targetStep) {
-            hideToast();
-            if (targetStep < 4) stopCamera();
-            updateStepUI(targetStep);
-        }
-
-        function updateStepUI(step) {
-            [1, 2, 3, 4].forEach(s => {
-                document.getElementById(`step-${s}`).classList.toggle('hidden', s !== step);
-                const label = document.getElementById(`step-label-${s}`);
-                label.className = s <= step ? 'text-violet-600 font-bold' : 'text-slate-400';
-            });
-            document.getElementById('progress-bar').style.width = `${(step / 4) * 100}%`;
-        }
-
-        function showToast(message, type = 'info') {
-            const box = document.getElementById('toast-box');
-            const msgEl = document.getElementById('toast-message');
-            const iconEl = document.getElementById('toast-icon');
-            box.className = 'mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium flex items-start gap-2.5 transition-all duration-300 shadow-sm ';
-            if (type === 'error') {
-                box.className += 'bg-red-50 text-red-700 border border-red-200';
-                iconEl.setAttribute('data-lucide', 'alert-circle');
-            } else if (type === 'success') {
-                box.className += 'bg-emerald-50 text-emerald-700 border border-emerald-200';
-                iconEl.setAttribute('data-lucide', 'check-circle');
-            } else {
-                box.className += 'bg-blue-50 text-blue-700 border border-blue-200';
-                iconEl.setAttribute('data-lucide', 'info');
-            }
-            msgEl.textContent = message;
-            box.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function hideToast() {
-            document.getElementById('toast-box').classList.add('hidden');
-        }
-
-        function switchTab(tab) {
-            hideToast();
-            const isReg = tab === 'register';
-            document.getElementById('register-form').classList.toggle('hidden', !isReg);
-            document.getElementById('login-form').classList.toggle('hidden', isReg);
-            document.getElementById('tab-register').className = isReg 
-                ? 'py-2 text-sm font-semibold rounded-lg bg-white text-violet-600 shadow-sm transition-all'
-                : 'py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all';
-            document.getElementById('tab-login').className = !isReg 
-                ? 'py-2 text-sm font-semibold rounded-lg bg-white text-violet-600 shadow-sm transition-all'
-                : 'py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all';
-        }
-
-        // 切換登入後的「拆盲盒 & 聊天室」與「我的靈魂檔案」分頁
-        function switchDashboardTab(tab) {
-            hideToast();
-            const isBox = tab === 'box';
-            document.getElementById('tab-box-panel').classList.toggle('hidden', !isBox);
-            document.getElementById('tab-profile-panel').classList.toggle('hidden', isBox);
-
-            document.getElementById('nav-box-btn').className = isBox
-                ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow flex items-center justify-center gap-2 transition-all'
-                : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-white/60 flex items-center justify-center gap-2 transition-all';
-
-            document.getElementById('nav-profile-btn').className = !isBox
-                ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow flex items-center justify-center gap-2 transition-all'
-                : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-white/60 flex items-center justify-center gap-2 transition-all';
-        }
-
-        let skipSelfieOnRegister = false;
-        const skipBtn = document.getElementById('reg-skip-selfie-btn');
-        if (skipBtn) {
-            skipBtn.addEventListener('click', () => {
-                skipSelfieOnRegister = true;
-                capturedSelfieBlob = null;
-                stopCamera();
-                showToast('已選擇略過鏡頭認證，可直接完成註冊。', 'info');
-                document.getElementById('reg-btn')?.click();
-            });
-        }
-
-        // 提交註冊表單
-        document.getElementById('register-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideToast();
-
-            for (let stepNum of [1, 2, 3]) {
-                const stepEl = document.getElementById(`step-${stepNum}`);
-                const reqInputs = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
-                for (let inp of reqInputs) {
-                    if (!inp.value || !inp.value.trim()) {
-                        updateStepUI(stepNum);
-                        showToast(`請先填寫第 ${stepNum} 步的必填欄位！`, 'error');
-                        setTimeout(() => inp.focus(), 100);
-                        return;
-                    }
-                }
-            }
-
-            if (collectAvailability('reg').length === 0) {
-                updateStepUI(2);
-                showToast('請至少選擇一個可約時間！', 'error');
-                return;
-            }
-            if (collectFoodPrefs('reg').length === 0) {
-                updateStepUI(2);
-                showToast('請至少選擇一種飲食喜好！', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('reg-btn');
-            const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span>正在建立檔案...</span>';
-
-            const dealbreakers = [];
-            document.querySelectorAll('.reg-db-checkbox:checked').forEach(cb => dealbreakers.push(cb.value));
-            const customDealbreaker = document.getElementById('db-other-text').value.trim();
-            if (customDealbreaker) dealbreakers.push(customDealbreaker);
-
-            const payload = {
-                nickname: document.getElementById('reg-nickname').value.trim(),
-                gender: document.getElementById('reg-gender').value,
-                sexual_orientation: '異性戀',
-                looking_for: document.getElementById('reg-looking-for').value,
-                birth_year: parseInt(document.getElementById('reg-birth-year').value, 10),
-                preferred_age_min: parseInt(document.getElementById('reg-age-min').value, 10),
-                preferred_age_max: parseInt(document.getElementById('reg-age-max').value, 10),
-                district: getFinalValue('reg-district', 'reg-district-other'),
-                dating_purpose: getFinalValue('reg-purpose', 'reg-purpose-other'),
-                contact_platform: document.getElementById('reg-contact-platform').value,
-                contact_handle: document.getElementById('reg-contact-handle').value.trim(),
-                mbti: document.getElementById('reg-mbti').value,
-                money_view: getFinalValue('reg-money', 'reg-money-other'),
-                lifestyle_view: getFinalValue('reg-lifestyle', 'reg-lifestyle-other'),
-                future_view: getFinalValue('reg-future', 'reg-future-other'),
-                dealbreakers: dealbreakers,
-                bio: document.getElementById('reg-bio').value.trim(),
-                verification_status: capturedSelfieBlob ? 'pending' : 'skipped',
-                verification_challenge: capturedSelfieBlob ? currentChallenge : null,
-                availability: collectAvailability('reg'),
-                food_preferences: collectFoodPrefs('reg')
-            };
-
-            try {
-                const { data: authData, error: authError } = await supabaseClient.auth.signUp({
-                    email: document.getElementById('reg-email').value.trim(),
-                    password: document.getElementById('reg-password').value,
-                    options: { data: payload }
-                });
-
-                if (authError) throw authError;
-
-                if (authData.user && authData.session === null) {
-                    // Confirm email 開啟時：暫存提示，驗證後登入再檢查是否缺自拍
-                    try {
-                        sessionStorage.setItem('bb_pending_selfie', '1');
-                        sessionStorage.setItem('bb_pending_user', authData.user.id);
-                    } catch (_) {}
-                    showToast('註冊成功！請前往信箱點擊驗證連結。驗證後首次登入若未完成真人自拍，系統會再提示你補拍。', 'success');
-                    document.getElementById('register-form').reset();
-                    capturedSelfieBlob = null;
-                    stopCamera();
-                    updateStepUI(1);
-                    switchTab('login');
-                } else if (authData.user && authData.session) {
-                    let filePath = null;
-                    if (capturedSelfieBlob) {
-                        filePath = `${authData.user.id}/selfie_${Date.now()}.jpg`;
-                        const { error: uploadError } = await supabaseClient.storage
-                            .from('verification-selfies')
-                            .upload(filePath, capturedSelfieBlob, { contentType: 'image/jpeg', upsert: true });
-                        if (uploadError) throw new Error(`自拍上傳失敗：${uploadError.message}`);
-                    }
-
-                    await supabaseClient.from('profiles').upsert({
-                        id: authData.user.id,
-                        ...payload,
-                        ...(filePath ? { selfie_path: filePath } : {})
-                    });
-
-                    showToast(filePath ? '註冊成功！自拍已提交審核。' : '註冊成功！已略過鏡頭認證（Demo）。', 'success');
-                    skipSelfieOnRegister = false;
-                    await loadUserProfile(authData.user.id);
-                    switchDashboardTab('box');
-                }
-            } catch (err) {
-                console.error('註冊錯誤:', err);
-                showToast(err.message || '註冊發生錯誤，請檢查網路或 Supabase 設定。', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-            }
-        });
-
-        // 提交登入表單
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideToast();
-
-            const btn = document.getElementById('login-btn');
-            const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span>登入驗證中...</span>';
-
-            try {
-                const { data, error } = await supabaseClient.auth.signInWithPassword({
-                    email: document.getElementById('login-email').value.trim(),
-                    password: document.getElementById('login-password').value
-                });
-
-                if (error) throw error;
-
-                showToast('登入成功！歡迎回來盲盒大廳。', 'success');
-                await loadUserProfile(data.user.id);
-            } catch (err) {
-                console.error('登入錯誤:', err);
-                showToast(err.message === 'Invalid login credentials' ? '電子郵件或密碼錯誤。' : err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-            }
-        });
-
-        // 讀取會員資料並進入主控制台
-        async function loadUserProfile(userId) {
-            try {
-                let { data, error } = await supabaseClient
-                    .from('profiles')
-                    .select(OWN_PROFILE_COLS)
-                    .eq('id', userId)
-                    .maybeSingle();
-
-                if (error) throw error;
-
-                if (!data) {
-                    const { data: { user }, error: userErr } = await supabaseClient.auth.getUser();
-                    if (userErr || !user) {
-                        await supabaseClient.auth.signOut();
-                        return;
-                    }
-                    const meta = user.user_metadata || {};
-                    const fallbackProfile = {
-                        id: userId,
-                        nickname: meta.nickname || '神秘盲盒用戶',
-                        gender: meta.gender || '未設定',
-                        sexual_orientation: meta.sexual_orientation || '未設定',
-                        looking_for: meta.looking_for || '女',
-                        birth_year: meta.birth_year || 1998,
-                        preferred_age_min: meta.preferred_age_min || 18,
-                        preferred_age_max: meta.preferred_age_max || 50,
-                        district: meta.district || '未設定',
-                        dating_purpose: meta.dating_purpose || '擴闊社交圈子',
-                        contact_platform: meta.contact_platform || 'Instagram',
-                        contact_handle: meta.contact_handle || '',
-                        mbti: meta.mbti || '未知',
-                        money_view: meta.money_view || '未設定',
-                        lifestyle_view: meta.lifestyle_view || '未設定',
-                        future_view: meta.future_view || '未設定',
-                        dealbreakers: meta.dealbreakers || [],
-                        bio: meta.bio || '你好，很高興認識你！',
-                        is_in_box: true,
-                        verification_status: meta.verification_status || 'pending',
-                        availability: meta.availability || [],
-                        food_preferences: meta.food_preferences || []
-                    };
-                    const { data: inserted, error: insertErr } = await supabaseClient
-                        .from('profiles')
-                        .upsert(fallbackProfile)
-                        .select(OWN_PROFILE_COLS)
-                        .single();
-                    if (insertErr) throw insertErr;
-                    data = inserted;
-                }
-
-                currentUserProfile = data;
-                renderProfileView(data);
-
-                document.getElementById('auth-card').classList.add('hidden');
-                document.getElementById('dashboard-container').classList.remove('hidden');
-                cancelEditMode();
-                switchDashboardTab('box');
-                await loadMyMatches();
-
-                // Confirm email 後首次登入：若仍係 pending 且 session 標記缺自拍，提示用戶
-                try {
-                    if (sessionStorage.getItem('bb_pending_selfie') === '1') {
-                        sessionStorage.removeItem('bb_pending_selfie');
-                        if ((data.verification_status || 'pending') !== 'verified') {
-                            showToast('你已完成電郵驗證。若註冊時未能上傳真人自拍，請聯絡客服或重新提交認證（目前狀態：審核中／待補）。', 'info');
-                        }
-                    }
-                } catch (_) {}
-            } catch (err) {
-                console.error('讀取檔案詳細錯誤:', err);
-                if (err.message && err.message.includes('profiles_id_fkey')) {
-                    await supabaseClient.auth.signOut();
-                    return;
-                }
-                showToast(`讀取檔案失敗 (${err.message || '請確認已執行最新 SQL'})`, 'error');
-            }
-        }
-
-        // ==================== 拆盲盒配對 & 聊天室核心邏輯 ====================
-
-        // 計算兩位會員的靈魂契合度 (%)
-        function calculateCompatibility(me, partner) {
-            let score = 68;
-            if (me.dating_purpose === partner.dating_purpose) score += 12;
-            if (me.money_view === partner.money_view) score += 6;
-            if (me.lifestyle_view === partner.lifestyle_view) score += 6;
-            if (me.future_view === partner.future_view) score += 5;
-            if (me.district === partner.district) score += 3;
-            return Math.min(99, score);
-        }
-
-        // 載入我的盲盒配對列表
-        async function loadMyMatches() {
-            if (!currentUserProfile) return;
-            const listEl = document.getElementById('matches-list');
-            listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">正在載入配對紀錄...</p>';
-
-            try {
-                const { data: matches, error } = await supabaseClient
-                    .from('matches')
-                    .select('*')
-                    .or(`user_a.eq.${currentUserProfile.id},user_b.eq.${currentUserProfile.id}`)
-                    .order('created_at', { ascending: false });
-
-                if (error) throw error;
-
-                const realMatches = [];
-
-                if (matches && matches.length > 0) {
-                    const partnerIds = [...new Set(matches.map(m => m.user_a === currentUserProfile.id ? m.user_b : m.user_a).filter(Boolean))];
-                    const partnerMap = {};
-                    if (partnerIds.length) {
-                        // 優先 profiles_public；再試 profiles 自己可讀欄位
-                        const { data: partners } = await supabaseClient
-                            .from('profiles_public')
-                            .select(PUBLIC_PROFILE_COLS)
-                            .in('id', partnerIds);
-                        (partners || []).forEach(p => partnerMap[p.id] = stripSensitiveContact(p));
-                    }
-
-                    const restIds = [...new Set(matches.map(m => m.restaurant_id).filter(Boolean))];
-                    let restMap = {};
-                    if (restIds.length) {
-                        const { data: rests } = await supabaseClient.from('restaurants').select('*').in('id', restIds);
-                        (rests || []).forEach(r => restMap[r.id] = r);
-                    }
-
-                    matches.forEach(m => {
-                        const partnerId = m.user_a === currentUserProfile.id ? m.user_b : m.user_a;
-                        rememberPastPartner(partnerId);
-                        let meeting_date_display = null;
-                        if (m.meeting_date) {
-                            try {
-                                const d = new Date(m.meeting_date + 'T12:00:00');
-                                const weekNames = ['日', '一', '二', '三', '四', '五', '六'];
-                                meeting_date_display = `${d.getMonth() + 1}月${d.getDate()}日（星期${weekNames[d.getDay()]}）`;
-                            } catch (_) {}
-                        }
-                        // 餐廳：DB join → 列上快照欄位 → 唔會 refresh 後消失
-                        let restaurant = (m.restaurant_id && restMap[m.restaurant_id]) || null;
-                        if (!restaurant && (m.restaurant_name || m.restaurant_snapshot)) {
-                            try {
-                                restaurant = m.restaurant_snapshot
-                                    ? (typeof m.restaurant_snapshot === 'string' ? JSON.parse(m.restaurant_snapshot) : m.restaurant_snapshot)
-                                    : {
-                                        name: m.restaurant_name,
-                                        address: m.restaurant_address,
-                                        cuisine: m.restaurant_cuisine,
-                                        price_range: m.restaurant_price,
-                                        openrice_url: m.restaurant_openrice,
-                                        district: m.restaurant_district
-                                      };
-                            } catch (_) {
-                                restaurant = { name: m.restaurant_name || '餐廳' };
-                            }
-                        }
-                        const partner = partnerMap[partnerId] || {
-                            id: partnerId,
-                            nickname: m.partner_nickname || '有緣人',
-                            gender: m.partner_gender || '',
-                            birth_year: m.partner_birth_year || 1998
-                        };
-                        realMatches.push({
-                            ...m,
-                            partner,
-                            restaurant,
-                            meeting_date_display,
-                            is_demo: false
-                        });
-                    });
-                }
-
-                // 已取消嘅唔顯示喺大廳（但仍計入歷史，避免再配同一人）
-                myMatchesList = realMatches.filter(m => m.status !== 'cancelled' && !m.is_demo);
-                renderMatchesList();
-            } catch (err) {
-                console.error('載入配對列表錯誤:', err);
-                listEl.innerHTML = `<p class="text-xs text-red-500 text-center py-3">請確認已在 Supabase 執行包含 matches 與 messages 資料表的最新 SQL 腳本。</p>`;
-            }
-        }
-
-        function renderMatchesList() {
-            const listEl = document.getElementById('matches-list');
-            const badge = document.getElementById('match-count-badge');
-
-            if (myMatchesList.length > 0) {
-                badge.textContent = myMatchesList.length;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            if (myMatchesList.length === 0) {
-                listEl.innerHTML = `
-                    <div class="bg-white/70 border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                        <p class="text-xs sm:text-sm font-semibold text-slate-600 mb-1">你仲未有盲約提案</p>
-                        <p class="text-[11px] text-slate-400">撳上方拆盲盒，系統會按性別、年齡同可約時間配對，並建議餐廳</p>
-                    </div>`;
-                updateDrawSlotUI();
-                return;
-            }
-
-            listEl.innerHTML = '';
-            myMatchesList.forEach(match => {
-                const p = match.partner || {};
-                const r = match.restaurant || {};
-                const age = new Date().getFullYear() - (p.birth_year || 1998);
-                const isUserA = match.user_a === currentUserProfile.id;
-                const myRsvp = isUserA ? match.user_a_rsvp : match.user_b_rsvp;
-                const theirRsvp = isUserA ? match.user_b_rsvp : match.user_a_rsvp;
-                const status = match.status || 'pending';
-
-                let statusBadge = '';
-                if (status === 'waiting' || status === 'confirmed') {
-                    statusBadge = '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">雙方已確認 · 等候階段</span>';
-                } else if (status === 'cancelled') {
-                    statusBadge = '<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">已取消</span>';
-                } else if (myRsvp === 'accept') {
-                    statusBadge = '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">你已參加 · 等候對方確認</span>';
-                } else if (myRsvp === 'decline') {
-                    statusBadge = '<span class="text-[10px] px-2 py-0.5 rounded-full bg-red-50 text-red-600 font-semibold">你已拒絕</span>';
-                } else {
-                    statusBadge = '<span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 font-semibold">待你回覆是否參加</span>';
-                }
-
-                const card = document.createElement('div');
-                card.className = 'bg-white/95 border border-slate-200/80 rounded-2xl p-3.5 shadow-sm space-y-2.5';
-                card.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="font-bold text-slate-800 text-sm">${p.nickname || '有緣人'}</span>
-                                <span class="text-[11px] text-slate-400">${p.gender || ''} · ${age}歲</span>
-                            </div>
-                            <p class="text-[11px] text-slate-600 mt-1">
-                                <span class="font-bold text-violet-700">${match.meeting_date_display || '日子待定'}</span>
-                                <span class="text-slate-400 mx-1">·</span>
-                                <span class="font-semibold text-pink-700">${formatMeetingLabel(match.meeting_slot)}</span>
-                            </p>
-                        </div>
-                        ${statusBadge}
-                    </div>
-                    <div class="bg-violet-50/80 border border-violet-100 rounded-xl p-2.5 text-xs space-y-1">
-                        <p class="font-bold text-violet-800">🍽 ${r.name || '餐廳配對中'}</p>
-                        <p class="text-slate-600">${[r.district, r.cuisine, r.price_range].filter(Boolean).join(' · ')}</p>
-                        <p class="text-slate-500">${r.address ? '📍 ' + r.address : ''}</p>
-                        ${(() => {
-                            const d = (r.description || '').trim();
-                            if (!d || /^DEMO/i.test(d) || /sql/i.test(d)) return '';
-                            return `<p class="text-slate-500 leading-relaxed">${d}</p>`;
-                        })()}
-                        ${(() => {
-                            const url = r.openrice_url || r.openrice || '';
-                            if (!url) {
-                                // 後備：用店名搜 OpenRice
-                                const q = encodeURIComponent(r.name || '');
-                                const search = q ? `https://www.openrice.com/zh/hongkong/restaurants?what=${q}` : '';
-                                if (!search) return '';
-                                return `<a href="${search}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-semibold mt-0.5">🔗 OpenRice 查看詳情</a>`;
-                            }
-                            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-semibold mt-0.5">🔗 OpenRice 查看詳情</a>`;
-                        })()}
-                    </div>
-                    <div class="flex flex-wrap gap-2" data-actions="${match.id}"></div>
-                `;
-                const actions = card.querySelector(`[data-actions="${match.id}"]`);
-                if (status === 'pending' && myRsvp === 'pending') {
-                    actions.innerHTML = `
-                        <button type="button" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 text-white text-xs font-bold">參加</button>
-                        <button type="button" class="flex-1 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold">不參加</button>
-                        <button type="button" class="w-full py-1.5 text-[11px] text-slate-400 hover:text-red-500">結束此提案</button>
-                    `;
-                    const [acc, dec, end] = actions.querySelectorAll('button');
-                    acc.onclick = () => respondToMatch(match.id, 'accept');
-                    dec.onclick = () => respondToMatch(match.id, 'decline');
-                    end.onclick = () => endActiveMatch(match.id);
-                } else if (status === 'waiting' || status === 'confirmed') {
-                    actions.innerHTML = `
-                        <div class="w-full rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-[11px] text-emerald-800 leading-relaxed">
-                            <p class="font-bold">⏳ 等候階段 · 雙方已確認參加</p>
-                            <p class="mt-0.5 text-emerald-700/90">見面當日請準時到餐廳；正式版可於此階段解鎖聯絡方式。</p>
-                        </div>
-                        <button type="button" class="w-full py-1.5 text-[11px] text-slate-400 hover:text-red-500">取消此盲約</button>
-                    `;
-                    actions.querySelector('button').onclick = () => endActiveMatch(match.id);
-                } else if (myRsvp === 'accept' && status === 'pending') {
-                    actions.innerHTML = `
-                        <p class="text-[11px] text-amber-700 font-medium w-full">你已按參加，正在等候對方確認…</p>
-                        <button type="button" class="w-full py-1.5 text-[11px] text-slate-400 hover:text-red-500">取消提案</button>
-                    `;
-                    actions.querySelector('button').onclick = () => endActiveMatch(match.id);
-                } else {
-                    actions.innerHTML = `<button type="button" class="w-full py-1.5 text-[11px] text-slate-400 hover:text-red-500">移除提案</button>`;
-                    actions.querySelector('button').onclick = () => endActiveMatch(match.id);
-                }
-                listEl.appendChild(card);
-            });
-            if (window.lucide) lucide.createIcons();
-            updateDrawSlotUI();
-        }
-
-        function getActiveMatchCount() {
-            // 已取消／已拒絕唔再佔名額
-            return (myMatchesList || []).filter(m => {
-                if (!m) return false;
-                if (m.status === 'cancelled') return false;
-                const isUserA = currentUserProfile && m.user_a === currentUserProfile.id;
-                const myRsvp = isUserA ? m.user_a_rsvp : m.user_b_rsvp;
-                if (myRsvp === 'decline') return false;
-                return true;
-            }).length;
-        }
-
-        /** 歷史配對過嘅對象（含已取消），避免再抽到同一人 */
-        async function getPastPartnerIds() {
-            const ids = new Set();
-            (myMatchesList || []).forEach(m => {
-                if (m.partner && m.partner.id) ids.add(m.partner.id);
-                if (m.user_a && currentUserProfile && m.user_a !== currentUserProfile.id) ids.add(m.user_a);
-                if (m.user_b && currentUserProfile && m.user_b !== currentUserProfile.id) ids.add(m.user_b);
-            });
-            try {
-                const { data } = await supabaseClient
-                    .from('matches')
-                    .select('user_a,user_b')
-                    .or(`user_a.eq.${currentUserProfile.id},user_b.eq.${currentUserProfile.id}`);
-                (data || []).forEach(m => {
-                    const pid = m.user_a === currentUserProfile.id ? m.user_b : m.user_a;
-                    if (pid) ids.add(pid);
-                });
-            } catch (_) {}
-            try {
-                const saved = JSON.parse(localStorage.getItem('bb_past_partners') || '[]');
-                (saved || []).forEach(id => ids.add(id));
-            } catch (_) {}
-            return ids;
-        }
-
-        function rememberPastPartner(partnerId) {
-            if (!partnerId) return;
-            try {
-                const saved = JSON.parse(localStorage.getItem('bb_past_partners') || '[]');
-                if (!saved.includes(partnerId)) {
-                    saved.push(partnerId);
-                    localStorage.setItem('bb_past_partners', JSON.stringify(saved.slice(-200)));
-                }
-            } catch (_) {}
-        }
-
-
-        /** 更新大廳「仲可以拆幾個」提示與按鈕狀態 */
-        function updateDrawSlotUI() {
-            const count = getActiveMatchCount();
-            const remaining = Math.max(0, MAX_ACTIVE_MATCHES - count);
-            const hint = document.getElementById('draw-slot-hint');
-            const btn = document.getElementById('draw-box-btn');
-            const label = document.getElementById('draw-box-btn-label');
-            if (hint) {
-                if (remaining <= 0) {
-                    hint.textContent = `已有 1 個進行中盲約 · 請先回覆「參加／不參加」或結束後再拆`;
-                } else {
-                    hint.textContent = `同時只得 1 個活躍盲盒 · 而家可以拆開新盲盒`;
-                }
-            }
-            if (btn && label && !btn.dataset.busy) {
-                if (remaining <= 0) {
-                    btn.disabled = true;
-                    label.textContent = '名額已滿 · 請先回覆或結束盲約';
-                } else {
-                    btn.disabled = false;
-                    label.textContent = '立即拆開一個緣分盲盒';
-                }
-                if (window.lucide) lucide.createIcons();
-            }
-        }
-
-        /** 結束目前／指定盲盒配對，騰出抽盒名額 */
-        async function endActiveMatch(matchId) {
-            const targetId = matchId || (activeMatch && activeMatch.id);
-            if (!targetId || !currentUserProfile) return;
-
-            const match = myMatchesList.find(m => m.id === targetId);
-            if (!match) return;
-
-            const name = (match.partner && match.partner.nickname) || '對方';
-            if (!confirm(`確定結束與「${name}」的盲約提案？結束後可再拆新盲盒。`)) return;
-
-            try {
-                if (match.is_demo) {
-                    myMatchesList = myMatchesList.filter(m => m.id !== targetId);
-                } else {
-                    const { error } = await supabaseClient
-                        .from('matches')
-                        .delete()
-                        .eq('id', targetId);
-                    if (error) throw error;
-                    myMatchesList = myMatchesList.filter(m => m.id !== targetId);
-                }
-
-                if (activeMatch && activeMatch.id === targetId) {
-                    closeChatroom();
-                }
-                renderMatchesList();
-                updateDrawSlotUI();
-                showToast('已結束該盲約，名額已釋放。', 'success');
-            } catch (err) {
-                console.error('結束配對失敗:', err);
-                showToast(`結束失敗：${err.message}`, 'error');
-            }
-        }
-
-        // 點擊「拆開一個緣分盲盒」→ 配對對象 + 餐廳 + 時間，唔再進聊天室
-        async function drawBlindBox() {
-            if (!currentUserProfile) return;
-            hideToast();
-
-            const myAvail = currentUserProfile.availability || [];
-            if (!myAvail.length) {
-                showToast('你尚未設定可約時間。請到「我的靈魂檔案」編輯，加入至少一個時段後再拆盲盒。', 'error');
-                switchDashboardTab('profile');
-                return;
-            }
-
-            const activeCount = getActiveMatchCount();
-            if (activeCount >= MAX_ACTIVE_MATCHES) {
-                showToast('📦 同時只可以有 1 個盲盒。請先回覆或結束而家呢個盲約，先可以再拆。', 'error');
-                updateDrawSlotUI();
-                return;
-            }
-
-            const btn = document.getElementById('draw-box-btn');
-            const originalHTML = btn.innerHTML;
-            btn.dataset.busy = '1';
-            btn.disabled = true;
-            btn.innerHTML = '<span>AI 正在配對時間與餐廳...</span>';
-
-            try {
-                const { data: candidates, error } = await supabaseClient
-                    .from('profiles_public')
-                    .select(PUBLIC_PROFILE_COLS)
-                    .neq('id', currentUserProfile.id)
-                    .eq('is_in_box', true);
-
-                if (error) throw error;
-
-                const existingPartnerIds = await getPastPartnerIds();
-                const currentYr = new Date().getFullYear();
-
-                const myFood = currentUserProfile.food_preferences || [];
-                const validCandidates = (candidates || []).filter(c => {
-                    if (existingPartnerIds.has(c.id)) return false;
-                    if (!currentUserProfile.looking_for || c.gender !== currentUserProfile.looking_for) return false;
-                    const cAge = currentYr - c.birth_year;
-                    if (cAge < currentUserProfile.preferred_age_min || cAge > currentUserProfile.preferred_age_max) return false;
-                    const ov = overlapSlots(myAvail, c.availability || []);
-                    if (!ov.length) return false;
-                    // 飲食喜好：有填先要求至少一個重疊；雙方都空則放行
-                    const theirFood = c.food_preferences || [];
-                    if (myFood.length && theirFood.length && overlapSlots(myFood, theirFood).length === 0) return false;
-                    return true;
-                });
-
-                // 餐廳
-                let restaurants = [];
-                try {
-                    const { data: rests } = await supabaseClient.from('restaurants').select('*').eq('is_active', true);
-                    restaurants = rests || [];
-                } catch (_) {}
-
-                if (!restaurants.length) {
-                    // Demo 後備（未跑 SQL 時）
-                    restaurants = [
-                        { id: 'demo-r1', name: 'Café Deadend', district: '中西區', cuisine: 'Cafe', price_range: '$$', address: '中環嘉咸街', description: '文青咖啡，適合首次見面', food_tags: ['Cafe','甜品'], openrice_url: 'https://www.openrice.com/zh/hongkong/restaurants?what=Caf%C3%A9%20Deadend' },
-                        { id: 'demo-r2', name: '翠華餐廳', district: '沙田區', cuisine: '茶餐廳', price_range: '$', address: '沙田新城市廣場', description: '經典港式茶記', food_tags: ['港式茶記'], openrice_url: 'https://www.openrice.com/zh/hongkong/restaurants?what=%E7%BF%A0%E8%8F%AF' },
-                        { id: 'demo-r3', name: '譚仔三哥米線', district: '觀塘區', cuisine: '米線', price_range: '$', address: '觀塘開源道', description: '選擇多又實惠', food_tags: ['粉麵米線'], openrice_url: 'https://www.openrice.com/zh/hongkong/restaurants?what=%E8%AD%9A%E4%BB%94%E4%B8%89%E5%93%A5' },
-                        { id: 'demo-r4', name: '漁獲港式火鍋', district: '荃灣區', cuisine: '火鍋', price_range: '$$', address: '荃灣海壩街', description: '適合二人小聚', food_tags: ['火鍋'], openrice_url: 'https://www.openrice.com/zh/hongkong/restaurants?what=%E7%81%AB%E9%8D%8B' }
-                    ];
-                }
-
-                if (validCandidates.length > 0) {
-                    // 優先：時間重疊多、同區
-                    validCandidates.sort((a, b) => {
-                        const oa = overlapSlots(myAvail, a.availability || []).length;
-                        const ob = overlapSlots(myAvail, b.availability || []).length;
-                        if (ob !== oa) return ob - oa;
-                        const fa = overlapSlots(myFood, a.food_preferences || []).length;
-                        const fb = overlapSlots(myFood, b.food_preferences || []).length;
-                        if (fb !== fa) return fb - fa;
-                        const da = a.district === currentUserProfile.district ? 1 : 0;
-                        const db = b.district === currentUserProfile.district ? 1 : 0;
-                        return db - da;
-                    });
-                    const bestPartner = validCandidates[0];
-                    const slots = overlapSlots(myAvail, bestPartner.availability || []);
-                    const meetingSlot = pickPreferredMeetingSlot(slots);
-                    const meetingDate = pickMeetingDate(meetingSlot);
-                    const meetingLabel = formatMeetingLabel(meetingSlot);
-                    const fullAppt = formatFullAppointment(meetingSlot, meetingDate.display);
-                    const sharedFood = overlapSlots(myFood, bestPartner.food_preferences || []);
-                    // 餐廳：優先 food_tags 命中共同喜好，再同區
-                    function restScore(r) {
-                        const tags = r.food_tags || r.tags || [];
-                        const tagHit = overlapSlots(sharedFood.length ? sharedFood : myFood, tags).length;
-                        const distHit = (r.district === bestPartner.district || r.district === currentUserProfile.district) ? 1 : 0;
-                        return tagHit * 10 + distHit;
-                    }
-                    const ranked = [...restaurants].sort((a, b) => restScore(b) - restScore(a));
-                    const restaurant = ranked[0] || restaurants[0];
-
-                    const restId = restaurant.id && !String(restaurant.id).startsWith('demo-') ? restaurant.id : null;
-                    const insertRow = {
-                        user_a: currentUserProfile.id,
-                        user_b: bestPartner.id,
-                        compatibility_score: 80 + Math.min(19, slots.length * 5),
-                        restaurant_id: restId,
-                        restaurant_name: restaurant.name || null,
-                        restaurant_address: restaurant.address || null,
-                        restaurant_cuisine: restaurant.cuisine || null,
-                        restaurant_price: restaurant.price_range || null,
-                        restaurant_district: restaurant.district || null,
-                        restaurant_openrice: restaurant.openrice_url || restaurant.openrice || null,
-                        restaurant_snapshot: {
-                            name: restaurant.name,
-                            address: restaurant.address,
-                            cuisine: restaurant.cuisine,
-                            price_range: restaurant.price_range,
-                            district: restaurant.district,
-                            openrice_url: restaurant.openrice_url || restaurant.openrice || null,
-                            description: restaurant.description || null,
-                            food_tags: restaurant.food_tags || null
-                        },
-                        meeting_slot: meetingSlot,
-                        meeting_date: meetingDate.date,
-                        user_a_rsvp: 'pending',
-                        user_b_rsvp: 'pending',
-                        status: 'pending'
-                    };
-                    rememberPastPartner(bestPartner.id);
-
-                    let newMatch = null;
-                    try {
-                        const { data, error: matchErr } = await supabaseClient
-                            .from('matches')
-                            .insert(insertRow)
-                            .select()
-                            .single();
-                        if (matchErr) throw matchErr;
-                        newMatch = data;
-                    } catch (dbErr) {
-                        console.warn('matches insert full row failed, retry minimal:', dbErr);
-                        try {
-                            const minimal = {
-                                user_a: insertRow.user_a,
-                                user_b: insertRow.user_b,
-                                compatibility_score: insertRow.compatibility_score,
-                                restaurant_id: insertRow.restaurant_id,
-                                meeting_slot: insertRow.meeting_slot,
-                                user_a_rsvp: 'pending',
-                                user_b_rsvp: 'pending',
-                                status: 'pending'
-                            };
-                            // 盡量寫入可選欄位
-                            if (insertRow.meeting_date) minimal.meeting_date = insertRow.meeting_date;
-                            if (insertRow.restaurant_name) minimal.restaurant_name = insertRow.restaurant_name;
-                            if (insertRow.restaurant_address) minimal.restaurant_address = insertRow.restaurant_address;
-                            if (insertRow.restaurant_cuisine) minimal.restaurant_cuisine = insertRow.restaurant_cuisine;
-                            if (insertRow.restaurant_price) minimal.restaurant_price = insertRow.restaurant_price;
-                            if (insertRow.restaurant_openrice) minimal.restaurant_openrice = insertRow.restaurant_openrice;
-                            if (insertRow.restaurant_snapshot) minimal.restaurant_snapshot = insertRow.restaurant_snapshot;
-                            const { data, error: err2 } = await supabaseClient.from('matches').insert(minimal).select().single();
-                            if (err2) throw err2;
-                            newMatch = data;
-                        } catch (dbErr2) {
-                            console.warn('matches insert fallback local:', dbErr2);
-                            newMatch = { id: 'local-' + Date.now(), ...insertRow, is_local: true };
-                        }
-                    }
-
-                    const packed = {
-                        ...newMatch,
-                        partner: stripSensitiveContact(bestPartner),
-                        restaurant,
-                        meeting_date: meetingDate.date,
-                        meeting_date_display: meetingDate.display,
-                        is_demo: false
-                    };
-                    myMatchesList.unshift(packed);
-                    renderMatchesList();
-                    showToast(`🎉 配對成功！${restaurant.name} · ${fullAppt}。請回覆是否參加。`, 'success');
-                } else {
-                    showToast('暫時未找到合適對象。可嘗試放寬可約時間或飲食喜好後再試。', 'info');
-                    updateDrawSlotUI();
-                }
-            } catch (err) {
-                console.error('抽盲盒錯誤:', err);
-                showToast(`抽盲盒失敗：${err.message}`, 'error');
-            } finally {
-                delete btn.dataset.busy;
-                btn.innerHTML = originalHTML;
-                updateDrawSlotUI();
-                if (window.lucide) lucide.createIcons();
-            }
-        }
-
-        async function respondToMatch(matchId, decision) {
-            const match = myMatchesList.find(m => m.id === matchId);
-            if (!match || !currentUserProfile) return;
-            const isUserA = match.user_a === currentUserProfile.id;
-
-            if (match.partner && match.partner.id) rememberPastPartner(match.partner.id);
-
-            if (match.is_demo || match.is_local) {
-                if (isUserA) match.user_a_rsvp = decision; else match.user_b_rsvp = decision;
-                if (decision === 'accept') {
-                    if (isUserA) match.user_b_rsvp = 'accept'; else match.user_a_rsvp = 'accept';
-                    match.status = 'waiting';
-                    showToast(`雙方已確認參加！已進入等候階段（${match.meeting_date_display || ''}）。`, 'success');
-                    renderMatchesList();
-                } else {
-                    // 不參加：移出名額，並記住對象避免再抽到
-                    myMatchesList = myMatchesList.filter(m => m.id !== matchId);
-                    showToast('已選擇不參加。可再拆新盲盒（唔會再配同一位）。', 'info');
-                    renderMatchesList();
-                    updateDrawSlotUI();
-                }
-                return;
-            }
-
-            try {
-                const patch = isUserA ? { user_a_rsvp: decision } : { user_b_rsvp: decision };
-                const other = isUserA ? match.user_b_rsvp : match.user_a_rsvp;
-                if (decision === 'decline') {
-                    patch.status = 'cancelled';
-                } else if (decision === 'accept' && other === 'accept') {
-                    patch.status = 'waiting';
-                }
-
-                const { data, error } = await supabaseClient
-                    .from('matches')
-                    .update(patch)
-                    .eq('id', matchId)
-                    .select()
-                    .single();
-                if (error) throw error;
-                Object.assign(match, data);
-                if (match.meeting_date && !match.meeting_date_display) {
-                    try {
-                        const d = new Date(match.meeting_date + 'T12:00:00');
-                        const weekNames = ['日', '一', '二', '三', '四', '五', '六'];
-                        match.meeting_date_display = `${d.getMonth() + 1}月${d.getDate()}日（星期${weekNames[d.getDay()]}）`;
-                    } catch (_) {}
-                }
-                if (decision === 'decline') {
-                    myMatchesList = myMatchesList.filter(m => m.id !== matchId);
-                    showToast('已選擇不參加。可再拆新盲盒（唔會再配同一位）。', 'info');
-                    updateDrawSlotUI();
-                } else if (match.status === 'waiting' || match.status === 'confirmed') {
-                    showToast(`雙方已確認參加！進入等候階段：${match.meeting_date_display || ''} ${formatMeetingLabel(match.meeting_slot)}`, 'success');
-                } else {
-                    showToast('已送出「參加」，正在等候對方確認…', 'success');
-                }
-                renderMatchesList();
-            } catch (err) {
-                showToast(`回覆失敗：${err.message}`, 'error');
-            }
-        }
-
-        // 開啟專屬聊天室
-        async function openChatroom(matchId) {
-            const match = myMatchesList.find(m => m.id === matchId);
-            if (!match) return;
-            activeMatch = match;
-
-            const p = match.partner;
-            const age = new Date().getFullYear() - (p.birth_year || 1998);
-
-            document.getElementById('chat-partner-name').textContent = p.nickname;
-            document.getElementById('chat-partner-mbti').textContent = p.mbti;
-            document.getElementById('chat-match-score').textContent = `基礎契合度 ${match.compatibility_score}%`;
-            document.getElementById('chat-partner-meta').textContent = `${p.gender} · ${age}歲 · ${p.district} · ${p.dating_purpose}`;
-
-            document.getElementById('box-lobby-view').classList.add('hidden');
-            document.getElementById('chatroom-view').classList.remove('hidden');
-
-            updateContactExchangeUI();
-            await loadChatMessages();
-            subscribeToMatchRealtime(match);
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function closeChatroom() {
-            if (realtimeChannel) {
-                supabaseClient.removeChannel(realtimeChannel);
-                realtimeChannel = null;
-            }
-            activeMatch = null;
-            document.getElementById('chatroom-view').classList.add('hidden');
-            document.getElementById('box-lobby-view').classList.remove('hidden');
-            renderMatchesList();
-        }
-
-        // 更新「雙方同意交換社交聯絡方式」橫幅 UI
-        // 注意：對方 contact 永遠唔會預先存在 partner 物件；解鎖後先 RPC 攞
-        async function updateContactExchangeUI() {
-            if (!activeMatch || !currentUserProfile) return;
-            const token = ++contactFetchToken;
-            const matchSnapshot = activeMatch;
-
-            const isUserA = matchSnapshot.user_a === currentUserProfile.id;
-            const myConsent = isUserA ? matchSnapshot.user_a_consent_contact : matchSnapshot.user_b_consent_contact;
-            const partnerConsent = isUserA ? matchSnapshot.user_b_consent_contact : matchSnapshot.user_a_consent_contact;
-
-            const pendingBox = document.getElementById('exchange-pending-box');
-            const unlockedBox = document.getElementById('exchange-unlocked-box');
-            const descEl = document.getElementById('exchange-status-desc');
-            const btnEl = document.getElementById('consent-exchange-btn');
-            const btnText = document.getElementById('consent-btn-text');
-            const contactEl = document.getElementById('unlocked-partner-contact');
-
-            if (myConsent && partnerConsent) {
-                pendingBox.classList.add('hidden');
-                unlockedBox.classList.remove('hidden');
-                contactEl.textContent = '正在安全取得對方聯絡方式...';
-                const handleStr = await fetchUnlockedContact(matchSnapshot.id);
-                if (token !== contactFetchToken || activeMatch !== matchSnapshot) return; // 已有更新請求，丟棄舊結果
-                if (handleStr) {
-                    contactEl.textContent = handleStr;
-                } else {
-                    contactEl.textContent = '解鎖成功，但未能取得聯絡方式（請確認已部署 get_unlocked_contact RPC）';
-                }
-            } else {
-                if (token !== contactFetchToken) return;
-                pendingBox.classList.remove('hidden');
-                unlockedBox.classList.add('hidden');
-                contactEl.textContent = '-';
-
-                if (myConsent && !partnerConsent) {
-                    descEl.innerHTML = '<span class="text-violet-700 font-semibold">✅ 你已同意交換！正在等待對方按下同意...</span>';
-                    btnEl.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5';
-                    btnText.textContent = '取消同意';
-                } else if (!myConsent && partnerConsent) {
-                    descEl.innerHTML = '<span class="text-pink-600 font-bold">💌 對方已同意與你交換聯絡方式！按下同意立即解鎖：</span>';
-                    btnEl.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 text-white text-xs font-bold shadow animate-pulse flex items-center justify-center gap-1.5';
-                    btnText.textContent = '同意並立即解鎖';
-                } else {
-                    descEl.textContent = '聊得投契？雙方同時按下同意後，系統將自動揭曉彼此的社交帳號！';
-                    btnEl.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5';
-                    btnText.textContent = '我願意交換';
-                }
-            }
-            if (window.lucide) lucide.createIcons();
-        }
-
-        // 點擊「我願意交換 / 取消同意」按鈕
-        async function toggleContactConsent() {
-            if (!activeMatch || !currentUserProfile) return;
-
-            if (!currentUserProfile.contact_handle) {
-                showToast('請先到「我的靈魂檔案」填寫你的 IG / Telegram / WhatsApp 帳號，才能與對方交換喔！', 'error');
-                return;
-            }
-
-            const isUserA = activeMatch.user_a === currentUserProfile.id;
-            const currentVal = isUserA ? activeMatch.user_a_consent_contact : activeMatch.user_b_consent_contact;
-            const nextVal = !currentVal;
-
-            // 若為體驗模擬盲盒
-            if (activeMatch.is_demo) {
-                activeMatch.user_a_consent_contact = nextVal;
-                if (nextVal) {
-                    showToast('已發送交換請求！體驗對象將於 1.5 秒後同意解鎖...', 'info');
-                    updateContactExchangeUI();
-                    setTimeout(() => {
-                        if (activeMatch && activeMatch.is_demo && activeMatch.user_a_consent_contact) {
-                            activeMatch.user_b_consent_contact = true;
-                            updateContactExchangeUI();
-                            showToast('🎉 對方已同意！雙方的社交聯絡方式已成功解鎖！', 'success');
-                        }
-                    }, 1500);
-                } else {
-                    activeMatch.user_b_consent_contact = false;
-                    updateContactExchangeUI();
-                }
-                return;
-            }
-
-            // 真實 Supabase 資料庫更新
-            try {
-                const updateField = isUserA ? { user_a_consent_contact: nextVal } : { user_b_consent_contact: nextVal };
-                const { data, error } = await supabaseClient
-                    .from('matches')
-                    .update(updateField)
-                    .eq('id', activeMatch.id)
-                    .select()
-                    .single();
-
-                if (error) throw error;
-
-                activeMatch.user_a_consent_contact = data.user_a_consent_contact;
-                activeMatch.user_b_consent_contact = data.user_b_consent_contact;
-                updateContactExchangeUI();
-
-                if (data.user_a_consent_contact && data.user_b_consent_contact) {
-                    showToast('🎉 雙方均已同意！已為你們解鎖彼此的社交聯絡方式！', 'success');
-                }
-            } catch (err) {
-                console.error('更新同意狀態失敗:', err);
-                showToast(`操作失敗：${err.message}`, 'error');
-            }
-        }
-
-        function copyPartnerContact() {
-            const text = document.getElementById('unlocked-partner-contact').textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(`已複製「${text}」到剪貼簿！`, 'success');
-            });
-        }
-
-        // 載入聊天訊息
-        async function loadChatMessages() {
-            if (!activeMatch) return;
-            const container = document.getElementById('chat-messages');
-
-            if (activeMatch.is_demo) {
-                renderMessageBubbles(activeMatch.demo_messages || []);
-                return;
-            }
-
-            try {
-                const { data: msgs, error } = await supabaseClient
-                    .from('messages')
-                    .select('*')
-                    .eq('match_id', activeMatch.id)
-                    .order('created_at', { ascending: true });
-
-                if (error) throw error;
-                renderMessageBubbles(msgs || []);
-            } catch (err) {
-                console.error('載入訊息錯誤:', err);
-            }
-        }
-
-        function renderMessageBubbles(messages) {
-            const container = document.getElementById('chat-messages');
-            container.innerHTML = '';
-
-            if (messages.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-8 text-xs text-slate-400">
-                        <p class="mb-1">✨ 你們已成功配對！</p>
-                        <p>傳送第一句話，或點擊下方 AI 破冰話題開始對話吧</p>
-                    </div>`;
-                return;
-            }
-
-            messages.forEach(msg => {
-                const isMe = msg.sender_id === currentUserProfile.id;
-                const timeStr = new Date(msg.created_at).toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' });
-
-                const row = document.createElement('div');
-                row.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'}`;
-                row.innerHTML = `
-                    <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-sm ${
-                        isMe 
-                            ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white rounded-br-sm' 
-                            : 'bg-white text-slate-800 border border-slate-200/80 rounded-bl-sm'
-                    }">
-                        ${escapeHtml(msg.content)}
-                    </div>
-                    <span class="text-[10px] text-slate-400 mt-0.5 px-1">${timeStr}</span>
-                `;
-                container.appendChild(row);
-            });
-
-            container.scrollTop = container.scrollHeight;
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        function useIcebreaker(btnEl) {
-            const input = document.getElementById('chat-input');
-            input.value = btnEl.textContent.trim();
-            input.focus();
-        }
-
-        // 發送聊天訊息
-        document.getElementById('chat-send-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!activeMatch || !currentUserProfile) return;
-
-            const input = document.getElementById('chat-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            input.value = '';
-
-            // 體驗模式下的即時互動回覆
-            if (activeMatch.is_demo) {
-                activeMatch.demo_messages.push({
-                    id: 'm-' + Date.now(),
-                    sender_id: currentUserProfile.id,
-                    content: text,
-                    created_at: new Date().toISOString()
-                });
-                renderMessageBubbles(activeMatch.demo_messages);
-
-                setTimeout(() => {
-                    if (!activeMatch || !activeMatch.is_demo) return;
-                    const replies = [
-                        '哈哈好認同呀！我平時都係咁諗 😄',
-                        '聽落好正喎！如果你方便，我哋可以按上面「我願意交換」互加 IG 繼續傾呀～',
-                        '原來你都係咁！睇嚟 AI 幫我哋配對得真係好準 ✨'
-                    ];
-                    const randomReply = replies[Math.floor(Math.random() * replies.length)];
-                    activeMatch.demo_messages.push({
-                        id: 'm-' + Date.now(),
-                        sender_id: activeMatch.partner.id,
-                        content: randomReply,
-                        created_at: new Date().toISOString()
-                    });
-                    renderMessageBubbles(activeMatch.demo_messages);
-                }, 1000);
-                return;
-            }
-
-            // 真實 Supabase 寫入訊息
-            try {
-                const { error } = await supabaseClient
-                    .from('messages')
-                    .insert({
-                        match_id: activeMatch.id,
-                        sender_id: currentUserProfile.id,
-                        content: text
-                    });
-
-                if (error) throw error;
-                await loadChatMessages();
-            } catch (err) {
-                console.error('發送訊息失敗:', err);
-                showToast(`訊息發送失敗：${err.message}`, 'error');
-            }
-        });
-
-        // 訂閱 Supabase Realtime 即時監聽新訊息與解鎖狀態變更
-        function subscribeToMatchRealtime(match) {
-            if (realtimeChannel) {
-                supabaseClient.removeChannel(realtimeChannel);
-            }
-            if (match.is_demo) return;
-
-            realtimeChannel = supabaseClient
-                .channel(`match-room-${match.id}`)
-                .on('postgres_changes', {
-                    event: 'INSERT',
-                    schema: 'public',
-                    table: 'messages',
-                    filter: `match_id=eq.${match.id}`
-                }, () => {
-                    loadChatMessages();
-                })
-                .on('postgres_changes', {
-                    event: 'UPDATE',
-                    schema: 'public',
-                    table: 'matches',
-                    filter: `id=eq.${match.id}`
-                }, (payload) => {
-                    if (activeMatch && payload.new) {
-                        activeMatch.user_a_consent_contact = payload.new.user_a_consent_contact;
-                        activeMatch.user_b_consent_contact = payload.new.user_b_consent_contact;
-                        updateContactExchangeUI();
-                    }
-                })
-                .on('postgres_changes', {
-                    event: 'DELETE',
-                    schema: 'public',
-                    table: 'matches',
-                    filter: `id=eq.${match.id}`
-                }, () => {
-                    showToast('此配對已被解除。', 'info');
-                    closeChatroom();
-                    loadMyMatches();
-                })
-                .subscribe();
-        }
-
-        // ==================== 個人檔案檢視與編輯邏輯 ====================
-
-        function renderProfileView(data) {
-            const age = new Date().getFullYear() - data.birth_year;
-            document.getElementById('prof-nickname').textContent = data.nickname;
-            document.getElementById('prof-age-gender').textContent = `${data.gender} · ${age}歲 (期望對象 ${data.preferred_age_min}-${data.preferred_age_max}歲)`;
-            document.getElementById('prof-mbti').textContent = data.mbti;
-            document.getElementById('prof-district').textContent = data.district;
-            document.getElementById('prof-orientation').textContent = `${data.sexual_orientation} / 想識${data.looking_for}`;
-            document.getElementById('prof-purpose').textContent = data.dating_purpose;
-            const availEl = document.getElementById('prof-availability');
-            if (availEl) {
-                const av = data.availability || [];
-                availEl.textContent = av.length ? av.join('、') : '未設定（請編輯加入，否則難以配對）';
-            }
-            const foodEl = document.getElementById('prof-food');
-            if (foodEl) {
-                const fp = data.food_preferences || [];
-                foodEl.textContent = fp.length ? fp.join('、') : '未設定';
-            }
-            document.getElementById('prof-money').textContent = data.money_view;
-            document.getElementById('prof-lifestyle').textContent = data.lifestyle_view;
-            document.getElementById('prof-future').textContent = data.future_view;
-            document.getElementById('prof-bio').textContent = data.bio;
-
-            const contactText = data.contact_handle 
-                ? `${data.contact_platform || 'Instagram'}：${data.contact_handle}`
-                : '尚未設定（請點擊右上角編輯資料補充）';
-            document.getElementById('prof-contact').textContent = contactText;
-
-            const statusBadge = document.getElementById('prof-status-badge');
-            if (data.is_in_box !== false) {
-                statusBadge.textContent = '盲盒開啟中';
-                statusBadge.className = 'text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold';
-            } else {
-                statusBadge.textContent = '已暫停配對';
-                statusBadge.className = 'text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold';
-            }
-
-            const verifyBadge = document.getElementById('prof-verify-badge');
-            if (data.verification_status === 'verified') {
-                verifyBadge.textContent = '🛡️ 真人活體已認證';
-                verifyBadge.className = 'text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold';
-            } else if (data.verification_status === 'rejected') {
-                verifyBadge.textContent = '⚠️ 認證未通過，請重拍';
-                verifyBadge.className = 'text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-semibold';
-            } else if (data.verification_status === 'skipped') {
-                verifyBadge.textContent = 'Demo：已略過鏡頭認證';
-                verifyBadge.className = 'text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold';
-            } else {
-                verifyBadge.textContent = '⏳ 真人活體審核中';
-                verifyBadge.className = 'text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold';
-            }
-
-            const dbContainer = document.getElementById('prof-dealbreakers');
-            dbContainer.innerHTML = '';
-            if (Array.isArray(data.dealbreakers) && data.dealbreakers.length > 0) {
-                data.dealbreakers.forEach(item => {
-                    const span = document.createElement('span');
-                    span.className = 'px-2.5 py-1 bg-red-50 text-red-600 border border-red-100 rounded-full text-xs font-medium';
-                    span.textContent = `🚫 ${item}`;
-                    dbContainer.appendChild(span);
-                });
-            } else {
-                dbContainer.innerHTML = '<span class="text-slate-400 text-xs">無特別地雷，包容度極高 ✨</span>';
-            }
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function setSelectWithOther(selectId, inputId, value) {
-            const selectEl = document.getElementById(selectId);
-            const inputEl = document.getElementById(inputId);
-            const optionExists = Array.from(selectEl.options).some(opt => opt.value === value && opt.value !== 'other');
-            if (optionExists) {
-                selectEl.value = value;
-                inputEl.classList.add('hidden');
-                inputEl.required = false;
-                inputEl.value = '';
-            } else {
-                selectEl.value = 'other';
-                inputEl.classList.remove('hidden');
-                inputEl.required = true;
-                inputEl.value = value || '';
-            }
-        }
-
-        function enterEditMode() {
-            if (!currentUserProfile) return;
-            hideToast();
-            const p = currentUserProfile;
-
-            document.getElementById('edit-in-box').checked = p.is_in_box !== false;
-            document.getElementById('edit-contact-platform').value = p.contact_platform || 'Instagram';
-            document.getElementById('edit-contact-handle').value = p.contact_handle || '';
-            document.getElementById('edit-nickname').value = p.nickname || '';
-            document.getElementById('edit-birth-year').value = p.birth_year || 1998;
-            document.getElementById('edit-gender').value = p.gender || '男';
-            setSelectWithOther('edit-orientation', 'edit-orientation-other', p.sexual_orientation);
-            document.getElementById('edit-looking-for').value = (p.looking_for === '男' || p.looking_for === '女') ? p.looking_for : (p.gender === '男' ? '女' : '男');
-            document.getElementById('edit-orientation').value = '異性戀';
-            document.getElementById('edit-age-min').value = p.preferred_age_min || 18;
-            document.getElementById('edit-age-max').value = p.preferred_age_max || 50;
-            setSelectWithOther('edit-district', 'edit-district-other', p.district);
-            setSelectWithOther('edit-purpose', 'edit-purpose-other', p.dating_purpose);
-            document.getElementById('edit-mbti').value = p.mbti || '未測過 / 唔記得';
-            setSelectWithOther('edit-money', 'edit-money-other', p.money_view);
-            setSelectWithOther('edit-lifestyle', 'edit-lifestyle-other', p.lifestyle_view);
-            setSelectWithOther('edit-future', 'edit-future-other', p.future_view);
-            document.getElementById('edit-bio').value = p.bio || '';
-            setAvailabilityCheckboxes('edit', p.availability || []);
-            setFoodPrefCheckboxes('edit', p.food_preferences || []);
-
-            const presetValues = [];
-            const checkboxes = document.querySelectorAll('.edit-db-checkbox');
-            const userDbs = Array.isArray(p.dealbreakers) ? p.dealbreakers : [];
-
-            checkboxes.forEach(cb => {
-                presetValues.push(cb.value);
-                cb.checked = userDbs.includes(cb.value);
-            });
-            const customDbs = userDbs.filter(item => !presetValues.includes(item));
-            document.getElementById('edit-db-other-text').value = customDbs.join(', ');
-
-            document.getElementById('profile-view-mode').classList.add('hidden');
-            document.getElementById('profile-edit-form').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function cancelEditMode() {
-            hideToast();
-            document.getElementById('profile-edit-form').classList.add('hidden');
-            document.getElementById('profile-view-mode').classList.remove('hidden');
-        }
-
-        document.getElementById('profile-edit-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!currentUserProfile) return;
-            hideToast();
-
-            const btn = document.getElementById('save-profile-btn');
-            const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span>正在儲存更新...</span>';
-
-            const dealbreakers = [];
-            document.querySelectorAll('.edit-db-checkbox:checked').forEach(cb => dealbreakers.push(cb.value));
-            const customText = document.getElementById('edit-db-other-text').value.trim();
-            if (customText) {
-                customText.split(/[,，]/).map(s => s.trim()).filter(Boolean).forEach(s => dealbreakers.push(s));
-            }
-
-            const ageMin = parseInt(document.getElementById('edit-age-min').value, 10);
-            const ageMax = parseInt(document.getElementById('edit-age-max').value, 10);
-            if (Number.isFinite(ageMin) && Number.isFinite(ageMax) && ageMin > ageMax) {
-                showToast('期望年齡範圍的最小值不能大於最大值！', 'error');
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-                return;
-            }
-
-            const updatedFields = {
-                is_in_box: document.getElementById('edit-in-box').checked,
-                contact_platform: document.getElementById('edit-contact-platform').value,
-                contact_handle: document.getElementById('edit-contact-handle').value.trim(),
-                nickname: document.getElementById('edit-nickname').value.trim(),
-                gender: document.getElementById('edit-gender').value,
-                sexual_orientation: getFinalValue('edit-orientation', 'edit-orientation-other'),
-                looking_for: document.getElementById('edit-looking-for').value,
-                birth_year: parseInt(document.getElementById('edit-birth-year').value, 10),
-                preferred_age_min: ageMin,
-                preferred_age_max: ageMax,
-                district: getFinalValue('edit-district', 'edit-district-other'),
-                dating_purpose: getFinalValue('edit-purpose', 'edit-purpose-other'),
-                mbti: document.getElementById('edit-mbti').value,
-                money_view: getFinalValue('edit-money', 'edit-money-other'),
-                lifestyle_view: getFinalValue('edit-lifestyle', 'edit-lifestyle-other'),
-                future_view: getFinalValue('edit-future', 'edit-future-other'),
-                dealbreakers: dealbreakers,
-                bio: document.getElementById('edit-bio').value.trim(),
-                availability: collectAvailability('edit'),
-                food_preferences: collectFoodPrefs('edit'),
-                updated_at: new Date().toISOString()
-            };
-
-            if (!(updatedFields.availability || []).length) {
-                showToast('請至少選擇一個可約時間，否則系統難以配對。', 'error');
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-                return;
-            }
-            if (!(updatedFields.food_preferences || []).length) {
-                showToast('請至少選擇一種飲食喜好。', 'error');
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-                return;
-            }
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from('profiles')
-                    .update(updatedFields)
-                    .eq('id', currentUserProfile.id)
-                    .select(OWN_PROFILE_COLS)
-                    .single();
-
-                if (error) throw error;
-
-                currentUserProfile = data;
-                renderProfileView(data);
-                cancelEditMode();
-                showToast('靈魂盲盒檔案與私密聯絡方式已更新！', 'success');
-            } catch (err) {
-                console.error('更新檔案錯誤:', err);
-                showToast(`更新失敗：${err.message || '請稍後再試'}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-            }
-        });
-
-        async function handleLogout() {
-            if (realtimeChannel) {
-                supabaseClient.removeChannel(realtimeChannel);
-                realtimeChannel = null;
-            }
-            contactFetchToken++;
-            await supabaseClient.auth.signOut();
-            currentUserProfile = null;
-            myMatchesList = [];
-            activeMatch = null;
-            capturedSelfieBlob = null;
-            stopCamera();
-
-            // 清空註冊／登入表單，回到註冊首頁（步驟 1）
-            const regForm = document.getElementById('register-form');
-            const loginForm = document.getElementById('login-form');
-            if (regForm) regForm.reset();
-            if (loginForm) loginForm.reset();
-            updateStepUI(1);
-            // 隱藏「其他」輸入框
-            ['reg-orientation-other','reg-district-other','reg-purpose-other','reg-money-other','reg-lifestyle-other','reg-future-other'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) { el.classList.add('hidden'); el.required = false; el.value = ''; }
-            });
-            document.querySelectorAll('.reg-db-checkbox').forEach(cb => { cb.checked = false; });
-            const dbOther = document.getElementById('db-other-text');
-            if (dbOther) dbOther.value = '';
-
-            // 聊天室／大廳狀態重置
-            document.getElementById('chatroom-view').classList.add('hidden');
-            document.getElementById('box-lobby-view').classList.remove('hidden');
-            document.getElementById('matches-list').innerHTML = '';
-            document.getElementById('match-count-badge').classList.add('hidden');
-
-            document.getElementById('dashboard-container').classList.add('hidden');
-            document.getElementById('auth-card').classList.remove('hidden');
-            switchTab('register');  // 返回註冊／登入首頁（預設註冊 tab）
-            showToast('已安全登出，表單已清空。', 'info');
-        }
-
-        window.addEventListener('DOMContentLoaded', async () => {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (session && session.user) {
-                await loadUserProfile(session.user.id);
-            }
-        });
-
-        // PWA Service Worker
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('PWA Service Worker 註冊成功:', reg.scope))
-                    .catch(err => console.warn('PWA Service Worker 註冊失敗:', err));
-            });
-        }
-
-        let deferredPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const installBtn = document.getElementById('pwa-install-btn');
-            if (installBtn) installBtn.classList.remove('hidden');
-        });
-
-        async function installPWA() {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                document.getElementById('pwa-install-btn').classList.add('hidden');
-            }
-            deferredPrompt = null;
-        }
-    </script>
+    <input id="q" class="search" type="search" placeholder="搜尋標題…" enterkeyhint="search">
+    <div class="grid" id="list"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h3>推播訂閱</h3>
+  <p id="dlg-msg">處理中…</p>
+  <textarea id="sub" readonly></textarea>
+  <div class="ios-tip" id="ios-tip" hidden>
+    <strong>iPhone 提示：</strong> 必須先把本站「加入主畫面」才可收推播（iOS 16.4+）。Safari → 分享 → 加入主畫面，再開啟通知。
+  </div>
+  <div class="row" style="margin-top:12px;justify-content:flex-end">
+    <button id="copy" class="pri">複製</button>
+    <button id="close">關閉</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
