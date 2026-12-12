@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T17:40:40.770Z",
+  "updatedAt": "2026-12-12T16:32:21.128Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,124 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 12,
-    "開倉情報": 5,
+    "7-11": 2,
+    "優惠券": 15,
     "街頭推廣-新界": 1,
-    "OK": 2,
     "生日優惠": 1,
-    "7-11": 1
+    "OK": 1,
+    "開倉情報": 5
   },
   "items": [
+    {
+      "id": "7-eleven-mega-20261215",
+      "title": "7-Eleven 優惠｜各款雀巢MEGA雪糕批優惠$6 件",
+      "url": "https://www.jetsotoday.com/7-eleven-mega-20261215/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261212-MEGA.jpg",
+      "date": "Sat, 12 Dec 2026 13:55:05 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "eat-east-app-20261231",
+      "title": "波仔App 優惠活動 登記會員即時升級尊尚會員 消費享全年95折",
+      "url": "https://www.jetsotoday.com/eat-east-app-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/01/20260107-eat-east.jpg",
+      "date": "Sat, 12 Dec 2026 11:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "moomin-bus-202612",
+      "title": "Moomin姆明號巴士免費拎禮品｜影九巴1A線送小禮物！",
+      "url": "https://www.jetsotoday.com/moomin-bus-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-moomin.jpg",
+      "date": "Sat, 12 Dec 2026 10:41:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fairwood-poon-choi-20261230",
+      "title": "大快活冬至盆菜2026｜APP會員6人$519起！送紅蔥雞荔枝蝦球及$250券",
+      "url": "https://www.jetsotoday.com/fairwood-poon-choi-20261230/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261122-fairwood-pc.jpeg",
+      "date": "Sat, 12 Dec 2026 10:26:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "hong-kong-airlines-birthday-202606",
+      "title": "香港航空生日優惠 生日當日搭乘香港航空「6大生日禮遇」",
+      "url": "https://www.jetsotoday.com/hong-kong-airlines-birthday-202606/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/06/20260607-hkairlines-bday.jpg",
+      "date": "Sat, 12 Dec 2026 10:11:03 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "apm-starbucks-20261220",
+      "title": "觀塘apm聖誕打卡賞｜影Angry Molly即拎Starbucks $25 現金券",
+      "url": "https://www.jetsotoday.com/apm-starbucks-20261220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-apmHongKong.jpeg",
+      "date": "Sat, 12 Dec 2026 09:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "cosmart-blendies-202612",
+      "title": "CosMart新會員免費迎新禮遇｜零門檻登記即送Blendies雪糕換領券！",
+      "url": "https://www.jetsotoday.com/cosmart-blendies-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-CosMart.jpg",
+      "date": "Sat, 12 Dec 2026 09:26:01 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "matsuyafoods-beef-20261214",
+      "title": "松屋 8折優惠券｜番茄牛肉燴飯全系列無限次使用！堂食及外賣自取均可！",
+      "url": "https://www.jetsotoday.com/matsuyafoods-beef-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261207-matsuyafoods.jpg",
+      "date": "Sat, 12 Dec 2026 08:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "kolour-h-coins-20261231",
+      "title": "H COINS大派2億COINS｜日日玩遊戲賺高達13,000分！0分換$25萬優惠券",
+      "url": "https://www.jetsotoday.com/kolour-h-coins-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261127-Kolour.jpg",
+      "date": "Sat, 12 Dec 2026 07:41:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "dongpeng-gwp-202612",
+      "title": "東鵬飲料免費送1箱飲品｜註冊即拎優惠券！買滿$99連同免運費送上門",
+      "url": "https://www.jetsotoday.com/dongpeng-gwp-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261212-dongpeng.jpg",
+      "date": "Sat, 12 Dec 2026 05:06:49 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "watsons-mb188-20261212",
       "title": "屈臣氏雙12狂歡｜網店額外88折優惠、滿額優惠層層疊",
