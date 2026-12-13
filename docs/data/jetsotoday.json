@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T16:32:21.128Z",
+  "updatedAt": "2026-12-13T15:33:30.029Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,48 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "7-11": 2,
-    "優惠券": 15,
-    "街頭推廣-新界": 1,
-    "生日優惠": 1,
-    "OK": 1,
-    "開倉情報": 5
+    "OK": 2,
+    "優惠券": 11,
+    "街頭推廣-新界": 5,
+    "生日優惠": 3,
+    "開倉情報": 6,
+    "自助餐優惠": 1,
+    "7-11": 2
   },
   "items": [
+    {
+      "id": "mr-steak-20261220",
+      "title": "銅鑼灣Mr. Steak自助餐買一送一｜人均$205起！任食生蠔蟹腳龍蝦",
+      "url": "https://www.jetsotoday.com/mr-steak-20261220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261213-mr-steak.jpg",
+      "date": "Sun, 13 Dec 2026 07:01:06 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "silk-reindeers-202612",
+      "title": "絲茶Silk.尋鹿活動送$20現金券｜到分店搵齊3隻馴鹿即賞！每間分店可玩1次！",
+      "url": "https://www.jetsotoday.com/silk-reindeers-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261213-silk.jpg",
+      "date": "Sun, 13 Dec 2026 06:22:43 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "wellcome-grabtue-20261214",
+      "title": "惠康必搶星期二！免費領取電子換購券+$1換維他奶®鈣思寶® 15克高蛋白質朱古力豆乳",
+      "url": "https://www.jetsotoday.com/wellcome-grabtue-20261214/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261208-wellcome.jpeg",
+      "date": "Sun, 13 Dec 2026 00:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "7-eleven-mega-20261215",
       "title": "7-Eleven 優惠｜各款雀巢MEGA雪糕批優惠$6 件",
