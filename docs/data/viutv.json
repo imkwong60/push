@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T17:45:19.149Z",
-  "totalProgrammes": 1053,
+  "updatedAt": "2026-12-13T17:02:53.139Z",
+  "totalProgrammes": 1055,
   "dubProgrammes": 114,
   "freshDays": 45,
   "topics": [
@@ -10,24 +10,63 @@
     "新一集"
   ],
   "genreStats": {
-    "飲食": 55,
+    "綜藝": 193,
     "新聞": 12,
-    "兒童": 28,
     "生活資訊": 131,
+    "飲食": 55,
+    "兒童": 28,
+    "動漫": 3,
+    "體育": 23,
     "旅遊": 109,
-    "綜藝": 192,
     "劇集": 140,
-    "體育": 22,
     "電影": 7,
     "晚吹": 40,
     "實況娛樂": 278,
     "紀錄片": 8,
-    "動漫": 3,
     "其他": 3,
     "訪談": 24,
     "5週年": 1
   },
   "items": [
+    {
+      "id": "S202009170114644",
+      "programmeId": "S202009170114644",
+      "slug": "people-watching-variety-program-monitoring",
+      "title": "人類觀察學",
+      "titleEn": "People Watching Variety Program: Monitoring",
+      "url": "https://www.viu.tv/encore/people-watching-variety-program-monitoring",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202009/zh_tw/original_horizontal/s202009170114644.jpg",
+      "episodeNum": 80,
+      "episodesCount": 3,
+      "totalEpisodeNo": 85,
+      "schedule": "",
+      "synopsis": "“如果我是XX，你會怎麼做？”《人類觀察學》是一個有關率直反應概念題材的節目，它採訪了大街上的素人以及名人，並利用隱藏攝像頭捕捉被觀察者的反應。例如，如果一個受歡迎的名人打扮成普通的店員會怎樣呢？或者當一個略為微醉的丈夫決定問妻子是否愛他時，會發生什麼事情？她的反應會是什麼？她又會否作出回應？在這個節目裡，人們的坦率反應屢屢超乎想像。",
+      "tags": [
+        "日常生活",
+        "人性",
+        "價值觀",
+        "反應",
+        "實驗",
+        "實驗電視",
+        "小實驗",
+        "街頭實驗",
+        "日本"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
     {
       "id": "S202509180195790",
       "programmeId": "S202509180195790",
@@ -59,6 +98,39 @@
       "topics": [
         "粵語配音",
         "飲食"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202609070206106",
+      "programmeId": "S202609070206106",
+      "slug": "kamen-rider-my-th",
+      "title": "幪面超人 MY-TH",
+      "titleEn": "Kamen Rider MY-TH",
+      "url": "https://www.viu.tv/encore/kamen-rider-my-th",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206106.jpg",
+      "episodeNum": 13,
+      "episodesCount": 2,
+      "totalEpisodeNo": 50,
+      "schedule": "逢星期日 11:00AM",
+      "synopsis": "",
+      "tags": [
+        "日本",
+        "動漫",
+        "日本動漫"
+      ],
+      "genres": [
+        "動漫"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "Bandai 呈獻",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "動漫"
       ],
       "source": "programmes",
       "isDub": true
@@ -457,78 +529,6 @@
       "isDub": true
     },
     {
-      "id": "S202009170114644",
-      "programmeId": "S202009170114644",
-      "slug": "people-watching-variety-program-monitoring",
-      "title": "人類觀察學",
-      "titleEn": "People Watching Variety Program: Monitoring",
-      "url": "https://www.viu.tv/encore/people-watching-variety-program-monitoring",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202009/zh_tw/original_horizontal/s202009170114644.jpg",
-      "episodeNum": 79,
-      "episodesCount": 2,
-      "totalEpisodeNo": 85,
-      "schedule": "",
-      "synopsis": "“如果我是XX，你會怎麼做？”《人類觀察學》是一個有關率直反應概念題材的節目，它採訪了大街上的素人以及名人，並利用隱藏攝像頭捕捉被觀察者的反應。例如，如果一個受歡迎的名人打扮成普通的店員會怎樣呢？或者當一個略為微醉的丈夫決定問妻子是否愛他時，會發生什麼事情？她的反應會是什麼？她又會否作出回應？在這個節目裡，人們的坦率反應屢屢超乎想像。",
-      "tags": [
-        "日常生活",
-        "人性",
-        "價值觀",
-        "反應",
-        "實驗",
-        "實驗電視",
-        "小實驗",
-        "街頭實驗",
-        "日本"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202609070206106",
-      "programmeId": "S202609070206106",
-      "slug": "kamen-rider-my-th",
-      "title": "幪面超人 MY-TH",
-      "titleEn": "Kamen Rider MY-TH",
-      "url": "https://www.viu.tv/encore/kamen-rider-my-th",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609070206106.jpg",
-      "episodeNum": 12,
-      "episodesCount": 2,
-      "totalEpisodeNo": 50,
-      "schedule": "逢星期日 11:00AM",
-      "synopsis": "",
-      "tags": [
-        "日本",
-        "動漫",
-        "日本動漫"
-      ],
-      "genres": [
-        "動漫"
-      ],
-      "originalLanguage": "Japanese",
-      "sponsor": "Bandai 呈獻",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "動漫"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
       "id": "S202609140206324",
       "programmeId": "S202609140206324",
       "slug": "jonny-jetboy",
@@ -692,6 +692,38 @@
       "isDub": true
     },
     {
+      "id": "S202612020208848",
+      "programmeId": "S202612020208848",
+      "slug": "long-vacation-piano-competition",
+      "title": "屬於鋼琴的……悠長假期",
+      "titleEn": "Long Vacation Piano Competition",
+      "url": "https://www.viu.tv/encore/long-vacation-piano-competition",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208848.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "屬於鋼琴的……悠長假期",
+        "鋼琴",
+        "比賽"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-13T16:00:00.000Z",
+      "freshDate": "2026-12-13",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S201604010025024",
       "programmeId": "S201604010025024",
       "slug": "now-forum",
@@ -699,7 +731,7 @@
       "titleEn": "Now Forum",
       "url": "https://www.viu.tv/encore/now-forum",
       "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025024.jpg",
-      "episodeNum": 1035,
+      "episodeNum": 1036,
       "episodesCount": 26,
       "totalEpisodeNo": 1006,
       "schedule": "",
@@ -717,11 +749,117 @@
       ],
       "originalLanguage": "Cantonese",
       "sponsor": "",
-      "freshAt": "2026-12-11T16:00:00.000Z",
-      "freshDate": "2026-12-11",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
       "requiredLogin": false,
       "topics": [
         "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S201604010025164",
+      "programmeId": "S201604010025164",
+      "slug": "now-report",
+      "title": "經緯線",
+      "titleEn": "now Report",
+      "url": "https://www.viu.tv/encore/now-report",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025164.jpg",
+      "episodeNum": 534,
+      "episodesCount": 12,
+      "totalEpisodeNo": 602,
+      "schedule": "",
+      "synopsis": "《經緯線》由民生、政治、經濟、以至國際焦點，以求真和不偏不倚態度，記錄一個個人物故事，深入剖析各個社會議題，為社會把脈。",
+      "tags": [
+        "社會政治",
+        "民生",
+        "本地政治",
+        "議題"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S201910180095064",
+      "programmeId": "S201910180095064",
+      "slug": "chill-club",
+      "title": "CHILL CLUB",
+      "titleEn": "CHILL CLUB",
+      "url": "https://www.viu.tv/encore/chill-club",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201910/zh_tw/original_horizontal/s201910180095064.jpg",
+      "episodeNum": 335,
+      "episodesCount": 362,
+      "totalEpisodeNo": 347,
+      "schedule": "逢星期日 10:30PM",
+      "synopsis": "不同年代也會誕生著不同的流行曲。開心時，你會聽著某些流行曲；悲傷時，你會聽著某些流行曲，這些流行曲總伴隨著你我長成。《Chill Club》透過主持駱振偉，聯同每集不同嘉賓，唱出不同年代的流行曲，重塑各個觀眾對那些流行曲的情懷及回憶。而且，每一集都會有「新歌推介」，令觀眾也可得知現時最新的流行曲。",
+      "tags": [
+        "音樂",
+        "唱歌",
+        "音樂表演",
+        "流行曲",
+        "懷舊",
+        "隱世歌手",
+        "新歌"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": null,
+      "sponsor": "FWD 富衛保險呈獻",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202306130166084",
+      "programmeId": "S202306130166084",
+      "slug": "wish-you-good-health",
+      "title": "我想身體健康",
+      "titleEn": "Wish you good health",
+      "url": "https://www.viu.tv/encore/wish-you-good-health",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202306/zh_tw/original_horizontal/s202306130166084.jpg",
+      "episodeNum": 150,
+      "episodesCount": 150,
+      "totalEpisodeNo": 154,
+      "schedule": "",
+      "synopsis": "一次頭痛、流鼻水、咳嗽，看似是小病，其實可能屬於某一種嚴重疾病的失兆！大家應好好認識不同病症，以防患於未然，或及時對症下藥！本節目將搜羅各醫科常見的都市病，或奇難雜症，或觀眾難於啟齒的身體問題。每集針對一疾病主題，從不同角度，解答病症知識，破除醫學迷思！當中並邀請中西醫學家分享專業意見，一同挑戰並突破醫學界限！",
+      "tags": [
+        "健康",
+        "疾病",
+        "知識",
+        "醫生",
+        "營養師",
+        "治療師",
+        "健身教練",
+        "都市病"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "DrGo One Wellness 呈獻",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
       ],
       "source": "programmes",
       "isDub": false
@@ -748,11 +886,199 @@
       ],
       "originalLanguage": "Cantonese",
       "sponsor": "",
-      "freshAt": "2026-12-11T16:00:00.000Z",
-      "freshDate": "2026-12-11",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
       "requiredLogin": false,
       "topics": [
         "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202603130201124",
+      "programmeId": "S202603130201124",
+      "slug": "after-school-playtime",
+      "title": "放學玩啲咩",
+      "titleEn": "After School Playtime",
+      "url": "https://www.viu.tv/encore/after-school-playtime",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202603/zh_tw/original_horizontal/s202603130201124.jpg",
+      "episodeNum": 40,
+      "episodesCount": 40,
+      "totalEpisodeNo": 52,
+      "schedule": "逢星期日 5:30PM",
+      "synopsis": "放學玩啲咩？顧名思義就是指放學後進行的各種學習與體驗，例如運動、藝術、才藝發展或個人興趣探索，朋友仔放學後希望到外面更專業的場地、跟更資深的導師學習，接觸校園裡沒有的器材與課程，真正專注磨練自己的興趣與專長，吸收更多元的知識、技能與人生經驗。其實香港好多同學都身懷絕技、他們之所以出色，正是因為願意利用放學後的時間，在外堅持練習、不斷進步，把興趣變成自己的優勢。",
+      "tags": [
+        "放學",
+        "興趣",
+        "練習",
+        "學習"
+      ],
+      "genres": [
+        "兒童"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "兒童"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610230207665",
+      "programmeId": "S202610230207665",
+      "slug": "nba-26-27",
+      "title": "NBA 常規賽",
+      "titleEn": "NBA 26/27",
+      "url": "https://www.viu.tv/encore/nba-26-27",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610230207665.jpg",
+      "episodeNum": 2,
+      "episodesCount": 1,
+      "totalEpisodeNo": null,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "藍球",
+        "NBA (美國職業籃球聯賽)"
+      ],
+      "genres": [
+        "體育"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "體育"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610220207605",
+      "programmeId": "S202610220207605",
+      "slug": "silver-start-up",
+      "title": "銀色下半場",
+      "titleEn": "Silver Start-up",
+      "url": "https://www.viu.tv/encore/silver-start-up",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207605.jpg",
+      "episodeNum": 8,
+      "episodesCount": 8,
+      "totalEpisodeNo": 26,
+      "schedule": "逢星期日 8:30AM",
+      "synopsis": "當生命步入下半場，你選擇安靜退場，還是優雅轉身？在香港，長壽已是常態，但如何「活得好」才是真正的課題。本節目邀請「退而不休」的長者分享心路歷程。他們用行動證明，滿頭銀髮下藏著的是無窮的智慧與未熄的火種。從職場退下，他們在不同的領域重新定義「自我價值」——或是傳承手工藝，或是投身義工服務，或是挑戰自我極限。《銀色下半場》帶你走進這些銀髮族的日常，感受那份「老而不廢」的堅毅。我們希望鼓勵每一位觀眾：年齡只是生理時鐘，心態才是人生的指南針。 讓我們一起探尋，如何在漫長的歲月中，優雅地燃燒第二遍。",
+      "tags": [
+        "長者",
+        "知識",
+        "生活",
+        "退休",
+        "運動",
+        "銀色下半場"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610150207428",
+      "programmeId": "S202610150207428",
+      "slug": "a-new-zealand-food-story-s4",
+      "title": "尋味新西蘭",
+      "titleEn": "A New Zealand Food Story S4",
+      "url": "https://www.viu.tv/encore/a-new-zealand-food-story-s4",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610150207428.jpg",
+      "episodeNum": 6,
+      "episodesCount": 3,
+      "totalEpisodeNo": 7,
+      "schedule": "逢星期日 7:30PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "飲食"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202611130208346",
+      "programmeId": "S202611130208346",
+      "slug": "michael-portillos-long-weekends",
+      "title": "週末快閃歐遊",
+      "titleEn": "Michael Portillo's Long Weekends",
+      "url": "https://www.viu.tv/encore/michael-portillos-long-weekends",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611130208346.jpg",
+      "episodeNum": 2,
+      "episodesCount": 2,
+      "totalEpisodeNo": 18,
+      "schedule": "逢星期日 8:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "旅遊"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "旅遊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612020208847",
+      "programmeId": "S202612020208847",
+      "slug": "mbak-secret-spot",
+      "title": "印尼姐姐教路",
+      "titleEn": "Mbak Secret Spot",
+      "url": "https://www.viu.tv/encore/mbak-secret-spot",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208847.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 10,
+      "schedule": "逢星期日 8:00PM",
+      "synopsis": "印尼有 17,508 個島嶼，但你偏偏淨係識峇里？4 位在港打工多年嘅「姐姐」睇唔過眼，決定盡地主之誼，用最親切嘅廣東話，帶香港人重新認識佢哋嘅家鄉。「姐姐」絕對唔係普通導遊，唔跟風唔跟套路，上一秒睇緊婆羅浮屠，下一秒亂入婚禮跳舞。由居港印尼人 Indome 及姐姐湊大嘅Yoshi 同行，捐窿捐罅搵秘景，有驚有喜，有人情味亦有街頭風味，發掘最地道嘅印尼指南。",
+      "tags": [
+        "印尼姐姐教路",
+        "旅行",
+        "旅遊",
+        "印尼"
+      ],
+      "genres": [
+        "旅遊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-12T16:00:00.000Z",
+      "freshDate": "2026-12-12",
+      "requiredLogin": false,
+      "topics": [
+        "旅遊"
       ],
       "source": "programmes",
       "isDub": false
@@ -1038,8 +1364,8 @@
       "titleEn": "Medicine Online",
       "url": "https://www.viu.tv/encore/medicine-online",
       "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201603/zh_tw/original_horizontal/s201603310024984.jpg",
-      "episodeNum": 546,
-      "episodesCount": 12,
+      "episodeNum": 547,
+      "episodesCount": 13,
       "totalEpisodeNo": 522,
       "schedule": "逢星期五 5:30PM",
       "synopsis": "《杏林在線》採訪團隊每星期走訪各醫院的手術室及實驗室，深度探討不同的醫學問題，以及介紹各種醫療新科技，請來專家剖析和真實個案分享。我們的醫學顧問每集亦會為觀眾解答疑難。",
@@ -2324,145 +2650,6 @@
       "isDub": false
     },
     {
-      "id": "S201604010025164",
-      "programmeId": "S201604010025164",
-      "slug": "now-report",
-      "title": "經緯線",
-      "titleEn": "now Report",
-      "url": "https://www.viu.tv/encore/now-report",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201604/zh_tw/original_horizontal/s201604010025164.jpg",
-      "episodeNum": 533,
-      "episodesCount": 12,
-      "totalEpisodeNo": 602,
-      "schedule": "",
-      "synopsis": "《經緯線》由民生、政治、經濟、以至國際焦點，以求真和不偏不倚態度，記錄一個個人物故事，深入剖析各個社會議題，為社會把脈。",
-      "tags": [
-        "社會政治",
-        "民生",
-        "本地政治",
-        "議題"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S201910180095064",
-      "programmeId": "S201910180095064",
-      "slug": "chill-club",
-      "title": "CHILL CLUB",
-      "titleEn": "CHILL CLUB",
-      "url": "https://www.viu.tv/encore/chill-club",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201910/zh_tw/original_horizontal/s201910180095064.jpg",
-      "episodeNum": 334,
-      "episodesCount": 361,
-      "totalEpisodeNo": 347,
-      "schedule": "逢星期日 10:30PM",
-      "synopsis": "不同年代也會誕生著不同的流行曲。開心時，你會聽著某些流行曲；悲傷時，你會聽著某些流行曲，這些流行曲總伴隨著你我長成。《Chill Club》透過主持駱振偉，聯同每集不同嘉賓，唱出不同年代的流行曲，重塑各個觀眾對那些流行曲的情懷及回憶。而且，每一集都會有「新歌推介」，令觀眾也可得知現時最新的流行曲。",
-      "tags": [
-        "音樂",
-        "唱歌",
-        "音樂表演",
-        "流行曲",
-        "懷舊",
-        "隱世歌手",
-        "新歌"
-      ],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": null,
-      "sponsor": "FWD 富衛保險呈獻",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202306130166084",
-      "programmeId": "S202306130166084",
-      "slug": "wish-you-good-health",
-      "title": "我想身體健康",
-      "titleEn": "Wish you good health",
-      "url": "https://www.viu.tv/encore/wish-you-good-health",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202306/zh_tw/original_horizontal/s202306130166084.jpg",
-      "episodeNum": 149,
-      "episodesCount": 149,
-      "totalEpisodeNo": 154,
-      "schedule": "",
-      "synopsis": "一次頭痛、流鼻水、咳嗽，看似是小病，其實可能屬於某一種嚴重疾病的失兆！大家應好好認識不同病症，以防患於未然，或及時對症下藥！本節目將搜羅各醫科常見的都市病，或奇難雜症，或觀眾難於啟齒的身體問題。每集針對一疾病主題，從不同角度，解答病症知識，破除醫學迷思！當中並邀請中西醫學家分享專業意見，一同挑戰並突破醫學界限！",
-      "tags": [
-        "健康",
-        "疾病",
-        "知識",
-        "醫生",
-        "營養師",
-        "治療師",
-        "健身教練",
-        "都市病"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "DrGo One Wellness 呈獻",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202603130201124",
-      "programmeId": "S202603130201124",
-      "slug": "after-school-playtime",
-      "title": "放學玩啲咩",
-      "titleEn": "After School Playtime",
-      "url": "https://www.viu.tv/encore/after-school-playtime",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202603/zh_tw/original_horizontal/s202603130201124.jpg",
-      "episodeNum": 39,
-      "episodesCount": 39,
-      "totalEpisodeNo": 52,
-      "schedule": "逢星期日 5:30PM",
-      "synopsis": "放學玩啲咩？顧名思義就是指放學後進行的各種學習與體驗，例如運動、藝術、才藝發展或個人興趣探索，朋友仔放學後希望到外面更專業的場地、跟更資深的導師學習，接觸校園裡沒有的器材與課程，真正專注磨練自己的興趣與專長，吸收更多元的知識、技能與人生經驗。其實香港好多同學都身懷絕技、他們之所以出色，正是因為願意利用放學後的時間，在外堅持練習、不斷進步，把興趣變成自己的優勢。",
-      "tags": [
-        "放學",
-        "興趣",
-        "練習",
-        "學習"
-      ],
-      "genres": [
-        "兒童"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "兒童"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202608070205245",
       "programmeId": "S202608070205245",
       "slug": "sound-and-vision-s9",
@@ -2531,97 +2718,6 @@
       "requiredLogin": false,
       "topics": [
         "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610220207605",
-      "programmeId": "S202610220207605",
-      "slug": "silver-start-up",
-      "title": "銀色下半場",
-      "titleEn": "Silver Start-up",
-      "url": "https://www.viu.tv/encore/silver-start-up",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610220207605.jpg",
-      "episodeNum": 7,
-      "episodesCount": 7,
-      "totalEpisodeNo": 26,
-      "schedule": "逢星期日 8:30AM",
-      "synopsis": "當生命步入下半場，你選擇安靜退場，還是優雅轉身？在香港，長壽已是常態，但如何「活得好」才是真正的課題。本節目邀請「退而不休」的長者分享心路歷程。他們用行動證明，滿頭銀髮下藏著的是無窮的智慧與未熄的火種。從職場退下，他們在不同的領域重新定義「自我價值」——或是傳承手工藝，或是投身義工服務，或是挑戰自我極限。《銀色下半場》帶你走進這些銀髮族的日常，感受那份「老而不廢」的堅毅。我們希望鼓勵每一位觀眾：年齡只是生理時鐘，心態才是人生的指南針。 讓我們一起探尋，如何在漫長的歲月中，優雅地燃燒第二遍。",
-      "tags": [
-        "長者",
-        "知識",
-        "生活",
-        "退休",
-        "運動",
-        "銀色下半場"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202610150207428",
-      "programmeId": "S202610150207428",
-      "slug": "a-new-zealand-food-story-s4",
-      "title": "尋味新西蘭",
-      "titleEn": "A New Zealand Food Story S4",
-      "url": "https://www.viu.tv/encore/a-new-zealand-food-story-s4",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610150207428.jpg",
-      "episodeNum": 5,
-      "episodesCount": 3,
-      "totalEpisodeNo": 7,
-      "schedule": "逢星期日 7:30PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "飲食"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202611130208346",
-      "programmeId": "S202611130208346",
-      "slug": "michael-portillos-long-weekends",
-      "title": "週末快閃歐遊",
-      "titleEn": "Michael Portillo's Long Weekends",
-      "url": "https://www.viu.tv/encore/michael-portillos-long-weekends",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611130208346.jpg",
-      "episodeNum": 1,
-      "episodesCount": 1,
-      "totalEpisodeNo": 18,
-      "schedule": "逢星期日 8:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "旅遊"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-05T16:00:00.000Z",
-      "freshDate": "2026-12-05",
-      "requiredLogin": false,
-      "topics": [
-        "旅遊"
       ],
       "source": "programmes",
       "isDub": false
@@ -2857,34 +2953,6 @@
       "requiredLogin": true,
       "topics": [
         "紀錄片"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202608210205686",
-      "programmeId": "S202608210205686",
-      "slug": "great-continental-railway-journeys-s9",
-      "title": "歐洲鐵路深度遊",
-      "titleEn": "Great Continental Railway Journeys S9",
-      "url": "https://www.viu.tv/encore/great-continental-railway-journeys-s9",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608210205686.jpg",
-      "episodeNum": 10,
-      "episodesCount": 1,
-      "totalEpisodeNo": 10,
-      "schedule": "逢星期日 8:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "旅遊"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-11-28T16:00:00.000Z",
-      "freshDate": "2026-11-28",
-      "requiredLogin": true,
-      "topics": [
-        "旅遊"
       ],
       "source": "programmes",
       "isDub": false
@@ -3175,40 +3243,6 @@
       "requiredLogin": true,
       "topics": [
         "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609240206748",
-      "programmeId": "S202609240206748",
-      "slug": "mirror-ace",
-      "title": "MIRROR ACE",
-      "titleEn": "MIRROR ACE",
-      "url": "https://www.viu.tv/encore/mirror-ace",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609240206748.jpg",
-      "episodeNum": 15,
-      "episodesCount": 15,
-      "totalEpisodeNo": 15,
-      "schedule": "逢星期一至五 10:30PM",
-      "synopsis": "打破MIRROR 「純偶像」 標籤，透過與「世一」標準或「百人軍團」的ACE對決，展現MIRROR 12 人團魂及團隊協作上超越 ACE 等級實力 。",
-      "tags": [
-        " MIRROR ACE",
-        "MIRROR (男團)",
-        "團綜",
-        "團魂",
-        "遊戲"
-      ],
-      "genres": [
-        "實況娛樂"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "森下仁丹BIFINA SLIM益生菌 呈獻",
-      "freshAt": "2026-10-29T16:00:00.000Z",
-      "freshDate": "2026-10-29",
-      "requiredLogin": true,
-      "topics": [
-        "實況娛樂"
       ],
       "source": "programmes",
       "isDub": false
