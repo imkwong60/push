@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:22:30.826Z",
+  "updatedAt": "2026-12-13T22:34:33.042Z",
   "watches": [
     {
       "id": 1,
@@ -58,6 +58,21 @@
   ],
   "items": [
     {
+      "id": "4191550",
+      "title": "[突發]Uncle Roger終於同Jamie Oliver見面",
+      "url": "https://lihkg.com/thread/4191550/page/1",
+      "replies": 8,
+      "likes": 16,
+      "dislikes": 4,
+      "nickname": "艾凡",
+      "createdAt": "2026-12-13T16:22:00.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-13T22:34:33.032Z"
+    },
+    {
       "id": "4191183",
       "title": "突發：大J做人父母",
       "url": "https://lihkg.com/thread/4191183/page/1",
@@ -91,9 +106,9 @@
       "id": "4190913",
       "title": "一個華人係美國被殺 連總統都出聲話要嚴懲罪犯 反觀香港死左百幾人 市長同官員們都仲懶懶閒 唔怪得要移民",
       "url": "https://lihkg.com/thread/4190913/page/1",
-      "replies": 28,
-      "likes": 87,
-      "dislikes": 8,
+      "replies": 41,
+      "likes": 128,
+      "dislikes": 12,
       "nickname": "遙遙領先(起跑)",
       "createdAt": "2026-12-11T13:52:04.000Z",
       "keyword": "死左",
