@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:33:30.029Z",
+  "updatedAt": "2026-12-14T16:53:33.645Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,59 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "OK": 2,
-    "優惠券": 11,
-    "街頭推廣-新界": 5,
+    "優惠券": 12,
+    "7-11": 9,
     "生日優惠": 3,
-    "開倉情報": 6,
-    "自助餐優惠": 1,
-    "7-11": 2
+    "街頭推廣-新界": 2,
+    "OK": 1,
+    "開倉情報": 5
   },
   "items": [
+    {
+      "id": "7-eleven-juice-20261218",
+      "title": "7-Eleven快閃優惠｜7-SELECT 鮮果汁 $11 支（至12月18日）",
+      "url": "https://www.jetsotoday.com/7-eleven-juice-20261218/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261214-juice-scaled.jpg",
+      "date": "Mon, 14 Dec 2026 07:03:12 +0000",
+      "topics": [
+        "7-11",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-san-benedetto-20261215",
+      "title": "7-Eleven 優惠買任何7-SELECT和風の味三文治／水果三文治送聖碧濤意大利橙／檸檬汁氣泡飲料",
+      "url": "https://www.jetsotoday.com/7-eleven-san-benedetto-20261215/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261214-7-eleven.jpg",
+      "date": "Mon, 14 Dec 2026 05:36:14 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mtr-elements-20261227",
+      "title": "圓方聖誕打卡送$110禮遇！換Lady M蛋糕及現金券！（至12月27日）",
+      "url": "https://www.jetsotoday.com/mtr-elements-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261214-elements.jpg",
+      "date": "Mon, 14 Dec 2026 04:47:18 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-7-select-20261218",
+      "title": "7-Eleven 優惠｜買任何7-SELECT熱捲餅或熱狗（至12月18日）",
+      "url": "https://www.jetsotoday.com/7-eleven-7-select-20261218/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261214-7-SELECT.jpg",
+      "date": "Mon, 14 Dec 2026 04:43:56 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
     {
       "id": "mr-steak-20261220",
       "title": "銅鑼灣Mr. Steak自助餐買一送一｜人均$205起！任食生蠔蟹腳龍蝦",
