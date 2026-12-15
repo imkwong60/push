@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T16:53:33.645Z",
+  "updatedAt": "2026-12-15T21:14:01.912Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,113 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 12,
-    "7-11": 9,
-    "生日優惠": 3,
+    "優惠券": 10,
+    "7-11": 3,
+    "自助餐優惠": 4,
     "街頭推廣-新界": 2,
-    "OK": 1,
+    "OK": 2,
     "開倉情報": 5
   },
   "items": [
+    {
+      "id": "cafe-too-20261217",
+      "title": "港島香格里拉 cafe TOO咖啡廳自助餐限時快閃優惠低至買二送二",
+      "url": "https://www.jetsotoday.com/cafe-too-20261217/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-shangri-la.jpg",
+      "date": "Tue, 15 Dec 2026 17:01:05 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "taihing-pc-20270228",
+      "title": "太興盆菜環保回收計劃｜交回分店送 $20太興晚市小菜優惠券（至2027年2月27日）",
+      "url": "https://www.jetsotoday.com/taihing-pc-20270228/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-TaiHingHK.jpg",
+      "date": "Tue, 15 Dec 2026 16:02:13 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "suntaichung-20261222",
+      "title": "上海新大眾大閘蟹專門店旺角店限定招牌雞煲放題 二人同行平均 $60 位起",
+      "url": "https://www.jetsotoday.com/suntaichung-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-suntaichung.jpg",
+      "date": "Tue, 15 Dec 2026 15:23:43 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "shikietsu-20261222",
+      "title": "四季‧悅日本料理放題快閃優惠 無限時任食任飲三人同行平均 $329 位",
+      "url": "https://www.jetsotoday.com/shikietsu-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-shikietsu.jpg",
+      "date": "Tue, 15 Dec 2026 15:08:37 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "the-food-gallery-20261222",
+      "title": "香港朗廷酒店 The Food Gallery 聖誕節、除夕夜自助晚餐買一送一",
+      "url": "https://www.jetsotoday.com/the-food-gallery-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-the-food-gallery.jpg",
+      "date": "Tue, 15 Dec 2026 14:49:05 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "maxims-mx-20261216",
+      "title": "美心MX 70周年｜12月16日Eatizen會員專享全日全單7折優惠",
+      "url": "https://www.jetsotoday.com/maxims-mx-20261216/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-maximsmxhk.jpg",
+      "date": "Tue, 15 Dec 2026 11:50:15 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "nsew-calendar-202612",
+      "title": "nsew 門市免費換領「薩爾達傳說40週年」月曆海報",
+      "url": "https://www.jetsotoday.com/nsew-calendar-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-nsew.jpg",
+      "date": "Tue, 15 Dec 2026 09:54:16 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "watsons-moneyback-202612",
+      "title": "易賞錢會員12月專享福利｜免費拎屈臣氏$10優惠券",
+      "url": "https://www.jetsotoday.com/watsons-moneyback-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261214-watsons.jpg",
+      "date": "Tue, 15 Dec 2026 09:39:40 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mannings-jetso-20261216",
+      "title": "Mannings 萬寧「開心星期三」買任何3件產品滿$188送ECO WAY 環保濃縮地板清潔片 40 張",
+      "url": "https://www.jetsotoday.com/mannings-jetso-20261216/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-mannings-wed.jpg",
+      "date": "Tue, 15 Dec 2026 06:51:26 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "7-eleven-juice-20261218",
       "title": "7-Eleven快閃優惠｜7-SELECT 鮮果汁 $11 支（至12月18日）",
