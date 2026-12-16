@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T21:14:01.912Z",
+  "updatedAt": "2026-12-16T13:12:16.550Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,14 +10,82 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 10,
-    "7-11": 3,
-    "自助餐優惠": 4,
-    "街頭推廣-新界": 2,
-    "OK": 2,
-    "開倉情報": 5
+    "生日優惠": 1,
+    "OK": 1,
+    "7-11": 6,
+    "優惠券": 13,
+    "開倉情報": 6,
+    "街頭推廣-新界": 1,
+    "自助餐優惠": 1
   },
   "items": [
+    {
+      "id": "7-eleven-pickleball-20270117",
+      "title": "7-Eleven x 恒生信用卡優惠｜恒生特別版 Pickleball 球拍換購活動",
+      "url": "https://www.jetsotoday.com/7-eleven-pickleball-20270117/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261216-Pickleball.jpg",
+      "date": "Wed, 16 Dec 2026 10:58:46 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "ecliving-buffalo-20261220",
+      "title": "Buffalo牛頭牌 x Ideale Chef意美廚元朗開倉 廚具家電2折起",
+      "url": "https://www.jetsotoday.com/ecliving-buffalo-20261220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261216-ecliving.jpeg",
+      "date": "Wed, 16 Dec 2026 07:53:46 +0000",
+      "topics": [
+        "開倉情報"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-egg-20261217",
+      "title": "7-Eleven 優惠｜7仔食檔茶葉蛋2隻$7 免費送維他檸檬茶/菊花茶/氣泡茶/果汁",
+      "url": "https://www.jetsotoday.com/7-eleven-egg-20261217/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261216-7-eleven-egg.jpg",
+      "date": "Wed, 16 Dec 2026 06:59:44 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-keeta-20261227",
+      "title": "7-Eleven x Keeta 限時優惠外送滿 $300領券後即減$150",
+      "url": "https://www.jetsotoday.com/7-eleven-keeta-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261216-keeta.jpg",
+      "date": "Wed, 16 Dec 2026 05:46:31 +0000",
+      "topics": [
+        "7-11",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "north_dhc_express-202612",
+      "title": "北區地區康健站免費派發2027年年曆卡",
+      "url": "https://www.jetsotoday.com/north_dhc_express-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-north_dhc_express.jpg",
+      "date": "Wed, 16 Dec 2026 02:41:03 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fairwood-party-202612",
+      "title": "大快活「快活Party套餐」套餐低至63折​、PayMe 快閃優惠券抵上加抵",
+      "url": "https://www.jetsotoday.com/fairwood-party-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-fairwood-party.jpeg",
+      "date": "Wed, 16 Dec 2026 01:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "cafe-too-20261217",
       "title": "港島香格里拉 cafe TOO咖啡廳自助餐限時快閃優惠低至買二送二",
