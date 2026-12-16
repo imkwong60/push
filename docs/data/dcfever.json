@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:50:35.977Z",
+  "updatedAt": "2026-12-16T06:40:27.833Z",
   "watches": [
     {
       "id": "2c224092-e6bc-49c9-8753-4a179bcd8738",
@@ -19,6 +19,19 @@
     }
   ],
   "items": [
+    {
+      "id": "11209134",
+      "title": "SAMSUNG 16GB 2Rx4 PC3L-12800R DDR3 Se...",
+      "url": "https://www.dcfever.com/trading/view.php?id=11209134",
+      "priceText": "HK$250",
+      "image": "https://cdn03.dcfever.com/media/trade/26/12/16/9/607885_1797383853_1_sqt.jpg",
+      "price": 250,
+      "keyword": "G7",
+      "watchId": "e0f55695-a427-4daa-b3ab-e2a93b88cff7",
+      "watchIds": [
+        "e0f55695-a427-4daa-b3ab-e2a93b88cff7"
+      ]
+    },
     {
       "id": "11208212",
       "title": "SKG G7系列 智能腰部按摩儀 (2手)",
