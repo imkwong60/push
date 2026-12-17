@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T13:12:16.550Z",
+  "updatedAt": "2026-12-17T08:05:04.221Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,57 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "生日優惠": 1,
-    "OK": 1,
-    "7-11": 6,
-    "優惠券": 13,
+    "7-11": 4,
+    "優惠券": 7,
+    "OK": 5,
     "開倉情報": 6,
-    "街頭推廣-新界": 1,
-    "自助餐優惠": 1
+    "生日優惠": 1
   },
   "items": [
+    {
+      "id": "7-eleven-gelato-20261222",
+      "title": "7-Eleven 雪糕優惠｜Häagen-Dazs 迷你杯平均$18.7杯、雀巢多款產品平均$12件",
+      "url": "https://www.jetsotoday.com/7-eleven-gelato-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261217-7-eleven-02.jpg",
+      "date": "Thu, 17 Dec 2026 07:37:26 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-vitasoy-20261220",
+      "title": "OK便利店優惠維他奶®、鈣思寳® 指定產品買滿$40即享85折",
+      "url": "https://www.jetsotoday.com/circle-k-vitasoy-20261220/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261217-circlekhongkong.jpeg",
+      "date": "Wed, 16 Dec 2026 23:21:55 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-vita-tea-20261229",
+      "title": "7-Eleven 優惠買維他® 檸檬茶500毫升指定支裝產品買一送一（至12月29日）",
+      "url": "https://www.jetsotoday.com/7-eleven-vita-tea-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261217-7-Eleven-vita.jpg",
+      "date": "Wed, 16 Dec 2026 23:04:12 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-movenpick-20261222",
+      "title": "7-Eleven 優惠MOVENPICK碎朱古力雪糕100毫升買一送一",
+      "url": "https://www.jetsotoday.com/7-eleven-movenpick-20261222/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261216-MOVENPICK.jpg",
+      "date": "Wed, 16 Dec 2026 13:08:00 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
     {
       "id": "7-eleven-pickleball-20270117",
       "title": "7-Eleven x 恒生信用卡優惠｜恒生特別版 Pickleball 球拍換購活動",
