@@ -1,20 +1,194 @@
 {
-  "updatedAt": "2026-12-16T18:46:39.443Z",
+  "updatedAt": "2026-12-17T00:49:54.324Z",
   "sections": [
     {
       "name": "粤语动画",
       "url": "https://www.pantv.net/forum/yueyudonghua-1.html"
     },
     {
-      "name": "粤配纪录片",
-      "url": "https://www.pantv.net/forum/jilupian-1.html"
-    },
-    {
       "name": "粤语剧集",
       "url": "https://www.pantv.net/forum/drama-1.html"
+    },
+    {
+      "name": "粤配纪录片",
+      "url": "https://www.pantv.net/forum/jilupian-1.html"
     }
   ],
   "items": [
+    {
+      "id": "3382",
+      "title": "《凯特与米米兔S1》(2014) 粤语版 全26集 粤语 无字幕 1080P",
+      "url": "https://www.pantv.net/thread/3382-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3381",
+      "title": "《小怪兽阿蒙》(2020) 粤语版 全18集 粤语 无字幕 1080P",
+      "url": "https://www.pantv.net/thread/3381-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3375",
+      "title": "《史诺比上太空S2》(2021) 粤语版 全4集 粤英双语 无字幕 1080P",
+      "url": "https://www.pantv.net/thread/3375-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3368",
+      "title": "《超人狄奥特别总集篇 续．超越时空的问候》 粤语版 粤日双语 无字幕 1080P",
+      "url": "https://www.pantv.net/thread/3368-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3350",
+      "title": "《欢乐好声音》 粤英双语中字 1080P 百度网盘",
+      "url": "https://www.pantv.net/thread/3350-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3343",
+      "title": "《马达加斯加2：逃往非洲》 粤英双语中字 1080P 百度网盘",
+      "url": "https://www.pantv.net/thread/3343-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3342",
+      "title": "《马达加斯加》 粤英双语中字 1080P 百度网盘",
+      "url": "https://www.pantv.net/thread/3342-1-1.html",
+      "section": "粤语动画"
+    },
+    {
+      "id": "3372",
+      "title": "《申社长Project》 粤语版 全16集 粤韩双语 中文字幕 1080P",
+      "url": "https://www.pantv.net/thread/3372-1-1.html",
+      "section": "粤语剧集"
+    },
+    {
+      "id": "3371",
+      "title": "《日本第一的烂男人-我的假家人们》 粤语版 全11集 粤日双语 中文字幕 1080P",
+      "url": "https://www.pantv.net/thread/3371-1-1.html",
+      "section": "粤语剧集"
+    },
+    {
+      "id": "3366",
+      "title": "《奇幻潮》(2005) 粤语版 全19集 粤语 中文字幕 1080P",
+      "url": "https://www.pantv.net/thread/3366-1-1.html",
+      "section": "粤语剧集"
+    },
+    {
+      "id": "3278",
+      "title": "《走进摩纳哥》(Inside Monaco / Step into Monaco) [全3集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3278-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3277",
+      "title": "《走过浮华大地》(Pilgrimage of Wealth) [全10集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3277-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3276",
+      "title": "《智造美好生活》(Better Life Powered by Technology) [全10集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3276-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3275",
+      "title": "《职工头围用膳》(Staff Meal) [全13集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3275-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3274",
+      "title": "《造出个星球》(Building a Planet / How to Build a Planet) [全2集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3274-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3273",
+      "title": "《游游岛跳跳舞》(Island Hop, Step and Dance) [全4集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3273-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3272",
+      "title": "《隐世厨神》(Hidden Master Chefs) [全4集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3272-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3271",
+      "title": "《意外步出》(Unexpected Outings / Stepping Out) [全15集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3271-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3270",
+      "title": "《野性中印半岛》(Wild Indochina) [全5集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3270-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3269",
+      "title": "《野性智利》(Wild Chile) [全3集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3269-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3268",
+      "title": "《野性塔斯曼尼亚》(Wild Tasmania) [粤语版] 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3268-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3267",
+      "title": "《野性塔斯曼尼亚》(Wild Tasmania) [粤语版] 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3267-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3266",
+      "title": "《沿途有你》(Along the Way / Journey with You) [全6集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3266-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3265",
+      "title": "《雪板的尽头》(The End of Snowboard / Snowboarding Journey) [全10集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3265-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3264",
+      "title": "《行走的图腾》(Walking Totems / Living Totems) [全3集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3264-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3263",
+      "title": "《星级餐厅》(Star Restaurants / Michelin Guide) [全6集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3263-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3262",
+      "title": "《无心睡眠》(Sleepless Nights) [全17集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3262-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3261",
+      "title": "《无底黑洞》(Black Hole / The Bottomless Pit) [粤语版] 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3261-1-1.html",
+      "section": "粤配纪录片"
+    },
+    {
+      "id": "3260",
+      "title": "《搵鬼同你瞓》(Sleeping with Ghosts) [全13集] 粤语 720P [百度网盘]",
+      "url": "https://www.pantv.net/thread/3260-1-1.html",
+      "section": "粤配纪录片"
+    },
     {
       "id": "659",
       "title": "《热斗小马》粤国日三语版全61集 | 1080P高清+无字幕 | 粤语动画 | 百度网盘/夸克网盘",
