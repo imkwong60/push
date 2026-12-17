@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:46:11.793Z",
+  "updatedAt": "2026-12-17T07:58:53.695Z",
   "watches": [
     {
       "id": 1,
@@ -57,6 +57,36 @@
     }
   ],
   "items": [
+    {
+      "id": "4192833",
+      "title": "突發！聽日屎萊姆做speed導遊！",
+      "url": "https://lihkg.com/thread/4192833/page/1",
+      "replies": 8,
+      "likes": 1,
+      "dislikes": 7,
+      "nickname": "有殼的小龜頭",
+      "createdAt": "2026-12-17T06:30:57.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-17T07:58:53.688Z"
+    },
+    {
+      "id": "4192770",
+      "title": "（突發）繼鄺球鄺港智後  鄺港傑亦提上訴",
+      "url": "https://lihkg.com/thread/4192770/page/1",
+      "replies": 57,
+      "likes": 29,
+      "dislikes": 4,
+      "nickname": "mnmmnn",
+      "createdAt": "2026-12-17T04:04:37.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-17T07:58:53.688Z"
+    },
     {
       "id": "4192622",
       "title": "（突發）黃大仙港鐵站月台冒煙　現場傳臭膠味　大批乘客疏散",
