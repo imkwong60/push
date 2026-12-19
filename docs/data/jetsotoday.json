@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T07:46:03.939Z",
+  "updatedAt": "2026-12-19T07:29:07.608Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,13 +10,137 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "生日優惠": 2,
-    "街頭推廣-新界": 5,
-    "優惠券": 14,
-    "7-11": 2,
-    "開倉情報": 6
+    "自助餐優惠": 2,
+    "7-11": 3,
+    "優惠券": 12,
+    "OK": 4,
+    "街頭推廣-新界": 2,
+    "生日優惠": 1,
+    "開倉情報": 7
   },
   "items": [
+    {
+      "id": "lee-tung-20261227",
+      "title": "利東集團全新180分鐘雞煲火鍋點心放題5折 $128 位起",
+      "url": "https://www.jetsotoday.com/lee-tung-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261219-lee-tung.jpg",
+      "date": "Sat, 19 Dec 2026 06:49:53 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-pepsi-20261229",
+      "title": "7-Eleven 優惠買百事可樂500毫升樽裝3支送百事限定藝人襟章",
+      "url": "https://www.jetsotoday.com/7-eleven-pepsi-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261219-pesi.jpg",
+      "date": "Sat, 19 Dec 2026 05:53:26 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-sanrio-20261229",
+      "title": "7-Eleven印花換購活動｜Sanrio characters電子遊戲機！yuu積分+雙倍印花",
+      "url": "https://www.jetsotoday.com/7-eleven-sanrio-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261118-7-eleven-sanrio.jpg",
+      "date": "Sat, 19 Dec 2026 05:41:03 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "pici-20261231",
+      "title": "Pici現金券優惠｜出示圖片堂食滿$300即減$100！下午3時至閉店適用",
+      "url": "https://www.jetsotoday.com/pici-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261219-picihk.jpg",
+      "date": "Sat, 19 Dec 2026 05:01:04 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circlek-member-2026",
+      "title": "【OK便利店10週年】OK Stamp It全新積分計劃！最高$1賺2分換現金券",
+      "url": "https://www.jetsotoday.com/circlek-member-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/10/20261022-Circle-K-Hong-Kong.jpeg",
+      "date": "Sat, 19 Dec 2026 04:56:03 +0000",
+      "topics": [
+        "OK",
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "csl-tea-20261231",
+      "title": "【csl客戶優惠】免費換領東鵬無糖茶飲500ml！附領取步驟",
+      "url": "https://www.jetsotoday.com/csl-tea-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261113-csl.jpg",
+      "date": "Sat, 19 Dec 2026 04:11:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "starbucks-rewards-2026",
+      "title": "Starbucks® Rewards 會員計劃｜$1 賺1星！指定會員生日免費送中杯裝手調飲品",
+      "url": "https://www.jetsotoday.com/starbucks-rewards-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261105-starbucks-reward.jpg",
+      "date": "Sat, 19 Dec 2026 03:56:01 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "hanamusubi-omusubi-app-2026",
+      "title": "華御結生日月份禮遇 指定級別會員免費換領御結、湯品",
+      "url": "https://www.jetsotoday.com/hanamusubi-omusubi-app-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/06/20260601-HanaMusubiHK.jpg",
+      "date": "Sat, 19 Dec 2026 02:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-hp-20271229",
+      "title": "7-Eleven 優惠｜哈利波特分類帽甜筒買一送一（至12月29日）",
+      "url": "https://www.jetsotoday.com/7-eleven-hp-20271229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261218-7-eleven-HP.jpg",
+      "date": "Fri, 18 Dec 2026 16:12:12 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-digreen-20261230",
+      "title": "OK便利店優惠｜DIGREEN意式雪糕買一送一 平均低至 $16 件（至12月30日）",
+      "url": "https://www.jetsotoday.com/circle-k-digreen-20261230/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261218-circle-K.jpeg",
+      "date": "Fri, 18 Dec 2026 15:33:18 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mcdonalds-kt-20270117",
+      "title": "麥當勞啟德零售館新店｜買任何超值套餐免費升級加大、買任何食品滿$30免費送神秘玩具",
+      "url": "https://www.jetsotoday.com/mcdonalds-kt-20270117/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261218-mc-donald-KT-scaled.jpg",
+      "date": "Fri, 18 Dec 2026 15:19:39 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "okalo-gelato-202612",
       "title": "OKALO &#124; Gelato 意式雪糕 免費派發Gelato Pop活動（12月18日至12月19日）",
