@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:13:07.331Z",
+  "updatedAt": "2026-12-19T08:09:05.624Z",
   "watches": [
     {
       "id": "2c224092-e6bc-49c9-8753-4a179bcd8738",
@@ -19,6 +19,19 @@
     }
   ],
   "items": [
+    {
+      "id": "11210183",
+      "title": "Gamesir G7 Pro 8K PC 全新未拆封",
+      "url": "https://www.dcfever.com/trading/view.php?id=11210183",
+      "priceText": "HK$400",
+      "image": "https://cdn03.dcfever.com/media/trade/26/12/18/19/1054745_1797595003_1_sqt.jpg",
+      "price": 400,
+      "keyword": "G7",
+      "watchId": "e0f55695-a427-4daa-b3ab-e2a93b88cff7",
+      "watchIds": [
+        "e0f55695-a427-4daa-b3ab-e2a93b88cff7"
+      ]
+    },
     {
       "id": "11209134",
       "title": "SAMSUNG 16GB 2Rx4 PC3L-12800R DDR3 Se...",
