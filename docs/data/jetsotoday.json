@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:29:07.608Z",
+  "updatedAt": "2026-12-20T07:37:35.911Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,48 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "自助餐優惠": 2,
-    "7-11": 3,
-    "優惠券": 12,
-    "OK": 4,
+    "優惠券": 11,
+    "7-11": 6,
+    "自助餐優惠": 1,
+    "生日優惠": 2,
     "街頭推廣-新界": 2,
-    "生日優惠": 1,
-    "開倉情報": 7
+    "OK": 1,
+    "開倉情報": 6
   },
   "items": [
+    {
+      "id": "za-bank-bazaar-20261227",
+      "title": "ZA Bank 冬日中環海濱聖誕市集 免費換即製爆谷、送現金獎賞",
+      "url": "https://www.jetsotoday.com/za-bank-bazaar-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-za-bank.jpg",
+      "date": "Sun, 20 Dec 2026 01:41:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "the-one-harlans-20261227",
+      "title": "尖沙咀 The ONE Harlan&#039;s 海鮮半自助午餐買一送一 平均 $159 位",
+      "url": "https://www.jetsotoday.com/the-one-harlans-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261219-Harlan.jpg",
+      "date": "Sun, 20 Dec 2026 00:53:43 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "fairwood-card-20261227",
+      "title": "大快活長者咭優惠｜憑快活關愛長者咭即減$6！$49 買軟餐再送$10四市優惠券",
+      "url": "https://www.jetsotoday.com/fairwood-card-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261219-fairwood.jpeg",
+      "date": "Sat, 19 Dec 2026 09:05:59 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "lee-tung-20261227",
       "title": "利東集團全新180分鐘雞煲火鍋點心放題5折 $128 位起",
