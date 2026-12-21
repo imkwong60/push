@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T07:37:35.911Z",
+  "updatedAt": "2026-12-21T08:25:38.178Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,191 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 11,
-    "7-11": 6,
-    "自助餐優惠": 1,
-    "生日優惠": 2,
-    "街頭推廣-新界": 2,
-    "OK": 1,
-    "開倉情報": 6
+    "優惠券": 17,
+    "街頭推廣-新界": 9,
+    "自助餐優惠": 7,
+    "7-11": 3,
+    "OK": 10,
+    "開倉情報": 6,
+    "生日優惠": 2
   },
   "items": [
+    {
+      "id": "eattondumplings-20261221",
+      "title": "大埔逸東餃子免費派發禮物包予街坊長者",
+      "url": "https://www.jetsotoday.com/eattondumplings-20261221/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261221-eattondumplings-scaled.jpg",
+      "date": "Mon, 21 Dec 2026 07:58:17 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "vitasoy-202701",
+      "title": "維他奶®快閃港九鬧市熱點｜免費派熱維他奶低糖豆奶 + 超市優惠券",
+      "url": "https://www.jetsotoday.com/vitasoy-202701/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261221-vitasoy.jpeg",
+      "date": "Mon, 21 Dec 2026 05:32:50 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "nap-tea-20261221",
+      "title": "12月21日國際不摺棉被日｜再睡5分鐘「棉被厚奶蓋系列」免費加配料",
+      "url": "https://www.jetsotoday.com/nap-tea-20261221/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261221-napteazzz.jpeg",
+      "date": "Mon, 21 Dec 2026 01:19:10 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-7-select-20261223",
+      "title": "7-Eleven 優惠買任何7-SELECT極上或特上飯糰系列2件送聖碧濤青檸或西瓜味氣泡水",
+      "url": "https://www.jetsotoday.com/7-eleven-7-select-20261223/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261221-7-eleven.jpg",
+      "date": "Mon, 21 Dec 2026 01:04:26 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "wellcome-grabtue-20261221",
+      "title": "惠康超市必搶星期二｜+$1換購Meadows x 港嘢家麻辣牛坑腩味/椒鹽魷魚鬚味薯片",
+      "url": "https://www.jetsotoday.com/wellcome-grabtue-20261221/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-wellcome.jpeg",
+      "date": "Sun, 20 Dec 2026 14:26:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "the-sky-bar-20261224",
+      "title": "旺角 The Sky Bar 100分鐘任食牛扒買一送一、銅鑼灣 Mr. Steak買一送一",
+      "url": "https://www.jetsotoday.com/the-sky-bar-20261224/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261220-sky-bar.jpg",
+      "date": "Sun, 20 Dec 2026 12:42:58 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "circle-k-apollo-20261213",
+      "title": "OK便利店著數優惠｜阿波羅甜筒6件$39！平均$6.5件！（至12月13日）",
+      "url": "https://www.jetsotoday.com/circle-k-apollo-20261213/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261210-circle-K-300x300.jpeg",
+      "date": null,
+      "topics": [
+        "OK"
+      ],
+      "source": "s-ok"
+    },
+    {
+      "id": "circle-k-combo-20261202",
+      "title": "【Circle K抵食套餐低至$14】雞脾、Pizza全日供應",
+      "url": "https://www.jetsotoday.com/circle-k-combo-20261202/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261105-circle-K-300x300.jpeg",
+      "date": null,
+      "topics": [
+        "OK"
+      ],
+      "source": "s-circle"
+    },
+    {
+      "id": "circle-k-coke-20261202",
+      "title": "Circle K可口可樂™優惠｜買6支飲品送可口可樂™微縮街景積木盲盒！",
+      "url": "https://www.jetsotoday.com/circle-k-coke-20261202/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261119-circle-k-coke-300x300.jpeg",
+      "date": null,
+      "topics": [
+        "OK"
+      ],
+      "source": "s-circle"
+    },
+    {
+      "id": "circle-k-san-miguel-20261202",
+      "title": "Circle K生力啤酒優惠｜買指定生力滿$35送生力堅港味藍牙喇叭！",
+      "url": "https://www.jetsotoday.com/circle-k-san-miguel-20261202/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261118-circle-k-300x300.jpeg",
+      "date": null,
+      "topics": [
+        "OK"
+      ],
+      "source": "s-circle"
+    },
+    {
+      "id": "bp-international-20261208",
+      "title": "酒店自助餐快閃優惠｜龍堡園林閣$120任飲紅白酒！第 2 位 +$12！",
+      "url": "https://www.jetsotoday.com/bp-international-20261208/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261201-bp-international-300x300.jpg",
+      "date": null,
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "s-buffet"
+    },
+    {
+      "id": "sasatinnie-x-esther-bunny-202612",
+      "title": "莎莎sasatinnie x Esther Bunny街頭免費派面膜｜大派超過 10,000 片面膜！",
+      "url": "https://www.jetsotoday.com/sasatinnie-x-esther-bunny-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261210-sasahongkong-300x533.jpg",
+      "date": null,
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "s-street"
+    },
+    {
+      "id": "kobayashi-202612",
+      "title": "安美露街頭巡迴賞｜「觸背挑戰」贏取聖誕薑餅、迷你相機",
+      "url": "https://www.jetsotoday.com/kobayashi-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261211-kobayashi-300x375.jpg",
+      "date": null,
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "s-street"
+    },
+    {
+      "id": "hair-recipe-202612",
+      "title": "Hair Recipe免費派洗頭水｜街頭快閃活動 完成任務即送豐富禮品！",
+      "url": "https://www.jetsotoday.com/hair-recipe-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261203-Hair-Recipe-300x375.jpg",
+      "date": null,
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "s-street"
+    },
+    {
+      "id": "watsons-hyrox-20261212",
+      "title": "屈臣氏Watsons街頭免費派禮物｜12月12日Gym Bro小隊巡遊送護膚健康好禮",
+      "url": "https://www.jetsotoday.com/watsons-hyrox-20261212/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261209-watsons-300x375.jpg",
+      "date": null,
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "s-street"
+    },
+    {
+      "id": "salonpas-202612",
+      "title": "撒隆巴斯期間限定街頭快閃活動 免費派發精美禮品",
+      "url": "https://www.jetsotoday.com/salonpas-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261204-salonpashongkong-300x300.jpg",
+      "date": null,
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "s-street"
+    },
     {
       "id": "za-bank-bazaar-20261227",
       "title": "ZA Bank 冬日中環海濱聖誕市集 免費換即製爆谷、送現金獎賞",
