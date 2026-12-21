@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T08:17:06.640Z",
+  "updatedAt": "2026-12-21T16:35:43.831Z",
   "watches": [
     {
       "id": 1,
@@ -57,6 +57,21 @@
     }
   ],
   "items": [
+    {
+      "id": "4194242",
+      "title": "突發 朗豪坊斬人",
+      "url": "https://lihkg.com/thread/4194242/page/1",
+      "replies": 227,
+      "likes": 58,
+      "dislikes": 18,
+      "nickname": "只買角大",
+      "createdAt": "2026-12-21T08:39:47.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-21T16:35:43.823Z"
+    },
     {
       "id": "4193615",
       "title": "突發，俄羅斯鼠疫近況",
