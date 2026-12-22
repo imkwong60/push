@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T08:25:38.178Z",
+  "updatedAt": "2026-12-22T08:30:19.629Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,26 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 17,
-    "街頭推廣-新界": 9,
-    "自助餐優惠": 7,
-    "7-11": 3,
     "OK": 10,
+    "優惠券": 23,
+    "7-11": 6,
+    "生日優惠": 2,
+    "街頭推廣-新界": 7,
     "開倉情報": 6,
-    "生日優惠": 2
+    "自助餐優惠": 3
   },
   "items": [
+    {
+      "id": "mannings-jetso-20261223",
+      "title": "Mannings 萬寧「開心星期三」買任何3件產品滿$188送DoDoME 聖誕限定5D洗衣珠 (22個) 薰衣草爽身粉",
+      "url": "https://www.jetsotoday.com/mannings-jetso-20261223/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261222-mannings.jpg",
+      "date": "Tue, 22 Dec 2026 07:47:25 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "eattondumplings-20261221",
       "title": "大埔逸東餃子免費派發禮物包予街坊長者",
