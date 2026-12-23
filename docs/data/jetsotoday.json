@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:30:19.629Z",
+  "updatedAt": "2026-12-23T08:21:57.223Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,70 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "OK": 10,
-    "優惠券": 23,
     "7-11": 6,
-    "生日優惠": 2,
-    "街頭推廣-新界": 7,
+    "優惠券": 22,
+    "OK": 12,
     "開倉情報": 6,
-    "自助餐優惠": 3
+    "生日優惠": 2,
+    "自助餐優惠": 3,
+    "街頭推廣-新界": 7
   },
   "items": [
+    {
+      "id": "jollibee-hk-app-2026",
+      "title": "Jollibee快樂蜂免費送樂脆雞｜下載App即拎迎新券 免費樂脆雞+香芒蜜桃批+減$3優惠券",
+      "url": "https://www.jetsotoday.com/jollibee-hk-app-2026/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261223-jollibee.jpeg",
+      "date": "Wed, 23 Dec 2026 07:29:56 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "cafe-de-coral-namco-20270120",
+      "title": "大家樂 x NAMCO聯乘活動｜彩虹及增值賞擲中綠獎送焗豬扒飯文具！增值滿$300送優惠券",
+      "url": "https://www.jetsotoday.com/cafe-de-coral-namco-20270120/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261223-namco.jpeg",
+      "date": "Wed, 23 Dec 2026 06:59:18 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "zakura-mask-20261231",
+      "title": "Zakura Beauty 聖誕快問快答免費送ZAKURA人氣面膜",
+      "url": "https://www.jetsotoday.com/zakura-mask-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261217-Zakura.jpg",
+      "date": "Tue, 22 Dec 2026 18:56:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "octopus-7-eleven-20261231",
+      "title": "八達通App「嘟嘟賞」7-Eleven 消費滿$60送$10八達通增值額回贈",
+      "url": "https://www.jetsotoday.com/octopus-7-eleven-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261222-octopus-7-eleven.jpg",
+      "date": "Tue, 22 Dec 2026 12:59:08 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "imint-20261225",
+      "title": "I'MINT 聖誕街頭快閃活動免費派發咖啡糖（12月24日-12月25日）",
+      "url": "https://www.jetsotoday.com/imint-20261225/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261223-i-mint-300x372.jpg",
+      "date": null,
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "s-street"
+    },
     {
       "id": "mannings-jetso-20261223",
       "title": "Mannings 萬寧「開心星期三」買任何3件產品滿$188送DoDoME 聖誕限定5D洗衣珠 (22個) 薰衣草爽身粉",
