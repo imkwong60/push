@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T08:21:57.223Z",
+  "updatedAt": "2026-12-24T08:20:32.335Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,70 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "7-11": 6,
-    "優惠券": 22,
-    "OK": 12,
+    "優惠券": 17,
+    "7-11": 4,
+    "生日優惠": 4,
+    "街頭推廣-新界": 10,
     "開倉情報": 6,
-    "生日優惠": 2,
-    "自助餐優惠": 3,
-    "街頭推廣-新界": 7
+    "OK": 10,
+    "自助餐優惠": 3
   },
   "items": [
+    {
+      "id": "the-angle-xmas-20261226",
+      "title": "「觀塘霓光電音．聖誕美饌盛會」聖誕限定禮遇免費換領富豪雪糕券",
+      "url": "https://www.jetsotoday.com/the-angle-xmas-20261226/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261224-The-ANGLE.jpg",
+      "date": "Thu, 24 Dec 2026 07:59:27 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "cafe-de-coral-wechat-20270228",
+      "title": "大家樂 x WeChat Pay 消費獎賞｜優惠券禮包、迎新賞、WePoints積分",
+      "url": "https://www.jetsotoday.com/cafe-de-coral-wechat-20270228/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261218-CafedeCoralfastfood-wechat.jpeg",
+      "date": "Thu, 24 Dec 2026 07:56:03 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-gelato-20261229",
+      "title": "7-Eleven 雪糕優惠｜MÖVENPICK、阿奇儂多款口味雪糕產品優惠",
+      "url": "https://www.jetsotoday.com/7-eleven-gelato-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261224-7-eleven-gelato-01.jpg",
+      "date": "Thu, 24 Dec 2026 06:17:12 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-foodpanda-20261231",
+      "title": "7-Eleven 超著數foodpanda限時優惠｜訂購外送滿 $150即享55折（至12月31日）",
+      "url": "https://www.jetsotoday.com/7-eleven-foodpanda-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261218-7-Eleven.jpg",
+      "date": "Thu, 24 Dec 2026 05:41:02 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "cafe-de-coral-pot-202612",
+      "title": "大家樂熱辣辣煲仔飯加$8原煲外賣 送$12晚市優惠券",
+      "url": "https://www.jetsotoday.com/cafe-de-coral-pot-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261224-cafe-de-coral-pot.jpeg",
+      "date": "Thu, 24 Dec 2026 00:09:22 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "jollibee-hk-app-2026",
       "title": "Jollibee快樂蜂免費送樂脆雞｜下載App即拎迎新券 免費樂脆雞+香芒蜜桃批+減$3優惠券",
