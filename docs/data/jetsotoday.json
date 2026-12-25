@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:20:32.335Z",
+  "updatedAt": "2026-12-25T08:36:21.433Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,48 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 17,
+    "優惠券": 22,
+    "自助餐優惠": 4,
     "7-11": 4,
-    "生日優惠": 4,
+    "OK": 13,
     "街頭推廣-新界": 10,
-    "開倉情報": 6,
-    "OK": 10,
-    "自助餐優惠": 3
+    "生日優惠": 4,
+    "開倉情報": 7
   },
   "items": [
+    {
+      "id": "fairwood-xmas26-20261230",
+      "title": "大快活開APP輸入優惠碼免費換領茶市免費指定小食APP優惠券",
+      "url": "https://www.jetsotoday.com/fairwood-xmas26-20261230/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261225-fairwood.jpeg",
+      "date": "Fri, 25 Dec 2026 08:27:44 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "foodpanda-pu90off-20261231",
+      "title": "foodpanda 限時外賣自取優惠｜每日開App搶優惠券1折優惠",
+      "url": "https://www.jetsotoday.com/foodpanda-pu90off-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261225-foodpanda.jpeg",
+      "date": "Fri, 25 Dec 2026 07:12:56 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "taipomegamall-20261225",
+      "title": "大埔超級城聖誕快閃禮遇｜任何即日電子消費免費換領聖誕老人氣球",
+      "url": "https://www.jetsotoday.com/taipomegamall-20261225/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261224-taipomegamall.jpeg",
+      "date": "Thu, 24 Dec 2026 09:09:00 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
     {
       "id": "the-angle-xmas-20261226",
       "title": "「觀塘霓光電音．聖誕美饌盛會」聖誕限定禮遇免費換領富豪雪糕券",
