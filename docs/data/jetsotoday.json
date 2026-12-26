@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:36:21.433Z",
+  "updatedAt": "2026-12-26T08:11:30.507Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,37 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 22,
+    "優惠券": 19,
+    "7-11": 6,
     "自助餐優惠": 4,
-    "7-11": 4,
-    "OK": 13,
-    "街頭推廣-新界": 10,
+    "街頭推廣-新界": 9,
     "生日優惠": 4,
-    "開倉情報": 7
+    "OK": 10,
+    "開倉情報": 6
   },
   "items": [
+    {
+      "id": "ywca-tsw-202612",
+      "title": "女青天水圍綜合社會服務處 免費派發2027行事曆記事簿",
+      "url": "https://www.jetsotoday.com/ywca-tsw-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261226-ywca.jpeg",
+      "date": "Sat, 26 Dec 2026 00:45:41 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "wingninnoodle-20270101",
+      "title": "永年士多會員優惠｜招牌食神麵第二份半價、永年金牌大碗麵®買一送一",
+      "url": "https://www.jetsotoday.com/wingninnoodle-20270101/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261225-wingninnoodle.jpg",
+      "date": "Fri, 25 Dec 2026 15:14:23 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "fairwood-xmas26-20261230",
       "title": "大快活開APP輸入優惠碼免費換領茶市免費指定小食APP優惠券",
