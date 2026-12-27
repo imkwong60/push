@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T08:11:30.507Z",
+  "updatedAt": "2026-12-27T08:14:04.197Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,48 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 19,
-    "7-11": 6,
-    "自助餐優惠": 4,
+    "優惠券": 15,
     "街頭推廣-新界": 9,
-    "生日優惠": 4,
-    "OK": 10,
-    "開倉情報": 6
+    "7-11": 1,
+    "OK": 11,
+    "自助餐優惠": 4,
+    "開倉情報": 6,
+    "生日優惠": 2
   },
   "items": [
+    {
+      "id": "circle-k-mm-20261230",
+      "title": "OK便利店優惠買指定瑪氏朱古力產品 滿$40送 M&#038;M&#039;S®限量經典波點設計中筒襪",
+      "url": "https://www.jetsotoday.com/circle-k-mm-20261230/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261226-circlekhongkong.jpeg",
+      "date": "Sat, 26 Dec 2026 15:47:03 +0000",
+      "topics": [
+        "OK"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "jointedheart-20261227",
+      "title": "譚仔雲南米線開APP 惠顧滿$65即送免費「蔥油雞脾」",
+      "url": "https://www.jetsotoday.com/jointedheart-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261226-Jointedheart.jpeg",
+      "date": "Sat, 26 Dec 2026 15:27:13 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "gloucester-luk-kwok-20261227",
+      "title": "灣仔六國酒店 Le Menu 龍蝦佛跳牆自助晚餐快閃低至44折",
+      "url": "https://www.jetsotoday.com/gloucester-luk-kwok-20261227/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261220-gloucester-luk-kwok.jpg",
+      "date": "Sat, 26 Dec 2026 13:11:03 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
     {
       "id": "ywca-tsw-202612",
       "title": "女青天水圍綜合社會服務處 免費派發2027行事曆記事簿",
