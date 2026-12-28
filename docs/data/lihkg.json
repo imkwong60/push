@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:11:28.037Z",
+  "updatedAt": "2026-12-28T17:29:12.957Z",
   "watches": [
     {
       "id": 1,
@@ -58,6 +58,21 @@
   ],
   "items": [
     {
+      "id": "4196271",
+      "title": "【突發】特朗普：美國將與中國爆發第三次世界大戰",
+      "url": "https://lihkg.com/thread/4196271/page/1",
+      "replies": 112,
+      "likes": 9,
+      "dislikes": 76,
+      "nickname": "習總書記",
+      "createdAt": "2026-12-27T23:30:47.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-28T17:29:12.949Z"
+    },
+    {
       "id": "4195273",
       "title": "未有得上網無Netflix 嘅年代，當時d香港人係點過聖誕節架？",
       "url": "https://lihkg.com/thread/4195273/page/1",
@@ -76,9 +91,9 @@
       "id": "4195213",
       "title": "邊個話機票要早啲買",
       "url": "https://lihkg.com/thread/4195213/page/1",
-      "replies": 46,
-      "likes": 30,
-      "dislikes": 10,
+      "replies": 70,
+      "likes": 77,
+      "dislikes": 21,
       "nickname": "用屁股好過用腦",
       "createdAt": "2026-12-24T08:36:20.000Z",
       "keyword": "機票",
