@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:23:18.017Z",
+  "updatedAt": "2026-12-29T09:07:29.444Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,15 +10,80 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 20,
-    "OK": 11,
-    "生日優惠": 2,
-    "7-11": 5,
-    "街頭推廣-新界": 8,
-    "開倉情報": 6,
-    "自助餐優惠": 3
+    "優惠券": 11,
+    "街頭推廣-新界": 2,
+    "自助餐優惠": 1,
+    "7-11": 3,
+    "OK": 2,
+    "開倉情報": 6
   },
   "items": [
+    {
+      "id": "uny-cny-20270101",
+      "title": "UNY 生活創庫新春祭慶祝活動｜全線分店指定時段免費派發紅白大福餅",
+      "url": "https://www.jetsotoday.com/uny-cny-20270101/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261229-UNY.jpg",
+      "date": "Tue, 29 Dec 2026 08:04:38 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "mannings-jetso-wed-20261230",
+      "title": "Mannings 萬寧「開心星期三」買任何3件產品滿$188送Casablanca Minions 四季纖柔絨毛毯",
+      "url": "https://www.jetsotoday.com/mannings-jetso-wed-20261230/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261229-mannings-FB.jpg",
+      "date": "Tue, 29 Dec 2026 07:52:50 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "a-1-bakery-20270101",
+      "title": "【A-1 Bakery優惠】免費登記新會員！即送PacPack 牛肉碎咖哩",
+      "url": "https://www.jetsotoday.com/a-1-bakery-20270101/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261229-A-1-Bakery.jpeg",
+      "date": "Tue, 29 Dec 2026 06:15:29 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "eaton-astor-20261231",
+      "title": "香港逸東酒店Eaton HK｜普慶餐廳 The Astor 自助午餐、自助晚餐獨家優惠",
+      "url": "https://www.jetsotoday.com/eaton-astor-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261229-eaton-hk-the-astor.jpg",
+      "date": "Tue, 29 Dec 2026 05:27:47 +0000",
+      "topics": [
+        "自助餐優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "donki-oshima-tsubaki-202612",
+      "title": "日本人氣大島樁山茶花修護美髮油 指定DONKI分店免費派發試用裝",
+      "url": "https://www.jetsotoday.com/donki-oshima-tsubaki-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261222-sundaymore.jpg",
+      "date": "Mon, 28 Dec 2026 11:26:02 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "parknshop-stamp-20261231",
+      "title": "百佳SELECT佳之選買滿$50儲印花｜儲滿5個免費換$20門市電子券",
+      "url": "https://www.jetsotoday.com/parknshop-stamp-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261228-parknshop.jpeg",
+      "date": "Mon, 28 Dec 2026 11:16:45 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "godiva-20261230",
       "title": "GODIVA黑巧克力味軟雪糕買一送一｜贈送雪糕可拎券一週內用（12月29日至12月30日）",
