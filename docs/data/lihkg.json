@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:36:57.383Z",
+  "updatedAt": "2026-12-30T08:54:38.466Z",
   "watches": [
     {
       "id": 1,
@@ -57,6 +57,81 @@
     }
   ],
   "items": [
+    {
+      "id": "4197057",
+      "title": "點解眼瞓時打喊露會出現突發性長期扯旗 ?",
+      "url": "https://lihkg.com/thread/4197057/page/1",
+      "replies": 18,
+      "likes": 0,
+      "dislikes": 3,
+      "nickname": "思覺門生",
+      "createdAt": "2026-12-30T08:27:38.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-30T08:54:38.460Z"
+    },
+    {
+      "id": "4196979",
+      "title": "英國記者實試「極限一日遊」：48小時來回曼徹斯特/香港，消費£99.5(唔計機票)",
+      "url": "https://lihkg.com/thread/4196979/page/1",
+      "replies": 56,
+      "likes": 17,
+      "dislikes": 82,
+      "nickname": "超級無敵我愛你",
+      "createdAt": "2026-12-30T03:58:59.000Z",
+      "keyword": "機票",
+      "watchIds": [
+        "9"
+      ],
+      "firstSeen": "2026-12-30T08:54:38.460Z"
+    },
+    {
+      "id": "4196978",
+      "title": "[突發] 九龍塘站乜事",
+      "url": "https://lihkg.com/thread/4196978/page/1",
+      "replies": 161,
+      "likes": 11,
+      "dislikes": 3,
+      "nickname": "勿以累聚",
+      "createdAt": "2026-12-30T03:58:28.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-30T08:54:38.460Z"
+    },
+    {
+      "id": "4196975",
+      "title": "突發！露閪 coser 自殺！",
+      "url": "https://lihkg.com/thread/4196975/page/1",
+      "replies": 235,
+      "likes": 10,
+      "dislikes": 42,
+      "nickname": "要靜去自修室啦屌",
+      "createdAt": "2026-12-30T03:54:18.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-30T08:54:38.460Z"
+    },
+    {
+      "id": "4196936",
+      "title": "（突發！！！）動漫節捽碟個女仔琴晚自殺",
+      "url": "https://lihkg.com/thread/4196936/page/1",
+      "replies": 121,
+      "likes": 16,
+      "dislikes": 53,
+      "nickname": "仲有三組啊咪撚煩",
+      "createdAt": "2026-12-30T01:20:08.000Z",
+      "keyword": "突發",
+      "watchIds": [
+        "7"
+      ],
+      "firstSeen": "2026-12-30T08:54:38.460Z"
+    },
     {
       "id": "4196792",
       "title": "突發     姜濤出咗事",
