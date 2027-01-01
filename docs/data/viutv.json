@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T10:14:03.398Z",
-  "totalProgrammes": 1067,
+  "updatedAt": "2027-01-01T10:44:01.088Z",
+  "totalProgrammes": 1066,
   "dubProgrammes": 115,
   "freshDays": 45,
   "topics": [
@@ -10,19 +10,19 @@
     "新一集"
   ],
   "genreStats": {
-    "綜藝": 197,
     "新聞": 11,
-    "生活資訊": 131,
-    "劇集": 141,
+    "綜藝": 199,
+    "生活資訊": 127,
+    "電影": 13,
     "兒童": 26,
-    "晚吹": 40,
+    "劇集": 141,
     "旅遊": 110,
     "飲食": 55,
-    "紀錄片": 10,
     "實況娛樂": 279,
+    "晚吹": 40,
+    "紀錄片": 10,
     "其他": 4,
     "動漫": 4,
-    "電影": 12,
     "體育": 22,
     "訪談": 24,
     "5週年": 1
@@ -36,7 +36,7 @@
       "titleEn": "My Little Pony: Tell Your Tale S1",
       "url": "https://www.viu.tv/encore/my-little-pony-tell-your-tale-s1",
       "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611240208608.jpg",
-      "episodeNum": 10,
+      "episodeNum": 11,
       "episodesCount": 5,
       "totalEpisodeNo": 14,
       "schedule": "逢星期四至五 5:00PM",
@@ -50,8 +50,8 @@
       ],
       "originalLanguage": "English",
       "sponsor": "",
-      "freshAt": "2026-12-30T16:00:00.000Z",
-      "freshDate": "2026-12-30",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
       "requiredLogin": false,
       "topics": [
         "粵語配音",
@@ -68,8 +68,8 @@
       "titleEn": "For Eagle Brothers",
       "url": "https://www.viu.tv/encore/for-eagle-brothers",
       "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611090208186.jpg",
-      "episodeNum": 34,
-      "episodesCount": 34,
+      "episodeNum": 35,
+      "episodesCount": 35,
       "totalEpisodeNo": 156,
       "schedule": "逢星期一至五 6:30PM",
       "synopsis": "劇集講述傳承三代、釀造傳統酒的釀酒廠「老鷹釀酒坊」中，個性十足的五兄弟，和才結婚十天就成為寡婦兼一家之主的大嫂之間，有著他們獨特配方的家庭故事 。",
@@ -85,8 +85,42 @@
       ],
       "originalLanguage": "Korean",
       "sponsor": "",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "劇集"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202612020208846",
+      "programmeId": "S202612020208846",
+      "slug": "queen-of-divorce",
+      "title": "離婚解決組",
+      "titleEn": "Queen of Divorce",
+      "url": "https://www.viu.tv/encore/queen-of-divorce",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208846.jpg",
+      "episodeNum": 18,
+      "episodesCount": 18,
+      "totalEpisodeNo": 18,
+      "schedule": "逢星期一至五 8:30PM",
+      "synopsis": "",
+      "tags": [
+        "韓國",
+        "韓劇",
+        "婚姻",
+        "劇集"
+      ],
+      "genres": [
+        "劇集"
+      ],
+      "originalLanguage": "Korean",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
       "requiredLogin": false,
       "topics": [
         "粵語配音",
@@ -123,40 +157,6 @@
       "topics": [
         "粵語配音",
         "兒童"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202612020208846",
-      "programmeId": "S202612020208846",
-      "slug": "queen-of-divorce",
-      "title": "離婚解決組",
-      "titleEn": "Queen of Divorce",
-      "url": "https://www.viu.tv/encore/queen-of-divorce",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208846.jpg",
-      "episodeNum": 17,
-      "episodesCount": 17,
-      "totalEpisodeNo": 18,
-      "schedule": "逢星期一至五 8:30PM",
-      "synopsis": "",
-      "tags": [
-        "韓國",
-        "韓劇",
-        "婚姻",
-        "劇集"
-      ],
-      "genres": [
-        "劇集"
-      ],
-      "originalLanguage": "Korean",
-      "sponsor": "",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "劇集"
       ],
       "source": "programmes",
       "isDub": true
@@ -628,6 +628,40 @@
       "isDub": true
     },
     {
+      "id": "S201603310024984",
+      "programmeId": "S201603310024984",
+      "slug": "medicine-online",
+      "title": "杏林在線",
+      "titleEn": "Medicine Online",
+      "url": "https://www.viu.tv/encore/medicine-online",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201603/zh_tw/original_horizontal/s201603310024984.jpg",
+      "episodeNum": 549,
+      "episodesCount": 12,
+      "totalEpisodeNo": 522,
+      "schedule": "逢星期五 5:30PM",
+      "synopsis": "《杏林在線》採訪團隊每星期走訪各醫院的手術室及實驗室，深度探討不同的醫學問題，以及介紹各種醫療新科技，請來專家剖析和真實個案分享。我們的醫學顧問每集亦會為觀眾解答疑難。",
+      "tags": [
+        "中醫學",
+        "醫療",
+        "健康資訊",
+        "醫學",
+        "西醫"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202005220108165",
       "programmeId": "S202005220108165",
       "slug": "chill-club-song-promotion",
@@ -635,8 +669,8 @@
       "titleEn": "CHILL CLUB Song Promotion",
       "url": "https://www.viu.tv/encore/chill-club-song-promotion",
       "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202005/zh_tw/original_horizontal/s202005220108165.jpg",
-      "episodeNum": 1712,
-      "episodesCount": 1712,
+      "episodeNum": 1713,
+      "episodesCount": 1713,
       "totalEpisodeNo": 1780,
       "schedule": "",
       "synopsis": "CHILL CLUB 為你帶來本地流行音樂，細聽港的歌聲。",
@@ -665,8 +699,8 @@
       ],
       "originalLanguage": "Cantonese",
       "sponsor": "FWD 富衛保險呈獻",
-      "freshAt": "2026-12-30T16:00:00.000Z",
-      "freshDate": "2026-12-30",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
       "requiredLogin": false,
       "topics": [
         "綜藝"
@@ -675,29 +709,29 @@
       "isDub": false
     },
     {
-      "id": "S202405020178464",
-      "programmeId": "S202405020178464",
-      "slug": "invest-smarter",
-      "title": "智富通",
-      "titleEn": "Invest Smarter",
-      "url": "https://www.viu.tv/encore/invest-smarter",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202405/zh_tw/original_horizontal/s202405020178464.jpg",
-      "episodeNum": 656,
-      "episodesCount": 5,
-      "totalEpisodeNo": null,
-      "schedule": "逢星期一至五 11:00AM",
+      "id": "S202305120165164",
+      "programmeId": "S202305120165164",
+      "slug": "homeland-explorer",
+      "title": "國識商通",
+      "titleEn": "Homeland Explorer",
+      "url": "https://www.viu.tv/encore/homeland-explorer",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202305/zh_tw/original_horizontal/s202305120165164.jpg",
+      "episodeNum": 191,
+      "episodesCount": 191,
+      "totalEpisodeNo": 203,
+      "schedule": "",
       "synopsis": "",
       "tags": [],
       "genres": [
-        "新聞"
+        "生活資訊"
       ],
       "originalLanguage": "Cantonese",
-      "sponsor": "中國海油 呈獻",
-      "freshAt": "2026-12-30T16:00:00.000Z",
-      "freshDate": "2026-12-30",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
       "requiredLogin": false,
       "topics": [
-        "新聞"
+        "生活資訊"
       ],
       "source": "programmes",
       "isDub": false
@@ -724,11 +758,266 @@
       ],
       "originalLanguage": "Cantonese",
       "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202408130181824",
+      "programmeId": "S202408130181824",
+      "slug": "green-finder",
+      "title": "環保發現號",
+      "titleEn": "Green Finder",
+      "url": "https://www.viu.tv/encore/green-finder",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202408/zh_tw/original_horizontal/s202408130181824.jpg",
+      "episodeNum": 89,
+      "episodesCount": 89,
+      "totalEpisodeNo": 104,
+      "schedule": "逢星期五 1:30PM",
+      "synopsis": "環保好難搞？你實在太悲觀啦！我們看到的處處都是環保新機遇！《環保發現號》將會帶大家走一趟環保之旅，接觸不同的環保人士，從個人出發，由理念開始，在他們身上取經，如何透過行動實踐環保！既然香港有接近700萬人口，節目就探索出700萬種環保生活！令你重新發現「環保」兩個字，其實唔難！",
+      "tags": [
+        "環保",
+        "生活",
+        "知識",
+        "科技"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202507310194108",
+      "programmeId": "S202507310194108",
+      "slug": "top-gun-maverick",
+      "title": "壯志凌雲：獨行俠",
+      "titleEn": "Top Gun: Maverick",
+      "url": "https://www.viu.tv/encore/top-gun-maverick",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202507/zh_tw/original_horizontal/s202507310194108.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "劇情片",
+        "動作片"
+      ],
+      "genres": [
+        "電影"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": true,
+      "topics": [
+        "電影"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202605060202424",
+      "programmeId": "S202605060202424",
+      "slug": "viuriety",
+      "title": "8點直樂 VIURIETY",
+      "titleEn": "VIURIETY",
+      "url": "https://www.viu.tv/encore/viuriety",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202605/zh_tw/original_horizontal/s202605060202424.jpg",
+      "episodeNum": 74,
+      "episodesCount": 74,
+      "totalEpisodeNo": 74,
+      "schedule": "逢星期一至五 8:00PM",
+      "synopsis": "《8點直樂 VIURIETY》為 ViuTV 全新 1.5 小時綜藝延時直節播節目，包含現場觀眾的節目，集娛樂、資訊、遊戲等不同元素於一身，送上多元而精彩的綜藝環節！每晚主持、藝員及嘉賓傾力演出，還有豐富獎金獎品送給全港觀眾！而 MIRROR、COLLAR、ERROR 等成員更會準備特別環節，務求與大家共渡可能是最有玩味性的綜藝時光！",
+      "tags": [
+        "8點直樂 VIURIETY",
+        "綜藝遊戲",
+        "遊戲節目"
+      ],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": true,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612020208852",
+      "programmeId": "S202612020208852",
+      "slug": "break-time",
+      "title": "Break Time",
+      "titleEn": "Break Time",
+      "url": "https://www.viu.tv/encore/break-time",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208852.jpg",
+      "episodeNum": 20,
+      "episodesCount": 20,
+      "totalEpisodeNo": 25,
+      "schedule": "逢星期一至五 10:00AM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612020208867",
+      "programmeId": "S202612020208867",
+      "slug": "feud",
+      "title": "臨江仙",
+      "titleEn": "Feud",
+      "url": "https://www.viu.tv/encore/feud",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208867.jpg",
+      "episodeNum": 13,
+      "episodesCount": 13,
+      "totalEpisodeNo": 32,
+      "schedule": "逢星期二至六 5:00AM",
+      "synopsis": "四靈仙尊花如月與大成玄尊白九思本是同源共生的一對仙情侶，卻因誤會反目成仇，經過決裂、喪子、被虐殺後，花如月與白九思在愛恨中苦苦掙扎，卻發現自己早已捲入了另一場更大的陰謀。大難臨頭，兩人放下個人恩怨，並肩作戰，共同拯救蒼生。",
+      "tags": [
+        "臨江仙",
+        "劇集",
+        "華劇",
+        "古裝劇"
+      ],
+      "genres": [
+        "劇集"
+      ],
+      "originalLanguage": "Mandarin",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "劇集"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202405020178464",
+      "programmeId": "S202405020178464",
+      "slug": "invest-smarter",
+      "title": "智富通",
+      "titleEn": "Invest Smarter",
+      "url": "https://www.viu.tv/encore/invest-smarter",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202405/zh_tw/original_horizontal/s202405020178464.jpg",
+      "episodeNum": 656,
+      "episodesCount": 5,
+      "totalEpisodeNo": null,
+      "schedule": "逢星期一至五 11:00AM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
       "freshAt": "2026-12-30T16:00:00.000Z",
       "freshDate": "2026-12-30",
       "requiredLogin": false,
       "topics": [
         "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202506250193047",
+      "programmeId": "S202506250193047",
+      "slug": "lets-travel-around-the-world",
+      "title": "730 玩返轉",
+      "titleEn": "Let's travel around the world",
+      "url": "https://www.viu.tv/encore/lets-travel-around-the-world",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202506/zh_tw/original_horizontal/s202506250193047.jpg",
+      "episodeNum": 376,
+      "episodesCount": 702,
+      "totalEpisodeNo": 386,
+      "schedule": "逢星期一至五 7:30PM",
+      "synopsis": "《730玩返轉》每晚為你帶來世界各地最新、最實用的旅遊情報，更有當地特色文化體驗、旅遊優惠資訊、以及旅遊達人的獨家分享。節目更與各地旅遊 KOL合作，希望為熱愛旅遊的香港人激發旅遊靈感，一起展開下一段未知的旅程啦！",
+      "tags": [
+        "旅遊",
+        "旅行",
+        "文化",
+        "文化體驗",
+        "旅遊資訊",
+        "旅遊達人",
+        "KOL",
+        "景點",
+        "730 玩返轉"
+      ],
+      "genres": [
+        "旅遊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "旅遊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202506270193187",
+      "programmeId": "S202506270193187",
+      "slug": "attitude-of-design",
+      "title": "設計新態度",
+      "titleEn": "Attitude of design",
+      "url": "https://www.viu.tv/encore/attitude-of-design",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202506/zh_tw/original_horizontal/s202506270193187.jpg",
+      "episodeNum": 79,
+      "episodesCount": 79,
+      "totalEpisodeNo": 78,
+      "schedule": "逢星期四 5:30PM",
+      "synopsis": "說起設計，大眾的印象不外乎都是那幾樣：女生們的童年夢想——時裝設計師？抑或是男生們的「另一半」——汽車設計師。然而更多的，可能是來自父母的反對：不穩定？不實際？在我們創作力最旺盛的時候，這團烈火往往輕易就被澆熄。事實上，我們生活的每一處都充斥著設計的身影。你每天早上苦惱的髮型，你途中走過的建築，甚至是路過的一草一木，背後都是設計師精心設計過後呈現的藝術品。設計，絕非遙不可及。本節目將搜尋並拜訪香港本土各行設計師，了解這個行業的日常工作，發掘這方面的就業前景，讓對設計有興趣的年輕人知道更多這個行業的事，了解設計到底是怎麼一回事，在欣賞各種設計的同時，也希望呈現和宣揚本地設計師的創意，堅定每一位有設計夢的觀眾，讓創作的心燃燒下去。",
+      "tags": [
+        "設計",
+        "設計師",
+        "本土"
+      ],
+      "genres": [
+        "生活資訊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "生活資訊"
       ],
       "source": "programmes",
       "isDub": false
@@ -769,6 +1058,98 @@
       "isDub": false
     },
     {
+      "id": "S202609020206004",
+      "programmeId": "S202609020206004",
+      "slug": "the-cooking-lab",
+      "title": "煮題研習社",
+      "titleEn": "The Cooking Lab",
+      "url": "https://www.viu.tv/encore/the-cooking-lab",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609020206004.jpg",
+      "episodeNum": 65,
+      "episodesCount": 65,
+      "totalEpisodeNo": 26,
+      "schedule": "逢星期一至五 8:00PM",
+      "synopsis": "每集針對特定的「料理主題（煮題）」展開研習，帶出神還原的廚藝技巧、食材搭配知識與生活實用資訊。透過每集不同的「煮題」研習，讓觀眾看清美食背後的訣竅，輕鬆在家重現各種美味！",
+      "tags": [
+        "煮題研習社",
+        "煮食",
+        "飲食",
+        "料理",
+        "廚藝",
+        "食材",
+        "美食"
+      ],
+      "genres": [
+        "飲食"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202609160206445",
+      "programmeId": "S202609160206445",
+      "slug": "a-bite-to-eat-with-alice",
+      "title": "愛麗斯美味共嘗",
+      "titleEn": "A Bite to Eat with Alice",
+      "url": "https://www.viu.tv/encore/a-bite-to-eat-with-alice",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206445.jpg",
+      "episodeNum": 21,
+      "episodesCount": 5,
+      "totalEpisodeNo": 50,
+      "schedule": "逢星期三至四 7:30PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "飲食"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "飲食"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202609240206725",
+      "programmeId": "S202609240206725",
+      "slug": "crime-scene-kitchen-s3",
+      "title": "甜品鑑證科",
+      "titleEn": "Crime Scene Kitchen S3",
+      "url": "https://www.viu.tv/encore/crime-scene-kitchen-s3",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609240206725.jpg",
+      "episodeNum": 7,
+      "episodesCount": 2,
+      "totalEpisodeNo": 10,
+      "schedule": "逢星期四 8:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202611110208265",
       "programmeId": "S202611110208265",
       "slug": "loves-ambition",
@@ -803,23 +1184,99 @@
       "isDub": false
     },
     {
-      "id": "S202612020208852",
-      "programmeId": "S202612020208852",
-      "slug": "break-time",
-      "title": "Break Time",
-      "titleEn": "Break Time",
-      "url": "https://www.viu.tv/encore/break-time",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208852.jpg",
-      "episodeNum": 19,
-      "episodesCount": 19,
-      "totalEpisodeNo": 25,
-      "schedule": "逢星期一至五 10:00AM",
-      "synopsis": "",
-      "tags": [],
+      "id": "S202612020208850",
+      "programmeId": "S202612020208850",
+      "slug": "long-vacation-hk-version",
+      "title": "悠長假期",
+      "titleEn": "Long Vacation (HK Version)",
+      "url": "https://www.viu.tv/encore/long-vacation-hk-version",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208850.jpg",
+      "episodeNum": 13,
+      "episodesCount": 13,
+      "totalEpisodeNo": 15,
+      "schedule": "逢星期一至五 9:30PM",
+      "synopsis": "重構經典日劇《悠長假期》。2026年，香港。黎明俊，一個個性內斂、缺乏自信的鋼琴家，正面臨事業與情感的停滯期。黃子男，一個性格豪爽直率、事業正走下坡的模特兒，在大婚之日遭新郎逃婚。陷入人生低潮的二人，在後疫情時期一同喘息片刻重整自我⋯「人生不如意的時候，就當作是上天賜給我們的一個長假吧！」",
+      "tags": [
+        "港劇",
+        "劇集",
+        "劇情片",
+        "愛情",
+        "悠長假期",
+        "改編",
+        "客戶資訊"
+      ],
+      "genres": [
+        "劇集"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "UA 亞洲聯合財務 呈獻",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "劇集"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612020208851",
+      "programmeId": "S202612020208851",
+      "slug": "go-go-plastic-ranger-s2",
+      "title": "高質旅行再包膠",
+      "titleEn": "Go Go Plastic Ranger S2",
+      "url": "https://www.viu.tv/encore/go-go-plastic-ranger-s2",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208851.jpg",
+      "episodeNum": 14,
+      "episodesCount": 14,
+      "totalEpisodeNo": 15,
+      "schedule": "逢星期一至五 10:30PM",
+      "synopsis": "本節目延續上一季的宗旨，繼續帶領主持深入探索高質旅遊景點。今季主持人將化身為外地記者, 帶著無畏、好奇、求知精神，以「偽紀錄片」形式聚焦荷蘭、比利時、馬來西亞及菲律賓的網紅熱門打卡景點與地道美食，旨在揭開這些地方的真實面貌，透視網紅照片背後的真相。節目除了追隨網紅路線，更會深入調查這些地點是否值得一遊，抑或只是靠濾鏡、修圖及誇張宣傳打造的假象，力求做到最全面的「包膠」報導。節目核心在於真實性，致力呈現網紅景點的光鮮與現實並存的面貌，打造一個貼地、充滿笑料且冒險感十足的旅遊體驗。同時，節目不僅提供娛樂，更希望幫助大家在規劃下次旅程時有更實際的準備與期待，享受真摯的旅遊樂趣，找到自己喜歡的旅遊地點。",
+      "tags": [
+        "高質旅行再包膠",
+        "旅行",
+        "旅遊",
+        "荷蘭",
+        "比利時",
+        "馬來西亞",
+        "菲律賓"
+      ],
+      "genres": [
+        "實況娛樂",
+        "旅遊"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2026-12-30T16:00:00.000Z",
+      "freshDate": "2026-12-30",
+      "requiredLogin": false,
+      "topics": [
+        "實況娛樂",
+        "旅遊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612220209265",
+      "programmeId": "S202612220209265",
+      "slug": "tricky-nye-warriors",
+      "title": "四角無雙-除夕戰",
+      "titleEn": "Tricky NYE Warriors",
+      "url": "https://www.viu.tv/encore/tricky-nye-warriors",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612220209265.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "《四角無雙-除夕戰》邀請Hailey、黃心美、Poki、Dee、潘紹聰、Kathy仔、浩南及Yoshi 八位新舊忠臣，背負榮與辱，挑戰經典綜藝冷知識，爾虞我詐共渡除夕夜。",
+      "tags": [
+        "四角無雙-除夕戰"
+      ],
       "genres": [
         "綜藝"
       ],
-      "originalLanguage": "English",
+      "originalLanguage": "Cantonese",
       "sponsor": "",
       "freshAt": "2026-12-30T16:00:00.000Z",
       "freshDate": "2026-12-30",
@@ -831,34 +1288,32 @@
       "isDub": false
     },
     {
-      "id": "S202612020208867",
-      "programmeId": "S202612020208867",
-      "slug": "feud",
-      "title": "臨江仙",
-      "titleEn": "Feud",
-      "url": "https://www.viu.tv/encore/feud",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208867.jpg",
-      "episodeNum": 12,
-      "episodesCount": 12,
-      "totalEpisodeNo": 32,
-      "schedule": "逢星期二至六 5:00AM",
-      "synopsis": "四靈仙尊花如月與大成玄尊白九思本是同源共生的一對仙情侶，卻因誤會反目成仇，經過決裂、喪子、被虐殺後，花如月與白九思在愛恨中苦苦掙扎，卻發現自己早已捲入了另一場更大的陰謀。大難臨頭，兩人放下個人恩怨，並肩作戰，共同拯救蒼生。",
+      "id": "S202612220209288",
+      "programmeId": "S202612220209288",
+      "slug": "bochk-hong-kong-new-year-countdown-2027",
+      "title": "中銀香港2027香港跨年倒數",
+      "titleEn": "BOCHK Hong Kong New Year Countdown 2027",
+      "url": "https://www.viu.tv/encore/bochk-hong-kong-new-year-countdown-2027",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612220209288.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
       "tags": [
-        "臨江仙",
-        "劇集",
-        "華劇",
-        "古裝劇"
+        "跨年活動",
+        "倒數"
       ],
       "genres": [
-        "劇集"
+        "綜藝"
       ],
-      "originalLanguage": "Mandarin",
-      "sponsor": "",
+      "originalLanguage": "Cantonese",
+      "sponsor": "香港旅遊發展局 呈獻",
       "freshAt": "2026-12-30T16:00:00.000Z",
       "freshDate": "2026-12-30",
       "requiredLogin": false,
       "topics": [
-        "劇集"
+        "綜藝"
       ],
       "source": "programmes",
       "isDub": false
@@ -930,44 +1385,6 @@
       "isDub": false
     },
     {
-      "id": "S202506250193047",
-      "programmeId": "S202506250193047",
-      "slug": "lets-travel-around-the-world",
-      "title": "730 玩返轉",
-      "titleEn": "Let's travel around the world",
-      "url": "https://www.viu.tv/encore/lets-travel-around-the-world",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202506/zh_tw/original_horizontal/s202506250193047.jpg",
-      "episodeNum": 375,
-      "episodesCount": 701,
-      "totalEpisodeNo": 386,
-      "schedule": "逢星期一至五 7:30PM",
-      "synopsis": "《730玩返轉》每晚為你帶來世界各地最新、最實用的旅遊情報，更有當地特色文化體驗、旅遊優惠資訊、以及旅遊達人的獨家分享。節目更與各地旅遊 KOL合作，希望為熱愛旅遊的香港人激發旅遊靈感，一起展開下一段未知的旅程啦！",
-      "tags": [
-        "旅遊",
-        "旅行",
-        "文化",
-        "文化體驗",
-        "旅遊資訊",
-        "旅遊達人",
-        "KOL",
-        "景點",
-        "730 玩返轉"
-      ],
-      "genres": [
-        "旅遊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "1010 呈獻",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
-      "requiredLogin": false,
-      "topics": [
-        "旅遊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202507140193624",
       "programmeId": "S202507140193624",
       "slug": "dual-track-athletic-life",
@@ -1000,70 +1417,6 @@
       "requiredLogin": false,
       "topics": [
         "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609020206004",
-      "programmeId": "S202609020206004",
-      "slug": "the-cooking-lab",
-      "title": "煮題研習社",
-      "titleEn": "The Cooking Lab",
-      "url": "https://www.viu.tv/encore/the-cooking-lab",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609020206004.jpg",
-      "episodeNum": 64,
-      "episodesCount": 64,
-      "totalEpisodeNo": 26,
-      "schedule": "逢星期一至五 8:00PM",
-      "synopsis": "每集針對特定的「料理主題（煮題）」展開研習，帶出神還原的廚藝技巧、食材搭配知識與生活實用資訊。透過每集不同的「煮題」研習，讓觀眾看清美食背後的訣竅，輕鬆在家重現各種美味！",
-      "tags": [
-        "煮題研習社",
-        "煮食",
-        "飲食",
-        "料理",
-        "廚藝",
-        "食材",
-        "美食"
-      ],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
-      "requiredLogin": false,
-      "topics": [
-        "飲食"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609160206445",
-      "programmeId": "S202609160206445",
-      "slug": "a-bite-to-eat-with-alice",
-      "title": "愛麗斯美味共嘗",
-      "titleEn": "A Bite to Eat with Alice",
-      "url": "https://www.viu.tv/encore/a-bite-to-eat-with-alice",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206445.jpg",
-      "episodeNum": 20,
-      "episodesCount": 5,
-      "totalEpisodeNo": 50,
-      "schedule": "逢星期三至四 7:30PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "飲食"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
-      "requiredLogin": false,
-      "topics": [
-        "飲食"
       ],
       "source": "programmes",
       "isDub": false
@@ -1120,80 +1473,6 @@
       "requiredLogin": false,
       "topics": [
         "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202612020208850",
-      "programmeId": "S202612020208850",
-      "slug": "long-vacation-hk-version",
-      "title": "悠長假期",
-      "titleEn": "Long Vacation (HK Version)",
-      "url": "https://www.viu.tv/encore/long-vacation-hk-version",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208850.jpg",
-      "episodeNum": 12,
-      "episodesCount": 12,
-      "totalEpisodeNo": 15,
-      "schedule": "逢星期一至五 9:30PM",
-      "synopsis": "重構經典日劇《悠長假期》。2026年，香港。黎明俊，一個個性內斂、缺乏自信的鋼琴家，正面臨事業與情感的停滯期。黃子男，一個性格豪爽直率、事業正走下坡的模特兒，在大婚之日遭新郎逃婚。陷入人生低潮的二人，在後疫情時期一同喘息片刻重整自我⋯「人生不如意的時候，就當作是上天賜給我們的一個長假吧！」",
-      "tags": [
-        "港劇",
-        "劇集",
-        "劇情片",
-        "愛情",
-        "悠長假期",
-        "改編",
-        "客戶資訊"
-      ],
-      "genres": [
-        "劇集"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "UA 亞洲聯合財務 呈獻",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
-      "requiredLogin": false,
-      "topics": [
-        "劇集"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202612020208851",
-      "programmeId": "S202612020208851",
-      "slug": "go-go-plastic-ranger-s2",
-      "title": "高質旅行再包膠",
-      "titleEn": "Go Go Plastic Ranger S2",
-      "url": "https://www.viu.tv/encore/go-go-plastic-ranger-s2",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208851.jpg",
-      "episodeNum": 13,
-      "episodesCount": 13,
-      "totalEpisodeNo": 15,
-      "schedule": "逢星期一至五 10:30PM",
-      "synopsis": "本節目延續上一季的宗旨，繼續帶領主持深入探索高質旅遊景點。今季主持人將化身為外地記者, 帶著無畏、好奇、求知精神，以「偽紀錄片」形式聚焦荷蘭、比利時、馬來西亞及菲律賓的網紅熱門打卡景點與地道美食，旨在揭開這些地方的真實面貌，透視網紅照片背後的真相。節目除了追隨網紅路線，更會深入調查這些地點是否值得一遊，抑或只是靠濾鏡、修圖及誇張宣傳打造的假象，力求做到最全面的「包膠」報導。節目核心在於真實性，致力呈現網紅景點的光鮮與現實並存的面貌，打造一個貼地、充滿笑料且冒險感十足的旅遊體驗。同時，節目不僅提供娛樂，更希望幫助大家在規劃下次旅程時有更實際的準備與期待，享受真摯的旅遊樂趣，找到自己喜歡的旅遊地點。",
-      "tags": [
-        "高質旅行再包膠",
-        "旅行",
-        "旅遊",
-        "荷蘭",
-        "比利時",
-        "馬來西亞",
-        "菲律賓"
-      ],
-      "genres": [
-        "實況娛樂",
-        "旅遊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-29T16:00:00.000Z",
-      "freshDate": "2026-12-29",
-      "requiredLogin": false,
-      "topics": [
-        "實況娛樂",
-        "旅遊"
       ],
       "source": "programmes",
       "isDub": false
@@ -1625,7 +1904,7 @@
         "生活資訊"
       ],
       "originalLanguage": "Cantonese",
-      "sponsor": "DrGo One Wellness 呈獻",
+      "sponsor": "",
       "freshAt": "2026-12-26T16:00:00.000Z",
       "freshDate": "2026-12-26",
       "requiredLogin": false,
@@ -2131,67 +2410,6 @@
       "isDub": false
     },
     {
-      "id": "S202305120165164",
-      "programmeId": "S202305120165164",
-      "slug": "homeland-explorer",
-      "title": "國識商通",
-      "titleEn": "Homeland Explorer",
-      "url": "https://www.viu.tv/encore/homeland-explorer",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202305/zh_tw/original_horizontal/s202305120165164.jpg",
-      "episodeNum": 190,
-      "episodesCount": 190,
-      "totalEpisodeNo": 203,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-24T16:00:00.000Z",
-      "freshDate": "2026-12-24",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202408130181824",
-      "programmeId": "S202408130181824",
-      "slug": "green-finder",
-      "title": "環保發現號",
-      "titleEn": "Green Finder",
-      "url": "https://www.viu.tv/encore/green-finder",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202408/zh_tw/original_horizontal/s202408130181824.jpg",
-      "episodeNum": 88,
-      "episodesCount": 88,
-      "totalEpisodeNo": 104,
-      "schedule": "逢星期五 1:30PM",
-      "synopsis": "環保好難搞？你實在太悲觀啦！我們看到的處處都是環保新機遇！《環保發現號》將會帶大家走一趟環保之旅，接觸不同的環保人士，從個人出發，由理念開始，在他們身上取經，如何透過行動實踐環保！既然香港有接近700萬人口，節目就探索出700萬種環保生活！令你重新發現「環保」兩個字，其實唔難！",
-      "tags": [
-        "環保",
-        "生活",
-        "知識",
-        "科技"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-24T16:00:00.000Z",
-      "freshDate": "2026-12-24",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202502190188904",
       "programmeId": "S202502190188904",
       "slug": "77-heartbreaks",
@@ -2332,38 +2550,6 @@
       "requiredLogin": false,
       "topics": [
         "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202506270193187",
-      "programmeId": "S202506270193187",
-      "slug": "attitude-of-design",
-      "title": "設計新態度",
-      "titleEn": "Attitude of design",
-      "url": "https://www.viu.tv/encore/attitude-of-design",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202506/zh_tw/original_horizontal/s202506270193187.jpg",
-      "episodeNum": 78,
-      "episodesCount": 78,
-      "totalEpisodeNo": 78,
-      "schedule": "逢星期四 5:30PM",
-      "synopsis": "說起設計，大眾的印象不外乎都是那幾樣：女生們的童年夢想——時裝設計師？抑或是男生們的「另一半」——汽車設計師。然而更多的，可能是來自父母的反對：不穩定？不實際？在我們創作力最旺盛的時候，這團烈火往往輕易就被澆熄。事實上，我們生活的每一處都充斥著設計的身影。你每天早上苦惱的髮型，你途中走過的建築，甚至是路過的一草一木，背後都是設計師精心設計過後呈現的藝術品。設計，絕非遙不可及。本節目將搜尋並拜訪香港本土各行設計師，了解這個行業的日常工作，發掘這方面的就業前景，讓對設計有興趣的年輕人知道更多這個行業的事，了解設計到底是怎麼一回事，在欣賞各種設計的同時，也希望呈現和宣揚本地設計師的創意，堅定每一位有設計夢的觀眾，讓創作的心燃燒下去。",
-      "tags": [
-        "設計",
-        "設計師",
-        "本土"
-      ],
-      "genres": [
-        "生活資訊"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-23T16:00:00.000Z",
-      "freshDate": "2026-12-23",
-      "requiredLogin": false,
-      "topics": [
-        "生活資訊"
       ],
       "source": "programmes",
       "isDub": false
@@ -2688,40 +2874,6 @@
       "isDub": false
     },
     {
-      "id": "S201603310024984",
-      "programmeId": "S201603310024984",
-      "slug": "medicine-online",
-      "title": "杏林在線",
-      "titleEn": "Medicine Online",
-      "url": "https://www.viu.tv/encore/medicine-online",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/201603/zh_tw/original_horizontal/s201603310024984.jpg",
-      "episodeNum": 548,
-      "episodesCount": 13,
-      "totalEpisodeNo": 522,
-      "schedule": "逢星期五 5:30PM",
-      "synopsis": "《杏林在線》採訪團隊每星期走訪各醫院的手術室及實驗室，深度探討不同的醫學問題，以及介紹各種醫療新科技，請來專家剖析和真實個案分享。我們的醫學顧問每集亦會為觀眾解答疑難。",
-      "tags": [
-        "中醫學",
-        "醫療",
-        "健康資訊",
-        "醫學",
-        "西醫"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "DrGo One Wellness 呈獻",
-      "freshAt": "2026-12-17T16:00:00.000Z",
-      "freshDate": "2026-12-17",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202607150204445",
       "programmeId": "S202607150204445",
       "slug": "canal-boat-diaries-s6",
@@ -2770,34 +2922,6 @@
       "sponsor": "",
       "freshAt": "2026-12-17T16:00:00.000Z",
       "freshDate": "2026-12-17",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609240206725",
-      "programmeId": "S202609240206725",
-      "slug": "crime-scene-kitchen-s3",
-      "title": "甜品鑑證科",
-      "titleEn": "Crime Scene Kitchen S3",
-      "url": "https://www.viu.tv/encore/crime-scene-kitchen-s3",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609240206725.jpg",
-      "episodeNum": 6,
-      "episodesCount": 2,
-      "totalEpisodeNo": 10,
-      "schedule": "逢星期四 8:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-16T16:00:00.000Z",
-      "freshDate": "2026-12-16",
       "requiredLogin": false,
       "topics": [
         "綜藝"
