@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:19:38.918Z",
+  "updatedAt": "2027-01-02T08:49:39.319Z",
   "topics": [
     "7-11",
     "OK",
@@ -10,12 +10,135 @@
     "街頭推廣-新界"
   ],
   "stats": {
-    "優惠券": 9,
-    "生日優惠": 1,
+    "生日優惠": 3,
+    "優惠券": 8,
     "街頭推廣-新界": 1,
+    "7-11": 1,
     "開倉情報": 2
   },
   "items": [
+    {
+      "id": "sugidama-birthday-202701",
+      "title": "杉玉 1月份壽星免費生日優惠｜堂食消費滿$70免費送生日驚喜甜品拼盤",
+      "url": "https://www.jetsotoday.com/sugidama-birthday-202701/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2027/01/20270102-Sugidama-birthday.jpeg",
+      "date": "Sat, 02 Jan 2027 07:37:20 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "infiniti-c-20270131",
+      "title": "Infiniti C × 酮本尖沙咀 K11 新店 到店打卡免費送賀年曲奇",
+      "url": "https://www.jetsotoday.com/infiniti-c-20270131/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2027/01/20270102-Infiniti-C-scaled.jpeg",
+      "date": "Sat, 02 Jan 2027 07:01:17 +0000",
+      "topics": [
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "a-1-bakery-member-2027",
+      "title": "A-1 Bakery 2027年全新會員著數禮遇｜生日免費換領指定烤焗蛋糕款式",
+      "url": "https://www.jetsotoday.com/a-1-bakery-member-2027/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2027/01/20270102-A-1-Bakery.jpeg",
+      "date": "Sat, 02 Jan 2027 05:31:06 +0000",
+      "topics": [
+        "優惠券",
+        "生日優惠"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "octopus-tamjai-202611",
+      "title": "八達通App獨家優惠｜譚仔三哥$50現金券限時8折價$40！",
+      "url": "https://www.jetsotoday.com/octopus-tamjai-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-Octopus.jpeg",
+      "date": "Sat, 02 Jan 2027 04:24:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "vitavitasoy-20270331",
+      "title": "免費下載維他奶®便利店限時優惠券 &#124; 至2027年3月31日",
+      "url": "https://www.jetsotoday.com/vitavitasoy-20270331/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/04/20260413-vitasoy.jpg",
+      "date": "Sat, 02 Jan 2027 04:09:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "yves-rocher-xmas-20261231",
+      "title": "【Yves Rocher聖誕優惠】免費換領植萃護理旅行裝+$80購物優惠券！",
+      "url": "https://www.jetsotoday.com/yves-rocher-xmas-20261231/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-yves-rocher.jpg",
+      "date": "Sat, 02 Jan 2027 03:09:01 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "taihing-pc-20270228",
+      "title": "太興盆菜環保回收計劃｜交回分店送 $20太興晚市小菜優惠券（至2027年2月27日）",
+      "url": "https://www.jetsotoday.com/taihing-pc-20270228/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261215-TaiHingHK.jpg",
+      "date": "Sat, 02 Jan 2027 01:24:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "country-parks-20270531",
+      "title": "四山旅遊綠遊四山印記｜13個印章收集點儲四山護照換限量版襟章",
+      "url": "https://www.jetsotoday.com/country-parks-20270531/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261130-Country-Park.jpeg",
+      "date": "Fri, 01 Jan 2027 19:54:01 +0000",
+      "topics": [
+        "街頭推廣-新界"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "7-eleven-cup-noodle-20261229",
+      "title": "7-Eleven 超抵著數優惠｜買任何杯麵+$5換購可樂雪碧汽水！",
+      "url": "https://www.jetsotoday.com/7-eleven-cup-noodle-20261229/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261102-7-eleven-cup-noodle.jpg",
+      "date": "Fri, 01 Jan 2027 18:09:01 +0000",
+      "topics": [
+        "7-11"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "watsons-moneyback-202612",
+      "title": "易賞錢會員12月專享福利｜免費拎屈臣氏$10優惠券",
+      "url": "https://www.jetsotoday.com/watsons-moneyback-202612/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/12/20261214-watsons.jpg",
+      "date": "Fri, 01 Jan 2027 17:24:02 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
+    {
+      "id": "starbucks-certificate-202611",
+      "title": "【Starbucks星巴克聖誕禮券套裝】送免費飲品及買1送1優惠券",
+      "url": "https://www.jetsotoday.com/starbucks-certificate-202611/",
+      "image": "https://www.jetsotoday.com/wp-content/uploads/2026/11/20261105-Starbucks.jpeg",
+      "date": "Fri, 01 Jan 2027 12:24:01 +0000",
+      "topics": [
+        "優惠券"
+      ],
+      "source": "rss"
+    },
     {
       "id": "matsukiyo-gwp-20270209",
       "title": "松本清幸運輪抽獎活動、特選會員專屬驚喜（至2月9日）",
