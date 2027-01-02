@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T10:44:01.088Z",
-  "totalProgrammes": 1066,
-  "dubProgrammes": 115,
+  "updatedAt": "2027-01-02T09:55:24.906Z",
+  "totalProgrammes": 1069,
+  "dubProgrammes": 116,
   "freshDays": 45,
   "topics": [
     "粵語配音",
@@ -11,23 +11,87 @@
   ],
   "genreStats": {
     "新聞": 11,
-    "綜藝": 199,
-    "生活資訊": 127,
     "電影": 13,
-    "兒童": 26,
+    "體育": 22,
     "劇集": 141,
+    "兒童": 27,
+    "紀錄片": 11,
+    "綜藝": 200,
+    "生活資訊": 127,
     "旅遊": 110,
     "飲食": 55,
     "實況娛樂": 279,
     "晚吹": 40,
-    "紀錄片": 10,
     "其他": 4,
     "動漫": 4,
-    "體育": 22,
     "訪談": 24,
     "5週年": 1
   },
   "items": [
+    {
+      "id": "S202612220209267",
+      "programmeId": "S202612220209267",
+      "slug": "ultraman-teo-special-recap-episode-return-of-the-greetings-from-hyper-space",
+      "title": "超人狄奧特別總集篇 超越時空的再次問候",
+      "titleEn": "ULTRAMAN TEO Special Recap Episode: Return of the Greetings from Hyper Space",
+      "url": "https://www.viu.tv/encore/ultraman-teo-special-recap-episode-return-of-the-greetings-from-hyper-space",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612220209267.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "兒童"
+      ],
+      "originalLanguage": "Japanese",
+      "sponsor": "Bandai 呈獻",
+      "freshAt": "2027-01-01T16:00:00.000Z",
+      "freshDate": "2027-01-01",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "兒童"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
+    {
+      "id": "S202611090208186",
+      "programmeId": "S202611090208186",
+      "slug": "for-eagle-brothers",
+      "title": "拜託老鷹5兄弟!",
+      "titleEn": "For Eagle Brothers",
+      "url": "https://www.viu.tv/encore/for-eagle-brothers",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611090208186.jpg",
+      "episodeNum": 36,
+      "episodesCount": 36,
+      "totalEpisodeNo": 156,
+      "schedule": "逢星期一至五 6:30PM",
+      "synopsis": "劇集講述傳承三代、釀造傳統酒的釀酒廠「老鷹釀酒坊」中，個性十足的五兄弟，和才結婚十天就成為寡婦兼一家之主的大嫂之間，有著他們獨特配方的家庭故事 。",
+      "tags": [
+        "韓國",
+        "韓劇",
+        "劇集",
+        "家庭",
+        "喜劇"
+      ],
+      "genres": [
+        "劇集"
+      ],
+      "originalLanguage": "Korean",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "粵語配音",
+        "劇集"
+      ],
+      "source": "programmes",
+      "isDub": true
+    },
     {
       "id": "S202611240208608",
       "programmeId": "S202611240208608",
@@ -56,41 +120,6 @@
       "topics": [
         "粵語配音",
         "兒童"
-      ],
-      "source": "programmes",
-      "isDub": true
-    },
-    {
-      "id": "S202611090208186",
-      "programmeId": "S202611090208186",
-      "slug": "for-eagle-brothers",
-      "title": "拜託老鷹5兄弟!",
-      "titleEn": "For Eagle Brothers",
-      "url": "https://www.viu.tv/encore/for-eagle-brothers",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611090208186.jpg",
-      "episodeNum": 35,
-      "episodesCount": 35,
-      "totalEpisodeNo": 156,
-      "schedule": "逢星期一至五 6:30PM",
-      "synopsis": "劇集講述傳承三代、釀造傳統酒的釀酒廠「老鷹釀酒坊」中，個性十足的五兄弟，和才結婚十天就成為寡婦兼一家之主的大嫂之間，有著他們獨特配方的家庭故事 。",
-      "tags": [
-        "韓國",
-        "韓劇",
-        "劇集",
-        "家庭",
-        "喜劇"
-      ],
-      "genres": [
-        "劇集"
-      ],
-      "originalLanguage": "Korean",
-      "sponsor": "",
-      "freshAt": "2026-12-30T16:00:00.000Z",
-      "freshDate": "2026-12-30",
-      "requiredLogin": false,
-      "topics": [
-        "粵語配音",
-        "劇集"
       ],
       "source": "programmes",
       "isDub": true
@@ -542,7 +571,7 @@
         "電影"
       ],
       "originalLanguage": "Japanese",
-      "sponsor": "嘉頓新年禮盒系列 呈獻",
+      "sponsor": "",
       "freshAt": "2026-12-25T16:00:00.000Z",
       "freshDate": "2026-12-25",
       "requiredLogin": false,
@@ -626,6 +655,160 @@
       ],
       "source": "programmes",
       "isDub": true
+    },
+    {
+      "id": "S202407150180884",
+      "programmeId": "S202407150180884",
+      "slug": "news",
+      "title": "新聞報道",
+      "titleEn": "News",
+      "url": "https://www.viu.tv/encore/news",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202407/zh_tw/original_horizontal/s202407150180884.jpg",
+      "episodeNum": null,
+      "episodesCount": 3,
+      "totalEpisodeNo": null,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "新聞",
+        "時事"
+      ],
+      "genres": [
+        "新聞"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2027-01-01T16:00:00.000Z",
+      "freshDate": "2027-01-01",
+      "requiredLogin": false,
+      "topics": [
+        "新聞"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202412040186046",
+      "programmeId": "S202412040186046",
+      "slug": "say-i-do-to-me",
+      "title": "一人婚禮",
+      "titleEn": "Say I Do to Me",
+      "url": "https://www.viu.tv/encore/say-i-do-to-me",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202412/zh_tw/original_horizontal/s202412040186046.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "港產片",
+        "劇情片"
+      ],
+      "genres": [
+        "電影"
+      ],
+      "originalLanguage": "Cantonese",
+      "sponsor": "",
+      "freshAt": "2027-01-01T16:00:00.000Z",
+      "freshDate": "2027-01-01",
+      "requiredLogin": true,
+      "topics": [
+        "電影"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202610230207665",
+      "programmeId": "S202610230207665",
+      "slug": "nba-26-27",
+      "title": "NBA 常規賽",
+      "titleEn": "NBA 26/27",
+      "url": "https://www.viu.tv/encore/nba-26-27",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202610/zh_tw/original_horizontal/s202610230207665.jpg",
+      "episodeNum": 5,
+      "episodesCount": 1,
+      "totalEpisodeNo": null,
+      "schedule": "",
+      "synopsis": "",
+      "tags": [
+        "藍球",
+        "NBA (美國職業籃球聯賽)"
+      ],
+      "genres": [
+        "體育"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2027-01-01T16:00:00.000Z",
+      "freshDate": "2027-01-01",
+      "requiredLogin": false,
+      "topics": [
+        "體育"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202612020208867",
+      "programmeId": "S202612020208867",
+      "slug": "feud",
+      "title": "臨江仙",
+      "titleEn": "Feud",
+      "url": "https://www.viu.tv/encore/feud",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208867.jpg",
+      "episodeNum": 14,
+      "episodesCount": 14,
+      "totalEpisodeNo": 32,
+      "schedule": "逢星期二至六 5:00AM",
+      "synopsis": "四靈仙尊花如月與大成玄尊白九思本是同源共生的一對仙情侶，卻因誤會反目成仇，經過決裂、喪子、被虐殺後，花如月與白九思在愛恨中苦苦掙扎，卻發現自己早已捲入了另一場更大的陰謀。大難臨頭，兩人放下個人恩怨，並肩作戰，共同拯救蒼生。",
+      "tags": [
+        "臨江仙",
+        "劇集",
+        "華劇",
+        "古裝劇"
+      ],
+      "genres": [
+        "劇集"
+      ],
+      "originalLanguage": "Mandarin",
+      "sponsor": "",
+      "freshAt": "2027-01-01T16:00:00.000Z",
+      "freshDate": "2027-01-01",
+      "requiredLogin": false,
+      "topics": [
+        "劇集"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202611270208728",
+      "programmeId": "S202611270208728",
+      "slug": "wild-world-diaries",
+      "title": "Wild World Diaries",
+      "titleEn": "Wild World Diaries",
+      "url": "https://www.viu.tv/encore/wild-world-diaries",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202611/zh_tw/original_horizontal/s202611270208728.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 13,
+      "schedule": "逢星期六 12:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "紀錄片"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2027-01-01T16:00:00.000Z",
+      "freshDate": "2027-01-01",
+      "requiredLogin": false,
+      "topics": [
+        "紀錄片"
+      ],
+      "source": "programmes",
+      "isDub": false
     },
     {
       "id": "S201603310024984",
@@ -737,37 +920,6 @@
       "isDub": false
     },
     {
-      "id": "S202407150180884",
-      "programmeId": "S202407150180884",
-      "slug": "news",
-      "title": "新聞報道",
-      "titleEn": "News",
-      "url": "https://www.viu.tv/encore/news",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202407/zh_tw/original_horizontal/s202407150180884.jpg",
-      "episodeNum": null,
-      "episodesCount": 3,
-      "totalEpisodeNo": null,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [
-        "新聞",
-        "時事"
-      ],
-      "genres": [
-        "新聞"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-31T16:00:00.000Z",
-      "freshDate": "2026-12-31",
-      "requiredLogin": false,
-      "topics": [
-        "新聞"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202408130181824",
       "programmeId": "S202408130181824",
       "slug": "green-finder",
@@ -864,6 +1016,118 @@
       "isDub": false
     },
     {
+      "id": "S202607150204445",
+      "programmeId": "S202607150204445",
+      "slug": "canal-boat-diaries-s6",
+      "title": "英倫運河日誌",
+      "titleEn": "Canal Boat Diaries S6",
+      "url": "https://www.viu.tv/encore/canal-boat-diaries-s6",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202607/zh_tw/original_horizontal/s202607150204445.jpg",
+      "episodeNum": 15,
+      "episodesCount": 2,
+      "totalEpisodeNo": 20,
+      "schedule": "逢星期五 7:30PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "旅遊"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "旅遊"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202608210205684",
+      "programmeId": "S202608210205684",
+      "slug": "clean-it-fix-it-s4",
+      "title": "家居拯救隊",
+      "titleEn": "Clean It, Fix It S4",
+      "url": "https://www.viu.tv/encore/clean-it-fix-it-s4",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608210205684.jpg",
+      "episodeNum": 15,
+      "episodesCount": 3,
+      "totalEpisodeNo": 20,
+      "schedule": "逢星期五 10:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202609030206046",
+      "programmeId": "S202609030206046",
+      "slug": "password-s2",
+      "title": "星級解碼",
+      "titleEn": "Password S2",
+      "url": "https://www.viu.tv/encore/password-s2",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206046.jpg",
+      "episodeNum": 10,
+      "episodesCount": 2,
+      "totalEpisodeNo": 14,
+      "schedule": "逢星期五 8:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
+      "id": "S202609160206446",
+      "programmeId": "S202609160206446",
+      "slug": "hells-kitchen-s23",
+      "title": "地獄廚房",
+      "titleEn": "Hell's Kitchen S23",
+      "url": "https://www.viu.tv/encore/hells-kitchen-s23",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206446.jpg",
+      "episodeNum": 15,
+      "episodesCount": 5,
+      "totalEpisodeNo": 16,
+      "schedule": "逢星期五至六 9:00PM",
+      "synopsis": "",
+      "tags": [],
+      "genres": [
+        "綜藝"
+      ],
+      "originalLanguage": "English",
+      "sponsor": "",
+      "freshAt": "2026-12-31T16:00:00.000Z",
+      "freshDate": "2026-12-31",
+      "requiredLogin": false,
+      "topics": [
+        "綜藝"
+      ],
+      "source": "programmes",
+      "isDub": false
+    },
+    {
       "id": "S202612020208852",
       "programmeId": "S202612020208852",
       "slug": "break-time",
@@ -892,34 +1156,37 @@
       "isDub": false
     },
     {
-      "id": "S202612020208867",
-      "programmeId": "S202612020208867",
-      "slug": "feud",
-      "title": "臨江仙",
-      "titleEn": "Feud",
-      "url": "https://www.viu.tv/encore/feud",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612020208867.jpg",
-      "episodeNum": 13,
-      "episodesCount": 13,
-      "totalEpisodeNo": 32,
-      "schedule": "逢星期二至六 5:00AM",
-      "synopsis": "四靈仙尊花如月與大成玄尊白九思本是同源共生的一對仙情侶，卻因誤會反目成仇，經過決裂、喪子、被虐殺後，花如月與白九思在愛恨中苦苦掙扎，卻發現自己早已捲入了另一場更大的陰謀。大難臨頭，兩人放下個人恩怨，並肩作戰，共同拯救蒼生。",
+      "id": "S202612220209266",
+      "programmeId": "S202612220209266",
+      "slug": "2026-ultimate-song-chart-awards-presentation",
+      "title": "2026年度叱咤樂壇流行榜頒獎典禮",
+      "titleEn": "2026 Ultimate Song Chart Awards Presentation",
+      "url": "https://www.viu.tv/encore/2026-ultimate-song-chart-awards-presentation",
+      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202612/zh_tw/original_horizontal/s202612220209266.jpg",
+      "episodeNum": 1,
+      "episodesCount": 1,
+      "totalEpisodeNo": 1,
+      "schedule": "",
+      "synopsis": "",
       "tags": [
-        "臨江仙",
-        "劇集",
-        "華劇",
-        "古裝劇"
+        "音樂",
+        "唱歌",
+        "表演",
+        "叱咤",
+        "叱咤頒獎典禮",
+        "叱咤樂壇",
+        "頒獎禮"
       ],
       "genres": [
-        "劇集"
+        "綜藝"
       ],
-      "originalLanguage": "Mandarin",
+      "originalLanguage": "Cantonese",
       "sponsor": "",
       "freshAt": "2026-12-31T16:00:00.000Z",
       "freshDate": "2026-12-31",
       "requiredLogin": false,
       "topics": [
-        "劇集"
+        "綜藝"
       ],
       "source": "programmes",
       "isDub": false
@@ -2225,36 +2492,6 @@
       "isDub": false
     },
     {
-      "id": "S202609140206305",
-      "programmeId": "S202609140206305",
-      "slug": "premier-league-26-27",
-      "title": "英格蘭超級聯賽",
-      "titleEn": "Premier League 26/27",
-      "url": "https://www.viu.tv/encore/premier-league-26-27",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609140206305.jpg",
-      "episodeNum": 163,
-      "episodesCount": 1,
-      "totalEpisodeNo": null,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [
-        "英格蘭超級聯賽"
-      ],
-      "genres": [
-        "體育"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-25T16:00:00.000Z",
-      "freshDate": "2026-12-25",
-      "requiredLogin": false,
-      "topics": [
-        "體育"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202609030206047",
       "programmeId": "S202609030206047",
       "slug": "wild-coastal-canada",
@@ -2405,65 +2642,6 @@
       "requiredLogin": false,
       "topics": [
         "晚吹"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202502190188904",
-      "programmeId": "S202502190188904",
-      "slug": "77-heartbreaks",
-      "title": "原諒他77次",
-      "titleEn": "77 Heartbreaks",
-      "url": "https://www.viu.tv/encore/77-heartbreaks",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202502/zh_tw/original_horizontal/s202502190188904.jpg",
-      "episodeNum": 1,
-      "episodesCount": 1,
-      "totalEpisodeNo": 1,
-      "schedule": "",
-      "synopsis": "",
-      "tags": [
-        "港產片",
-        "愛情"
-      ],
-      "genres": [
-        "電影"
-      ],
-      "originalLanguage": "Cantonese",
-      "sponsor": "",
-      "freshAt": "2026-12-24T16:00:00.000Z",
-      "freshDate": "2026-12-24",
-      "requiredLogin": true,
-      "topics": [
-        "電影"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202608210205684",
-      "programmeId": "S202608210205684",
-      "slug": "clean-it-fix-it-s4",
-      "title": "家居拯救隊",
-      "titleEn": "Clean It, Fix It S4",
-      "url": "https://www.viu.tv/encore/clean-it-fix-it-s4",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202608/zh_tw/original_horizontal/s202608210205684.jpg",
-      "episodeNum": 14,
-      "episodesCount": 3,
-      "totalEpisodeNo": 20,
-      "schedule": "逢星期五 10:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-24T16:00:00.000Z",
-      "freshDate": "2026-12-24",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
       ],
       "source": "programmes",
       "isDub": false
@@ -2764,34 +2942,6 @@
       "isDub": false
     },
     {
-      "id": "S202609160206446",
-      "programmeId": "S202609160206446",
-      "slug": "hells-kitchen-s23",
-      "title": "地獄廚房",
-      "titleEn": "Hell's Kitchen S23",
-      "url": "https://www.viu.tv/encore/hells-kitchen-s23",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609160206446.jpg",
-      "episodeNum": 14,
-      "episodesCount": 8,
-      "totalEpisodeNo": 16,
-      "schedule": "逢星期五至六 9:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-18T16:00:00.000Z",
-      "freshDate": "2026-12-18",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
       "id": "S202610220207587",
       "programmeId": "S202610220207587",
       "slug": "mayday-s25",
@@ -2863,68 +3013,12 @@
         "電影"
       ],
       "originalLanguage": "Cantonese",
-      "sponsor": "嘉頓新年禮盒系列 呈獻",
+      "sponsor": "",
       "freshAt": "2026-12-18T16:00:00.000Z",
       "freshDate": "2026-12-18",
       "requiredLogin": false,
       "topics": [
         "電影"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202607150204445",
-      "programmeId": "S202607150204445",
-      "slug": "canal-boat-diaries-s6",
-      "title": "英倫運河日誌",
-      "titleEn": "Canal Boat Diaries S6",
-      "url": "https://www.viu.tv/encore/canal-boat-diaries-s6",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202607/zh_tw/original_horizontal/s202607150204445.jpg",
-      "episodeNum": 14,
-      "episodesCount": 1,
-      "totalEpisodeNo": 20,
-      "schedule": "逢星期五 7:30PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "旅遊"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-17T16:00:00.000Z",
-      "freshDate": "2026-12-17",
-      "requiredLogin": false,
-      "topics": [
-        "旅遊"
-      ],
-      "source": "programmes",
-      "isDub": false
-    },
-    {
-      "id": "S202609030206046",
-      "programmeId": "S202609030206046",
-      "slug": "password-s2",
-      "title": "星級解碼",
-      "titleEn": "Password S2",
-      "url": "https://www.viu.tv/encore/password-s2",
-      "image": "https://static.viu.tv/shares/vod_images/vi_voddrama_series_desc_t/202609/zh_tw/original_horizontal/s202609030206046.jpg",
-      "episodeNum": 9,
-      "episodesCount": 2,
-      "totalEpisodeNo": 14,
-      "schedule": "逢星期五 8:00PM",
-      "synopsis": "",
-      "tags": [],
-      "genres": [
-        "綜藝"
-      ],
-      "originalLanguage": "English",
-      "sponsor": "",
-      "freshAt": "2026-12-17T16:00:00.000Z",
-      "freshDate": "2026-12-17",
-      "requiredLogin": false,
-      "topics": [
-        "綜藝"
       ],
       "source": "programmes",
       "isDub": false
@@ -3310,7 +3404,7 @@
         "電影"
       ],
       "originalLanguage": "Cantonese",
-      "sponsor": "嘉頓新年禮盒系列 呈獻",
+      "sponsor": "",
       "freshAt": "2026-12-11T16:00:00.000Z",
       "freshDate": "2026-12-11",
       "requiredLogin": false,
@@ -3503,7 +3597,7 @@
         "電影"
       ],
       "originalLanguage": "Cantonese",
-      "sponsor": "嘉頓新年禮盒系列 呈獻",
+      "sponsor": "",
       "freshAt": "2026-12-04T16:00:00.000Z",
       "freshDate": "2026-12-04",
       "requiredLogin": false,
